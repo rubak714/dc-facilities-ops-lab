@@ -51,3 +51,9 @@ pump runs on a VFD.
 ```bash
 dcops cooling --vfd-hz 40
 ```
+
+## Chilled water
+
+Heat carried by water: P = flow × 4.186 × ΔT (kW, with flow in litres per second). 2 l/s
+warming up by 6 K carries about 50 kW. A **low ΔT** usually means the water is moving
+without picking up much heat, which wastes pump energy.
