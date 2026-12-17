@@ -91,3 +91,13 @@ def shift_coverage(matrix: list[dict], today: date) -> dict[str, dict[str, int]]
         for comp in SHIFT_CRITICAL:
             shift[comp] += int(valid(row, comp, today))
     return cover
+
+
+def uncovered(matrix: list[dict], today: date) -> list[tuple[str, str]]:
+    """(shift, competence) pairs with nobody valid. These need action this week."""
+    return [
+        (shift, comp)
+        for shift, counts in sorted(shift_coverage(matrix, today).items())
+        for comp, n in counts.items()
+        if n == 0
+    ]
