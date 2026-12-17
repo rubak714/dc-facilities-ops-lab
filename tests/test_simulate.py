@@ -18,3 +18,9 @@ def test_one_reading_per_minute(full_day):
 
 def test_every_reading_has_every_field(full_day):
     assert all(set(r) == set(simulate.FIELDS) for r in full_day.rows)
+
+
+def test_same_seed_same_day():
+    a = simulate.build_scenario("crah-trip", seed=3).rows
+    b = simulate.build_scenario("crah-trip", seed=3).rows
+    assert a == b
