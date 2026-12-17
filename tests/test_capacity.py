@@ -23,3 +23,9 @@ def test_cooling_is_the_binding_limit_today():
     p = plan()
     assert p.binding_constraint == "Cooling N+1"
     assert p.new_racks == 0
+
+
+def test_a_fifth_cooling_unit_frees_one_rack():
+    p = plan(units=5)
+    assert p.new_racks == 1
+    assert p.ups_check_after.survives_single_path_failure
