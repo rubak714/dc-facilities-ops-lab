@@ -17,3 +17,10 @@ def test_version(capsys):
     with pytest.raises(SystemExit):
         main(["--version"])
     assert __version__ in capsys.readouterr().out
+
+
+def test_brief(capsys):
+    code, out = run(capsys, "brief")
+    assert code == 0
+    assert "What happened on this shift" in out
+    assert "Shift B has nobody valid" in out
