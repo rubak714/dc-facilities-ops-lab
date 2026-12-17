@@ -1,0 +1,20 @@
+"""Cooling maths for a simplified data hall.
+
+The big idea: almost every watt the IT equipment uses turns into heat, and
+the cooling plant has to carry that heat away, all day, every day.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import asdict, dataclass
+
+AIR_DENSITY = 1.2  # kg/m3 at about 20 C
+AIR_CP = 1.005  # kJ/(kg K)
+KW_TO_BTU_H = 3412.14
+KW_PER_TON = 3.517  # 1 ton of refrigeration = 3.517 kW
+M3S_TO_CFM = 2118.88
+
+# ASHRAE TC 9.9 recommended server inlet range (classes A1 to A4)
+INLET_MIN_C = 18.0
+INLET_MAX_C = 27.0
