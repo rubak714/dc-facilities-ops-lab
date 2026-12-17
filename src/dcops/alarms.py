@@ -160,3 +160,29 @@ def default_rules(site: Site = DEFAULT_SITE) -> list[Rule]:
             "means condensation. Check the humidifier and the dew point.",
         ),
     ]
+
+
+def evaluate(rows: list[dict], rules: list[Rule] | None = None) -> list[AlarmEvent]:
+    """Walk through the readings in time order and raise or clear alarms."""
+    rules = default_rules() if rules is None else rules
+    streak = {rule.name: 0 for rule in rules}
+    active = {rule.name: False for rule in rules}
+    events: list[AlarmEvent] = []
+    for row in rows:
+        for rule in rules:
+            if rule.check(row):
+                streak[rule.name] += 1
+                if streak[rule.name] >= rule.persist and not active[rule.name]:
+                    active[rule.name] = True
+                    events.append(
+                        AlarmEvent(row["timestamp"], "RAISE", rule.name, rule.severity, rule.advice)
+                    )
+                continue
+            streak[rule.name] = 0
+            if not active[rule.name]:
+                continue
+            if rule.clear is not None and not rule.clear(row):
+                continue  # inside the hysteresis band: keep the alarm up
+            active[rule.name] = False
+            events.append(AlarmEvent(row["timestamp"], "CLEAR", rule.name, rule.severity))
+    return events
