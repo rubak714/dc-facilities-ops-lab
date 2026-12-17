@@ -10,10 +10,10 @@ diagrams and the first drafts of every page.
 
 **What I did:**
 
-- **Chose the goal.** I picked three DCEO Technician posts in Frankfurt (FRA88, FRA89 and
-  FRA18) and decided the lab had to cover every responsibility in all three. The
-  [job map](job-map.md) shows how.
-- **Directed the work.** I set the requirements: a combined project for all three posts,
+- **Chose the goal.** I picked the DCEO Technician role, from the core work up to
+  the more senior duties, and decided the lab had to cover every responsibility. The
+  [role map](role-map.md) shows how.
+- **Directed the work.** I set the requirements: one combined project for the whole role,
   its own look (a control room, not a copy of my other project), original diagrams, a
   human tone, small real commits, and a private teaching guide for myself.
 - **Set the honesty rules.** No fake experience, an open record of who did what, and a
@@ -28,7 +28,7 @@ diagrams and the first drafts of every page.
   Communication Systems and Networks. The electrical theory here is a refresh, not new.
 - Azure Administrator (AZ-104) and Terraform Associate certifications: I know how
   operations teams use runbooks, monitoring and change control.
-- Shift work at an Amazon logistics site, so early starts, late finishes and site safety
+- Shift work at a large logistics site, so early starts, late finishes and site safety
   rules are already part of my week.
 
 ## What I am doing next (and will tick here when done)
