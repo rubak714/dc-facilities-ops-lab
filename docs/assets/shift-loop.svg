@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 300" role="img" aria-labelledby="t d">
+  <title id="t">The DCEO shift loop</title>
+  <desc id="d">Seven steps in a loop: watch the plant through BMS and rounds, an alarm raises, respond safely with an EOP, write the incident report, lead the RCA with SMEs, fix the process with PM and procedures, report trends to management, and back to watching.</desc>
+  <style>
+    .c{fill:#12313B;stroke:#1FC8B5;stroke-width:2.5}
+    .hot{fill:#2E1512;stroke:#FF5A4E;stroke-width:2.5}
+    .warm{fill:#2B2410;stroke:#FFB000;stroke-width:2.5}
+    .n{font:800 22px Segoe UI,Roboto,Arial,sans-serif;fill:#1FC8B5;text-anchor:middle}
+    .l{font:700 14px Segoe UI,Roboto,Arial,sans-serif;fill:#E8F1F2;text-anchor:middle}
+    .s{font:11.5px Segoe UI,Roboto,Arial,sans-serif;fill:#8FB3BA;text-anchor:middle}
+    .a{stroke:#8FB3BA;stroke-width:2.5;fill:none;marker-end:url(#m)}
+  </style>
+  <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8FB3BA"/></marker></defs>
+  <rect width="980" height="300" rx="16" fill="#0B1F26"/>
+  <g>
+    <circle class="c" cx="80" cy="110" r="56"/><text class="n" x="80" y="100">1</text><text class="l" x="80" y="120">Watch</text><text class="s" x="80" y="137">BMS, rounds</text>
+    <circle class="hot" cx="215" cy="110" r="56"/><text class="n" x="215" y="100" style="fill:#FF5A4E">2</text><text class="l" x="215" y="120">Alarm</text><text class="s" x="215" y="137">debounced</text>
+    <circle class="warm" cx="350" cy="110" r="56"/><text class="n" x="350" y="100" style="fill:#FFB000">3</text><text class="l" x="350" y="120">Respond</text><text class="s" x="350" y="137">EOP, safety gate</text>
+    <circle class="c" cx="485" cy="110" r="56"/><text class="n" x="485" y="100">4</text><text class="l" x="485" y="120">Report</text><text class="s" x="485" y="137">facts vs. guesses</text>
+    <circle class="c" cx="620" cy="110" r="56"/><text class="n" x="620" y="100">5</text><text class="l" x="620" y="120">RCA</text><text class="s" x="620" y="137">five whys, SMEs</text>
+    <circle class="c" cx="755" cy="110" r="56"/><text class="n" x="755" y="100">6</text><text class="l" x="755" y="120">Fix the process</text><text class="s" x="755" y="137">PM, MOP, SOP</text>
+    <circle class="c" cx="890" cy="110" r="56"/><text class="n" x="890" y="100">7</text><text class="l" x="890" y="120">Trend</text><text class="s" x="890" y="137">to management</text>
+  </g>
+  <path class="a" d="M137 110 H155"/><path class="a" d="M272 110 H290"/><path class="a" d="M407 110 H425"/>
+  <path class="a" d="M542 110 H560"/><path class="a" d="M677 110 H695"/><path class="a" d="M812 110 H830"/>
+  <path class="a" d="M890 168 V230 Q890 250 870 250 H100 Q80 250 80 230 V172"/>
+  <text class="s" x="490" y="272" style="font-size:13px">the plant gets a little more reliable every time round</text>
+</svg>
