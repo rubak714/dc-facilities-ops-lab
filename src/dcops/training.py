@@ -61,3 +61,23 @@ def _expiry(value: str) -> date | None:
 def valid(row: dict, competence: str, today: date) -> bool:
     expires = _expiry(row.get(competence, ""))
     return expires is not None and expires >= today
+
+
+def gaps(matrix: list[dict], today: date, expiring_days: int = EXPIRING_DAYS) -> list[Gap]:
+    """Expired and soon-to-expire training. MISSING only for shift-critical skills."""
+    out: list[Gap] = []
+    for row in matrix:
+        for comp in COMPETENCES:
+            expires = _expiry(row.get(comp, ""))
+            if expires is None:
+                if comp in SHIFT_CRITICAL:
+                    out.append(Gap(row["technician"], row["shift"], comp, "MISSING", None))
+                continue
+            days = (expires - today).days
+            if days < 0:
+                out.append(Gap(row["technician"], row["shift"], comp, "EXPIRED", expires))
+            elif days <= expiring_days:
+                out.append(Gap(row["technician"], row["shift"], comp, "EXPIRING", expires))
+    order = {"EXPIRED": 0, "EXPIRING": 1, "MISSING": 2}
+    out.sort(key=lambda g: (order[g.status], g.expires or date.max, g.technician))
+    return out
