@@ -31,3 +31,21 @@ gate.apply_rule(1)
 gate.apply_rule(4)
 # SafetyGateError: Safety rule 4 cannot come before rule 2 (Secure against reconnection).
 ```
+
+## What can hurt you on a data centre site
+
+| Hazard | Where | Main control |
+|---|---|---|
+| Electric shock | Switchgear, PDUs, UPS | Five safety rules, test the tester before and after |
+| Arc flash | Switchgear, breakers | Arc-rated PPE, approved MOP, stand to the side |
+| Stored energy | UPS capacitors, batteries | Wait the discharge time, verify with a meter |
+| Batteries | Battery rooms | Face shield, acid-resistant gloves, ventilation (hydrogen) |
+| Rotating parts | Fans, belts, generators | Lock off, wait for a full stop, guards on |
+| Noise | Generator rooms | Hearing protection (the job posts mention it too) |
+| Fuel | Generator yard | Spill kit, no ignition sources |
+| Refrigerant | Chillers, CRAHs | Only certified people open the circuit |
+| Heights | Ladders, cable trays, sensors | Right ladder, three points of contact, a second person |
+| Manual handling | Filters, floor tiles, batteries | Lift with the legs, ask for help, trolleys |
+
+`dcops safety <task>` prints the full checklist for a task: these hazards, their
+controls, the PPE, and the four checks that are on every list.
