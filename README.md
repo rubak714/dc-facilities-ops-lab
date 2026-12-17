@@ -375,3 +375,14 @@ Each page ends with self-check questions. No peeking.
 - [ ] One feature in this lab written and committed by me
 
 ---
+
+## 🛣️ Roadmap
+
+- [x] Power and cooling maths, build-out planner
+- [x] Simulated BMS with six scenarios and an honestly scored alarm engine
+- [x] PM, rounds, SLA tickets, incidents, RCA packs, trend summary
+- [x] Contractors, training matrix, cabling checks
+- [x] Offline control room dashboard with a replay slider
+- [ ] A chiller fault scenario (high condenser pressure on a hot afternoon)
+- [ ] Read my own logged sensor data into the alarm engine
+- [ ] A week of rounds with trend detection (warm today, warmer tomorrow)
