@@ -55,3 +55,11 @@ def fibre_loss_budget(
         + connector_pairs * CONNECTOR_PAIR_LOSS_DB
         + splices * SPLICE_LOSS_DB
     )
+
+
+@dataclass(frozen=True)
+class CableResult:
+    cable_id: str
+    media: str
+    verdict: str  # PASS or FAIL
+    detail: str
