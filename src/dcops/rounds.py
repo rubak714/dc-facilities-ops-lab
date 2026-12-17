@@ -35,6 +35,33 @@ LIMITS: dict[tuple[str, str], tuple[float, float, str]] = {
     ("HALL", "Cold aisle inlet temperature"): (18, 27, "ASHRAE recommended range"),
     ("HALL", "Relative humidity"): (20, 70, "Too dry means static, too wet means condensation"),
     ("FD", "Panel status (0 = normal 1 = fault)"): (0, 0, "Any fire panel fault needs follow-up"),
+    ("ATS", "Position (1 = normal source)"): (
+        1,
+        1,
+        "An ATS left on the generator side needs a reason in the log",
+    ),
+    ("TX", "Winding temperature"): (
+        0,
+        110,
+        "Example alarm level for a dry-type transformer, check the nameplate class",
+    ),
+    ("CH", "Leaving chilled water temperature"): (6, 12, "Example chilled water supply band"),
+    ("CH", "Entering chilled water temperature"): (10, 18, "Example chilled water return band"),
+    ("VFD", "Output frequency"): (
+        20,
+        50,
+        "Below 20 Hz a fan barely moves air, above 50 Hz is over the motor base speed",
+    ),
+    ("VFD", "Heatsink temperature"): (
+        0,
+        70,
+        "A hot heatsink usually means dust or a failed drive fan",
+    ),
+    ("EF", "Vibration velocity"): (
+        0,
+        4.5,
+        "Example limit in the style of ISO 10816 for a small fan",
+    ),
 }
 
 
