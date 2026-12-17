@@ -44,3 +44,8 @@ def test_shift_coverage_and_holes():
 
 def test_bundled_matrix_shows_shift_b_gap():
     assert ("B", "lv_switching") in training.uncovered(training.load_matrix(), TODAY)
+
+
+def test_gap_label():
+    (g, *_) = training.gaps([tech(lv_switching="2026-01-01")], TODAY)
+    assert g.label == "LV switching (authorised person)"
