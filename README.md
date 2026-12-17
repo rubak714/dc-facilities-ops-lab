@@ -306,3 +306,21 @@ Three choices I made on purpose:
 The full tour, with diagrams, is in [docs/architecture.md](docs/architecture.md).
 
 ---
+
+## ✅ Quality, because "it works on my laptop" is not an EOP
+
+```bash
+pip install -e ".[dev]"
+pytest                          # 230+ tests, about 98 % coverage
+ruff check src tests            # lint
+ruff format --check src tests   # formatting
+```
+
+- **CI on every push** for Python 3.10, 3.11, 3.12 and 3.13.
+- A **full shift smoke job** runs every scenario, checks the alarm score, and uploads the
+  reports and the dashboard so you can download them.
+- **Guard-rail tests:** every fault needs causes, evidence, actions, prevention, a safety
+  task and a complete RCA kit, or the build fails.
+- **An escaping test** for the dashboard, because asset names are data, and data can be cheeky.
+
+---
