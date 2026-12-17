@@ -27,3 +27,7 @@ def heat_load_kw(it_kw: float, other_losses_kw: float = 0.0) -> float:
 
 def kw_to_btu_h(kw: float) -> float:
     return kw * KW_TO_BTU_H
+
+
+def kw_to_tons(kw: float) -> float:
+    return kw / KW_PER_TON
