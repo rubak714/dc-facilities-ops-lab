@@ -50,3 +50,8 @@ def test_bad_inputs_are_rejected():
         capacity.racks_that_fit(10, 0, 0.9, 36, 40, 10, 4)
     with pytest.raises(ValueError):
         plan(margin=1.0)
+
+
+def test_serialises_with_the_ups_check():
+    d = plan(units=5).to_dict()
+    assert d["ups_check_after"]["survives_single_path_failure"] is True
