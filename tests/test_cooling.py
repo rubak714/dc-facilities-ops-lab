@@ -56,3 +56,8 @@ def test_units_needed():
     assert cooling.units_needed(0, 10) == 1
     with pytest.raises(ValueError):
         cooling.units_needed(10, 0)
+
+
+@pytest.mark.parametrize(("temp", "status"), [(17.9, "LOW"), (18, "OK"), (27, "OK"), (27.1, "HIGH")])
+def test_inlet_status(temp, status):
+    assert cooling.inlet_status(temp) == status
