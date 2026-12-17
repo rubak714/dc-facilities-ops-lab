@@ -23,3 +23,8 @@ def test_bundled_register_loads():
 def test_due_date():
     task = pm.load_register()[0]
     assert task.due_date() > task.last_done
+
+
+def test_overdue_items(statuses):
+    overdue = {s.task.asset_id for s in statuses if s.status == "OVERDUE"}
+    assert {"CRAH-2", "BMS-1", "GEN-A"} <= overdue
