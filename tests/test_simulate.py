@@ -101,3 +101,11 @@ def test_sensor_drift_only_moves_the_sensor():
     late = rows[-1]
     assert late["supply_air_sensor_c"] - (late["inlet_temp_c"] - 4) > 5
     assert late["inlet_temp_c"] < 24
+
+
+def test_csv_round_trip(tmp_path, full_day):
+    path = simulate.write_csv(full_day.rows, tmp_path / "out" / "t.csv")
+    back = simulate.read_csv(path)
+    assert back[840]["utility_a_ok"] == 0
+    assert isinstance(back[0]["it_load_kw"], float)
+    assert back[100]["inlet_temp_c"] == full_day.rows[100]["inlet_temp_c"]
