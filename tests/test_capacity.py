@@ -29,3 +29,7 @@ def test_a_fifth_cooling_unit_frees_one_rack():
     p = plan(units=5)
     assert p.new_racks == 1
     assert p.ups_check_after.survives_single_path_failure
+
+
+def test_with_plenty_of_cooling_a_poor_power_factor_makes_kva_the_limit():
+    assert plan(units=8, pf=0.85).binding_constraint == "UPS kVA"
