@@ -43,3 +43,4 @@ PRIORITIES: dict[str, Priority] = {
         timedelta(hours=72),
     ),
 }
+SEVERITY_TO_PRIORITY = {"CRITICAL": "P1", "MAJOR": "P2", "MINOR": "P3", "INFO": "P3"}
