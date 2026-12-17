@@ -22,3 +22,8 @@ def test_copper_channel_too_long():
 def test_copper_negative_length():
     with pytest.raises(ValueError):
         cabling.copper_ok(-1, 2)
+
+
+def test_fibre_budget_short_multimode_link():
+    # 0.1 km x 3.5 dB/km + 2 x 0.75 dB = 1.85 dB
+    assert cabling.fibre_loss_budget(100, "OM4@850", 2) == pytest.approx(1.85)
