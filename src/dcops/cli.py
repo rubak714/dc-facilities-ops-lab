@@ -41,3 +41,7 @@ SIM_DAY = date(2026, 12, 1)  # the simulated day; PM and training are judged on 
 
 
 # ------------------------------------------------------------------------- helpers
+
+
+def _scenario(args: argparse.Namespace) -> simulate.Scenario:
+    return simulate.build_scenario(args.scenario, seed=args.seed)
