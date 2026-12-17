@@ -34,3 +34,23 @@ Every link was checked on 17 December 2026 and opened to the named video.
 | [Generator Load Bank Testing: The Basics](https://www.youtube.com/watch?v=dODMeFTm2eY) | Woodstock Power Company | [Maintenance and rounds](08-maintenance-and-rounds.md) | not yet | |
 | [Generator Load Bank Testing: The Steps](https://www.youtube.com/watch?v=NkDu0mVauj8) | Woodstock Power Company | [Maintenance and rounds](08-maintenance-and-rounds.md) | not yet | |
 | [Load Bank Basics! Generator Support Tools](https://www.youtube.com/watch?v=mNofP46MqdQ) | Parker Systems | [Maintenance and monitoring](../knowledge/maintenance-and-monitoring.md) | not yet | |
+
+## Cooling: chillers, CRAHs and airflow
+
+| Video | Channel | Lab topic | Watched | What I took from it |
+|---|---|---|---|---|
+| [Data Center Cooling - how are data centre cooled cold aisle containment](https://www.youtube.com/watch?v=vZkA0z9JRgw) | The Engineering Mindset | [Cooling and airflow](06-cooling-and-airflow.md) | not yet | |
+| [Hot Aisle vs Cold Aisle Containment Explained](https://www.youtube.com/watch?v=qzTpqpHnRdU) | MEP Academy | [Cooling and airflow](06-cooling-and-airflow.md) | not yet | |
+| [CRAC vs CRAH Units Explained](https://www.youtube.com/watch?v=0h7xFUx4dNU) | MEP Academy | [Cooling and HVAC](../knowledge/cooling-and-hvac.md) | not yet | |
+| [Chiller Basics - How they work](https://www.youtube.com/watch?v=0rzQhSXVq60) | The Engineering Mindset | [Cooling and HVAC](../knowledge/cooling-and-hvac.md) | not yet | |
+| [Air Cooled Chiller - How they work](https://www.youtube.com/watch?v=Ic5a9E2ykjo) | The Engineering Mindset | [Cooling and HVAC](../knowledge/cooling-and-hvac.md) | not yet | |
+| [Chiller COP - Coefficient Of Performance](https://www.youtube.com/watch?v=5FkcQiCAtEc) | The Engineering Mindset | [Cooling and HVAC](../knowledge/cooling-and-hvac.md) | not yet | |
+
+## Motors and drives
+
+| Video | Channel | Lab topic | Watched | What I took from it |
+|---|---|---|---|---|
+| [How Electric Motors Work - 3 phase AC induction motors](https://www.youtube.com/watch?v=59HBoIXzX_c) | The Engineering Mindset | [Cooling and HVAC](../knowledge/cooling-and-hvac.md) | not yet | |
+| [Variable Frequency Drives Explained - VFD Basics IGBT inverter](https://www.youtube.com/watch?v=yEPe7RDtkgo) | The Engineering Mindset | [Cooling and HVAC](../knowledge/cooling-and-hvac.md) | not yet | |
+| [How Variable Frequency Drives Work in HVAC Systems](https://www.youtube.com/watch?v=DymWILTmSNc) | MEP Academy | [Cooling and HVAC](../knowledge/cooling-and-hvac.md) | not yet | |
+| [Star Delta Starter Explained - Working Principle](https://www.youtube.com/watch?v=h89TTwlNnpY) | The Engineering Mindset | [Electrical basics](../knowledge/electrical-basics.md) | not yet | |
