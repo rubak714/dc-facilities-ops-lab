@@ -77,3 +77,26 @@ def cmd_faults(args: argparse.Namespace, s: Style) -> int:
     for code, fault in faults.CATALOG.items():
         print(f"  {s.severity(fault.severity, 8)} {s(code.ljust(18), 'bold')} {fault.title}")
     return 0
+
+
+def cmd_power(args: argparse.Namespace, s: Style) -> int:
+    kva = power.kva_from_kw(args.load, args.pf)
+    amps = power.three_phase_current(kva, args.voltage)
+    check = power.ups_path_check(args.load, args.pf, args.ups_kva, args.ups_kw)
+    if args.json:
+        print(json.dumps({"kva": kva, "amps": amps, "ups": check.to_dict()}, indent=2))
+        return 0
+    _heading(s, "Power: can ONE UPS path carry the whole load?")
+    print(f"  Load         {args.load:g} kW at PF {args.pf:g}  →  {kva:.2f} kVA")
+    print(f"  Current      {amps:.1f} A per phase at {args.voltage:g} V")
+    print(f"  Reactive     {power.kvar(args.load, args.pf):.1f} kvar")
+    print(f"  UPS kW       {gauge(check.kw_loading_pct / 100)} {check.kw_loading_pct:5.1f} %")
+    print(f"  UPS kVA      {gauge(check.kva_loading_pct / 100)} {check.kva_loading_pct:5.1f} %")
+    print(f"  Limit        {check.limiting_rating}")
+    ok = check.survives_single_path_failure
+    print(f"  Survives a path failure?  {s.yes_no(ok, 'YES', 'NO, the other path overloads')}")
+    runtime = power.battery_runtime_minutes(
+        args.load / 2, DEFAULT_SITE.battery_voltage_v, DEFAULT_SITE.battery_amp_hours
+    )
+    print(s(f"  Rough battery runtime per path at half load: {runtime:.0f} min", "dim"))
+    return 0 if ok else 1
