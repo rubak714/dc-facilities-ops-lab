@@ -346,6 +346,7 @@ I add a row only after I have done the exercise myself, with a dated photo or sc
 | Read | You will learn |
 |---|---|
 | [My learning journey](docs/learning-journey/README.md) | What I did not know, how I learned it, what I still need |
+| [What I watched and learned](docs/learning-journey/what-i-watched-and-learned.md) | The videos I study with, mapped to each topic |
 | [Electrical basics](docs/knowledge/electrical-basics.md) | kW vs. kVA, power factor, three-phase, imbalance |
 | [The power chain](docs/knowledge/power-chain.md) | Grid to server, ATS, generator, UPS, N+1 vs. 2N |
 | [Cooling and HVAC](docs/knowledge/cooling-and-hvac.md) | Heat load, CRAHs, chillers, VFDs, affinity laws |
