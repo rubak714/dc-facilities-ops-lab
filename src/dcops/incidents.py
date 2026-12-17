@@ -21,3 +21,17 @@ from dcops.pm import PmStatus, overdue_for
 from dcops.simulate import InjectedFault, Scenario
 
 AFTERMATH_MINUTES = 90  # alarms up to 90 min after a fault ends still belong to it
+
+
+@dataclass(frozen=True)
+class Incident:
+    incident_id: str
+    fault: faults.Fault
+    injected: InjectedFault
+    events: list[AlarmEvent]
+    facts: list[str]
+    overdue_pm: list[PmStatus]
+
+    @property
+    def first_alarm(self) -> AlarmEvent | None:
+        return next((e for e in self.events if e.event == "RAISE"), None)
