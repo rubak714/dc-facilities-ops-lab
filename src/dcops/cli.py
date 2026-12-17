@@ -354,3 +354,12 @@ def _incidents(args: argparse.Namespace) -> tuple[simulate.Scenario, list[incide
     scenario = _scenario(args)
     events = alarms.evaluate(scenario.rows)
     return scenario, incidents.build_incidents(scenario, events, _pm(args))
+
+
+def cmd_incident(args: argparse.Namespace, s: Style) -> int:
+    scenario, incs = _incidents(args)
+    for path in incidents.write_all(incs, scenario, args.output):
+        print(f"Wrote {path}")
+    if not incs:
+        print(s("No incidents in this scenario. Nothing to write.", "dim"))
+    return 0
