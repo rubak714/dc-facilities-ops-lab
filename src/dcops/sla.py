@@ -79,3 +79,30 @@ class Ticket:
 
     def time_left(self, now: datetime) -> timedelta:
         return self.resolve_by - now
+
+
+def open_tickets(
+    events: list[AlarmEvent], response_minutes: int = 3, prefix: str = "FAC"
+) -> list[Ticket]:
+    """One ticket per raised alarm, closed when the alarm clears.
+
+    `response_minutes` is how long the simulated technician takes to pick the
+    ticket up. Change it to see which tickets would breach on a slow night.
+    """
+    tickets: list[Ticket] = []
+    open_by_alarm: dict[str, Ticket] = {}
+    for e in events:
+        t = datetime.fromisoformat(e.timestamp)
+        if e.event == "RAISE":
+            ticket = Ticket(
+                ticket_id=f"{prefix}-{len(tickets) + 1:04d}",
+                alarm=e.alarm,
+                priority=PRIORITIES[SEVERITY_TO_PRIORITY[e.severity]],
+                opened=t,
+                responded=t + timedelta(minutes=response_minutes),
+            )
+            tickets.append(ticket)
+            open_by_alarm[e.alarm] = ticket
+        elif e.alarm in open_by_alarm:
+            open_by_alarm.pop(e.alarm).resolved = t
+    return tickets
