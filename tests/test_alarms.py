@@ -95,3 +95,8 @@ def test_every_rule_has_advice_and_a_known_severity():
         assert rule.advice
         assert rule.severity in alarms.SEVERITY_RANK
         assert rule.persist >= 1
+
+
+def test_rule_names_are_unique():
+    rule_names = [r.name for r in alarms.default_rules()]
+    assert len(rule_names) == len(set(rule_names))
