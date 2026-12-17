@@ -14,3 +14,12 @@ def test_chiller_load():
     assert cooling.chiller_load_kw(2, 6) == pytest.approx(50.2, abs=0.1)
     with pytest.raises(ValueError):
         cooling.chiller_load_kw(-1, 5)
+
+
+def test_affinity_laws():
+    law = cooling.fan_affinity(0.8)
+    assert law["flow"] == pytest.approx(0.8)
+    assert law["pressure"] == pytest.approx(0.64)
+    assert law["power"] == pytest.approx(0.512)
+    with pytest.raises(ValueError):
+        cooling.fan_affinity(-0.1)
