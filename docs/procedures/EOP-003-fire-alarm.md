@@ -15,3 +15,8 @@
    site security, and follow the site procedure for investigation. Never alone.
 4. Call the fire brigade (112 in Germany) as the site procedure says.
 5. Do not reset the panel until the cause is known and the site procedure allows it.
+
+## After
+
+- Report every alarm, real or false. A false alarm still has a root cause.
+- Check the FD-1 PM history and detector test dates.
