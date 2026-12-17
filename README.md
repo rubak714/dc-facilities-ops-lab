@@ -16,7 +16,7 @@ reports a manager actually reads.
 [![License: MIT](https://img.shields.io/badge/license-MIT-FFB000)](LICENSE)
 
 [Quick start](#-quick-start-60-seconds) ·
-[Job map](docs/job-map.md) ·
+[Role map](docs/role-map.md) ·
 [Control room](#%EF%B8%8F-the-control-room) ·
 [Pick your day](#-pick-your-day) ·
 [Procedures](docs/procedures/README.md) ·
@@ -29,9 +29,9 @@ reports a manager actually reads.
 ## 👋 Hi, I am Rubaiya
 
 I studied electrical engineering, and I want to work where electrical engineering keeps the
-cloud alive: the power and cooling plant of a data centre. So I took three DCEO Technician
-job posts for Frankfurt (FRA88, FRA89 and FRA18), went through them line by line, and
-built a lab where every responsibility has something you can run, read or test.
+cloud alive: the power and cooling plant of a data centre. So I took the responsibilities of a
+DCEO Technician, from the core work to the more senior duties, went through them line by
+line, and built a lab where every responsibility has something you can run, read or test.
 
 My favourite scenario is the scary one: the grid drops and the generator does not start.
 The UPS battery counts down on screen, and the only thing keeping the servers alive is
@@ -85,13 +85,13 @@ dcops dashboard -o out/site.html           # the control room screen, works offl
 
 ---
 
-## 🗺️ Three job posts, one lab
+## 🗺️ One role, one lab
 
-The two L3 posts (FRA88, FRA89) share almost the same text. The L4 post (FRA18) adds
-rounds and log taking, SLAs, leading RCAs, contractors, training and cabling. Here is the
-short version. The [full job map](docs/job-map.md) goes line by line.
+The core of the role is safety, uptime, monitoring and maintenance. The more senior side
+adds rounds and log taking, SLAs, leading RCAs, contractors, training and cabling. Here is
+the short version. The [full role map](docs/role-map.md) goes line by line.
 
-| The job posts say | In the lab |
+| The role asks for | In the lab |
 |---|---|
 | Safety first, world-class safety culture | Five safety rules **enforced in order** in [`safety.py`](src/dcops/safety.py) |
 | 100 % uptime on customer infrastructure | 2N power, N+1 cooling, and a generator that refuses to start |
@@ -101,10 +101,10 @@ short version. The [full job map](docs/job-map.md) goes line by line.
 | Incident reports, trend summaries, recommended actions | [`incidents.py`](src/dcops/incidents.py), [`summary.py`](src/dcops/summary.py), [examples](docs/examples/README.md) |
 | Method statements, SOPs, emergency procedures | [Seven procedures](docs/procedures/README.md) in one format |
 | UPS, switchgear, ATS, generators, chillers, VFDs, transformers, fire detection | All in the [asset register](src/dcops/data/assets.csv) and the [round](src/dcops/data/walkthrough_round.csv) |
-| *FRA18:* troubleshoot within SLAs | [`sla.py`](src/dcops/sla.py): respond and resolve clocks |
-| *FRA18:* lead RCA with SMEs | [`rca.py`](src/dcops/rca.py): five whys, fishbone, who is in the room |
-| *FRA18:* supervise contractors, train technicians | [`contractors.py`](src/dcops/contractors.py), [`training.py`](src/dcops/training.py) |
-| *FRA18:* low voltage copper and fibre cabling | [`cabling.py`](src/dcops/cabling.py): 90 + 10 m rule, fibre loss budget |
+| *Senior:* troubleshoot within SLAs | [`sla.py`](src/dcops/sla.py): respond and resolve clocks |
+| *Senior:* lead RCA with SMEs | [`rca.py`](src/dcops/rca.py): five whys, fishbone, who is in the room |
+| *Senior:* supervise contractors, train technicians | [`contractors.py`](src/dcops/contractors.py), [`training.py`](src/dcops/training.py) |
+| *Senior:* low voltage copper and fibre cabling | [`cabling.py`](src/dcops/cabling.py): 90 + 10 m rule, fibre loss budget |
 
 <p align="center"><img src="docs/assets/power-chain.svg" alt="The simulated site: two independent power paths, each with utility, transformer, ATS with a diesel generator, UPS with battery and PDU, meeting at the IT load" width="100%"></p>
 
@@ -120,7 +120,7 @@ short version. The [full job map](docs/job-map.md) goes line by line.
 ┌──────────────────────────────────────────────────────────────────┐
 │  PERMIT TO WORK  PTW-HONESTY                 ⚡ STATUS: APPROVED │
 ├──────────────────────────────────────────────────────────────────┤
-│  Task        : build a DCEO lab for three Frankfurt job posts    │
+│  Task        : build a DCEO lab that covers the whole role       │
 │  Performer   : Claude (most of the code, tests and docs)         │
 │  Approver    : Rubaiya (goal, scope, rules, tone, every claim)   │
 │  Hazard      : "Did she really build all this alone?"            │
@@ -134,8 +134,8 @@ short version. The [full job map](docs/job-map.md) goes line by line.
 
 | Job | 🤖 Claude | 🙋 Me |
 |---|:---:|:---:|
-| Picked the three job posts and the goal | | ✅ |
-| Decided it must cover every line, including the L4 extras | | ✅ |
+| Picked the role and the goal | | ✅ |
+| Decided it must cover every line, including the senior extras | | ✅ |
 | Set the rules, the tone and the look | | ✅ |
 | Made the big rule: **nothing here claims what I have not done** | | ✅ |
 | Wrote most of the code, tests, diagrams and docs | ✅ | |
