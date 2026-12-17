@@ -370,3 +370,13 @@ def cmd_rca(args: argparse.Namespace, s: Style) -> int:
     for path in rca.write_all(incs, args.output):
         print(f"Wrote {path}")
     return 0
+
+
+def _summary_parts(args: argparse.Namespace):
+    scenario = _scenario(args)
+    events = alarms.evaluate(scenario.rows)
+    statuses = _pm(args)
+    findings = rounds.check_round(rounds.load_round())
+    m = summary.metrics(scenario, events, statuses, pm.compliance_pct(statuses), findings)
+    actions = summary.recommended_actions(m, events, statuses, findings)
+    return scenario, events, statuses, findings, m, actions
