@@ -114,3 +114,10 @@ def test_summary_to_stdout_and_quiet_incidents(capsys, tmp_path):
     assert "# Facilities trend summary" in run(capsys, "summary")[1]
     out = run(capsys, "incident", "--scenario", "calm-day", "-o", str(tmp_path))[1]
     assert "No incidents" in out
+
+
+def test_generator_default_has_time_for_the_tanker(capsys):
+    code, out = run(capsys, "generator")
+    assert code == 0
+    assert "17.7 h" in out
+    assert "within 13.7 h" in out
