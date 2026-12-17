@@ -44,3 +44,10 @@ class Gap:
     @property
     def label(self) -> str:
         return COMPETENCES[self.competence]
+
+
+def load_matrix(path: str | Path | None = None) -> list[dict]:
+    if path is None:
+        return read_bundled("training_matrix.csv")
+    with Path(path).open(newline="") as f:
+        return list(csv.DictReader(f))
