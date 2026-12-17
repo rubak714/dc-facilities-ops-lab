@@ -7,7 +7,7 @@ How do I use an AI assistant to learn, and not only to copy?
 ## What I decided
 
 - **I set the goal and the rules, Claude did most of the typing.** I said what the lab had
-  to cover (three job posts, line by line), how it should look and sound, and what it must
+  to cover (the whole role, line by line), how it should look and sound, and what it must
   never claim.
 - **Every number has to be checkable by hand.** If I cannot redo 38.5 A from 24 kW with a
   calculator, I do not understand it yet.

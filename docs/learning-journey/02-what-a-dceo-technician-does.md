@@ -23,5 +23,5 @@ round found, which contractor work is on hold, and who is missing from the shift
 
 ## Still learning
 
-How the work is shared between L3 and L4 technicians, and between DCEO and the server
+How the work is shared between junior and senior technicians, and between DCEO and the server
 teams on a real site.
