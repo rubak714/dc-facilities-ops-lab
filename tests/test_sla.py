@@ -23,3 +23,10 @@ def test_ticket_closes_when_alarm_clears():
     (t,) = sla.open_tickets([ev(0, "RAISE", "X"), ev(30, "CLEAR", "X")])
     assert t.resolved == T0 + timedelta(minutes=30)
     assert t.state(T0 + timedelta(hours=9)) == "met"
+
+
+def test_response_clock():
+    (t,) = sla.open_tickets([ev(0, "RAISE", "X")], response_minutes=3)
+    assert t.response_met() is True
+    (slow,) = sla.open_tickets([ev(0, "RAISE", "X")], response_minutes=9)
+    assert slow.response_met() is False
