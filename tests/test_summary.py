@@ -45,3 +45,11 @@ def test_generator_failure_comes_first():
     s, ev, st, f, m = build("gen-fail")
     actions = summary.recommended_actions(m, ev, st, f)
     assert actions[0].startswith("UPS-A dropped its output")
+
+
+def test_markdown(full_day):
+    s, ev, st, f, m = full_day
+    md = summary.to_markdown(s, m, summary.recommended_actions(m, ev, st, f), ev)
+    assert md.startswith("# Facilities trend summary")
+    assert "| IT power availability | 100.000 % |" in md
+    assert "`SENSOR_DISAGREEMENT`" in md
