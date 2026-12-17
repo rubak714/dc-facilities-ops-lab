@@ -40,3 +40,31 @@ jobs:
           cache: pip
       - run: pip install -e ".[dev]"
       - run: pytest --cov=dcops --cov-report=term-missing
+
+  shift:
+    name: Full shift smoke run
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Score the alarm engine on every scenario
+        run: |
+          for s in calm-day crah-trip utility-loss gen-fail sensor-drift full-day; do
+            dcops --no-color alarms --scenario "$s" --check | tee "alarms-$s.txt"
+            grep -q "precision 100%, recall 100%" "alarms-$s.txt"
+          done
+      - run: dcops --no-color brief
+      - run: dcops --no-color tickets --scenario gen-fail --at 14:15
+      - run: dcops --no-color simulate -o out/telemetry.csv
+      - run: dcops --no-color incident -o out/incidents
+      - run: dcops --no-color rca -o out/rca
+      - run: dcops --no-color summary -o out/trend_summary.md
+      - run: dcops --no-color dashboard -o out/site.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shift-report
+          path: out/
