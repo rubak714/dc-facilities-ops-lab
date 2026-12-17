@@ -40,3 +40,9 @@ def test_power_fails_when_one_path_cannot_carry_it(capsys):
 def test_power_json(capsys):
     code, out = run(capsys, "power", "--json")
     assert json.loads(out)["ups"]["survives_single_path_failure"] is True
+
+
+def test_cooling_with_vfd(capsys):
+    code, out = run(capsys, "cooling", "--vfd-hz", "40")
+    assert code == 0 and "affinity" in out
+    assert run(capsys, "cooling", "--units", "3")[0] == 1
