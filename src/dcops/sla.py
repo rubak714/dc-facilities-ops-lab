@@ -21,3 +21,25 @@ class Priority:
     meaning: str
     respond: timedelta
     resolve: timedelta
+
+
+PRIORITIES: dict[str, Priority] = {
+    "P1": Priority(
+        "P1",
+        "Customer load at risk or redundancy lost on power",
+        timedelta(minutes=5),
+        timedelta(hours=4),
+    ),
+    "P2": Priority(
+        "P2",
+        "Redundancy lost on cooling, or a critical system degraded",
+        timedelta(minutes=15),
+        timedelta(hours=8),
+    ),
+    "P3": Priority(
+        "P3",
+        "Something is not right, but the design still covers it",
+        timedelta(hours=1),
+        timedelta(hours=72),
+    ),
+}
