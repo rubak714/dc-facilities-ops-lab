@@ -1,0 +1,8 @@
+cable_id,media,permanent_link_m,patch_m,wiremap,fibre,connector_pairs,splices,measured_loss_db
+CU-BMS-001,copper,42,4,pass,,,,
+CU-BMS-002,copper,88,9,pass,,,,
+CU-CCTV-014,copper,93,3,pass,,,,
+CU-EPMS-007,copper,35,5,split pair,,,,
+FO-HALL1-A01,fibre,120,,,OM4@850,2,0,1.32
+FO-HALL1-A02,fibre,140,,,OM4@850,2,0,2.10
+FO-CAMPUS-01,fibre,1800,,,OS2@1310,2,2,3.05
