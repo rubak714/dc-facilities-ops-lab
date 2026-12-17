@@ -11,3 +11,9 @@ from dcops.cli import main
 def run(capsys, *args):
     code = main(["--no-color", *args])
     return code, capsys.readouterr().out
+
+
+def test_version(capsys):
+    with pytest.raises(SystemExit):
+        main(["--version"])
+    assert __version__ in capsys.readouterr().out
