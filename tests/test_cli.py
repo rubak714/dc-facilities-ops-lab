@@ -121,3 +121,17 @@ def test_generator_default_has_time_for_the_tanker(capsys):
     assert code == 0
     assert "17.7 h" in out
     assert "within 13.7 h" in out
+
+
+def test_generator_low_tank_fails_and_says_call_now(capsys):
+    code, out = run(capsys, "generator", "--fuel", "15")
+    assert code == 1
+    assert "Call the tanker now" in out
+
+
+def test_generator_json(capsys):
+    code, out = run(capsys, "generator", "--json", "--load", "45")
+    data = json.loads(out)
+    assert code == 0
+    assert data["loading_pct"] == pytest.approx(93.75)
+    assert any("headroom" in w for w in data["warnings"])
