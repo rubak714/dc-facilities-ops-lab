@@ -21,3 +21,8 @@ prevented.
 ```bash
 dcops pm
 ```
+
+## The CMMS
+
+A CMMS (computerised maintenance management system) holds the asset register, the PM
+schedule, the work orders and their history. The lab's `assets.csv` is a tiny CMMS.
