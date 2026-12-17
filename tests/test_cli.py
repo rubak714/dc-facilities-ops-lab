@@ -84,3 +84,9 @@ def test_round_permits_training_cabling(capsys):
     assert "HOLD" in run(capsys, "permits")[1]
     assert run(capsys, "training")[0] == 1
     assert "FAIL" in run(capsys, "cabling")[1]
+
+
+def test_safety(capsys):
+    assert "generator-run" in run(capsys, "safety")[1]
+    out = run(capsys, "safety", "breaker-isolation")[1]
+    assert "Freischalten" in out
