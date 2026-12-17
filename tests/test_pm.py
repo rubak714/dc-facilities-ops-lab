@@ -40,3 +40,9 @@ def test_due_soon_window():
     task = pm.PmTask("X-1", "Thing", "Here", "Check", 30, date(2026, 11, 10), "Low")
     assert pm.pm_status([task], TODAY)[0].status == "DUE_SOON"
     assert pm.pm_status([task], TODAY, due_soon_days=5)[0].status == "OK"
+
+
+def test_days_overdue(statuses):
+    crah = next(s for s in statuses if s.task.asset_id == "CRAH-2")
+    assert crah.days_overdue == 32
+    assert crah.days_left == -32
