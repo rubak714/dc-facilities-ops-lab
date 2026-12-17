@@ -46,3 +46,10 @@ def test_one_hot_reading_is_not_an_alarm():
 
 def test_three_hot_readings_in_a_row_are():
     assert names(alarms.evaluate(series([22, 28, 28, 28]))) == ["INLET_TEMP_HIGH"]
+
+
+def test_hysteresis_keeps_the_alarm_up_between_26_and_27():
+    ev = alarms.evaluate(series([28, 28, 28, 26.5, 27.5, 26.8, 25.9]))
+    assert names(ev) == ["INLET_TEMP_HIGH"]
+    assert names(ev, "CLEAR") == ["INLET_TEMP_HIGH"]
+    assert ev[-1].clock == "00:06"
