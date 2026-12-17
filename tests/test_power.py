@@ -30,3 +30,7 @@ def test_unity_power_factor_has_no_reactive_power():
 def test_power_factor_outside_range_is_rejected(pf):
     with pytest.raises(ValueError):
         power.kva_from_kw(10, pf)
+
+
+def test_three_phase_current_at_400_v():
+    assert power.three_phase_current(26.667, 400) == pytest.approx(38.49, abs=0.01)
