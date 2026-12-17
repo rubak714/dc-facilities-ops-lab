@@ -41,3 +41,8 @@
 | 7 | Restart CRAH-2 | ☐ | ☐ |
 | 8 | **Hold point:** unit running, no alarms, redundancy alarm cleared | ☐ | ☐ |
 | 9 | Update `last_done` in the PM register | ☐ | ☐ |
+
+## Back-out plan
+
+If inlet temperatures rise during the work: stop, close the unit up and restart it. Finish
+another day.
