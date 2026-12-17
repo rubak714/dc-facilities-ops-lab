@@ -236,3 +236,13 @@ def write_csv(rows: list[dict], path: str | Path) -> Path:
         writer.writeheader()
         writer.writerows(rows)
     return path
+
+
+def read_csv(path: str | Path) -> list[dict]:
+    """Read telemetry back, with numbers as numbers again."""
+    with Path(path).open(newline="") as f:
+        rows = list(csv.DictReader(f))
+    for row in rows:
+        for key in FIELDS[1:]:
+            row[key] = int(row[key]) if key in _INT_FIELDS else float(row[key])
+    return rows
