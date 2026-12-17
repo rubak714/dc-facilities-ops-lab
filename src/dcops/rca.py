@@ -21,3 +21,89 @@ class RcaKit:
     fishbone: dict[str, tuple[str, ...]]  # category -> causes
     smes: tuple[str, ...]
     mitigations: tuple[tuple[str, str], ...]  # (action, owner)
+
+
+KITS: dict[str, RcaKit] = {
+    "CRAH_TRIP": RcaKit(
+        five_whys=(
+            "Why did the inlet go above 27 C? Because CRAH-2 stopped and the airflow near its racks dropped.",
+            "Why did CRAH-2 stop? Its fan tripped on overload.",
+            "Why did the fan overload? A clogged filter and a worn belt made the motor work harder.",
+            "Why were the filter and belt in that state? The quarterly PM was 32 days overdue.",
+            "Why was the PM overdue? The PM schedule had no escalation when a task slipped.",
+        ),
+        fishbone={
+            "Equipment": ("Worn belt", "Clogged filter"),
+            "Method": ("No escalation for overdue PM",),
+            "Environment": ("Weak containment near CRAH-2",),
+            "Measurement": ("Alarm on temperature only, not on lost redundancy",),
+        },
+        smes=("Mechanical / HVAC SME", "CRAH vendor service engineer", "Maintenance planner"),
+        mitigations=(
+            ("Complete the overdue CRAH-2 PM and inspect the other belts", "Mechanical technician"),
+            ("Add automatic escalation for PM overdue by more than 7 days", "Maintenance planner"),
+            ("Survey containment and blanking panels near CRAH-2", "Shift lead"),
+        ),
+    ),
+    "UTILITY_LOSS": RcaKit(
+        five_whys=(
+            "Why did path A move to the generator? The grid supply to path A was lost.",
+            "Why was the grid supply lost? Unknown yet: waiting for the grid operator report.",
+            "Why did the IT load not notice? UPS-A bridged the gap and GEN-A started in time.",
+            "Why did GEN-A start in time? Monthly test runs and starter battery checks are on time.",
+            "Why does that matter? Because the next event may be longer, so the process must stay this way.",
+        ),
+        fishbone={
+            "Equipment": ("Upstream grid fault",),
+            "Method": ("Retransfer delay of 5 min",),
+            "Environment": ("Storm or construction near the grid feed",),
+            "Measurement": ("No live grid power quality monitoring",),
+        },
+        smes=("Electrical SME", "Grid operator contact", "Generator vendor"),
+        mitigations=(
+            ("Get the grid operator fault report and add it to the incident", "Shift lead"),
+            ("Refuel GEN-A and log the fuel used", "Electrical technician"),
+            ("Review the case for a power quality meter on the incomer", "Electrical SME"),
+        ),
+    ),
+    "GEN_FAIL_TO_START": RcaKit(
+        five_whys=(
+            "Why did UPS-A drop its output? Its battery ran flat after about 11 minutes.",
+            "Why did the battery run flat? GEN-A never started, so nothing replaced the grid.",
+            "Why did GEN-A not start? To be confirmed: starter battery, fuel or control mode.",
+            "Why was this not caught earlier? The annual load bank test was overdue.",
+            "Why was the test overdue? The test needs a planned shutdown window that kept moving.",
+        ),
+        fishbone={
+            "Equipment": ("Starter battery", "Fuel system"),
+            "Method": ("Overdue load bank test", "No second check of AUTO mode"),
+            "People": ("Unclear owner for rescheduling tests",),
+            "Measurement": ("No alarm when the generator is not in AUTO",),
+        },
+        smes=("Electrical SME", "Generator vendor", "Operations manager"),
+        mitigations=(
+            ("Run and record the overdue load bank test", "Electrical technician"),
+            ("Add a 'generator not in AUTO' alarm to the BMS", "Controls / BMS SME"),
+            ("Give rescheduled tests a named owner and a hard deadline", "Operations manager"),
+        ),
+    ),
+    "SENSOR_DRIFT": RcaKit(
+        five_whys=(
+            "Why did the supply air reading go up? The sensor drifted, the room did not change.",
+            "Why did the sensor drift? It is past its calibration interval.",
+            "Why was calibration missed? The BMS calibration PM was 30 days overdue.",
+            "Why did nobody notice the drift? Only one sensor watches that spot.",
+            "Why only one? The original design did not ask for cross-checks.",
+        ),
+        fishbone={
+            "Equipment": ("Ageing sensor",),
+            "Method": ("Overdue calibration PM",),
+            "Measurement": ("No second sensor to cross-check",),
+        },
+        smes=("Controls / BMS SME", "BMS vendor"),
+        mitigations=(
+            ("Recalibrate or replace the sensor", "Controls / BMS SME"),
+            ("Keep the sensor disagreement alarm and add it to other zones", "Controls / BMS SME"),
+        ),
+    ),
+}
