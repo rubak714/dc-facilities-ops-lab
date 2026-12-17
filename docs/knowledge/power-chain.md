@@ -51,9 +51,28 @@ battery has to give about 14.3 kW, which lasts about 11 minutes. Real
 batteries give less as they age or get warm, which is why the round checks battery
 temperature.
 
+## Generator fuel, roughly
+
+The battery buys minutes. The generator buys hours, and the hours come from the tank. A
+diesel burns fuel even with no load, just to keep turning, and then more for every kW.
+The lab uses a straight line, a common first guess:
+
+    litres per hour = 0.06 x rated kW + 0.21 x load kW
+
+GEN-A is 60 kVA, so 48 kW at power factor 0.8. At 24 kW it burns 2.88 + 5.04 = 7.9 l/h.
+The 200 l day tank at 80 %, with 10 % kept back as reserve, holds 140 l of usable fuel:
+140 ÷ 7.9 is about 17.7 hours. If a delivery takes 4 hours, the tanker must be called
+within 13.7 hours. A real site uses the curve from the generator datasheet.
+
+Two things to notice. Half the load does **not** mean half the fuel (7.9 l/h, not 6.5),
+because of the fixed part. And a generator that runs for hours below about 30 % load can
+"wet stack": fuel that did not burn collects in the exhaust. That is why sites run load
+bank tests. Try it: `dcops generator`, then `dcops generator --load 10 --fuel 20`.
+
 ## Self-check
 
 1. Why must each path in a 2N design stay below 50 % load?
 2. Why does the ATS wait before moving back to the grid?
 3. What three things would you check first if a generator failed to start?
 4. Why is a UPS on battery a CRITICAL alarm even if the IT load is fine?
+5. Why does a generator at half load burn more than half of its full load fuel?
