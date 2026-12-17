@@ -11,3 +11,7 @@ def test_heat_load_adds_other_losses():
 
 def test_kw_to_btu_h():
     assert cooling.kw_to_btu_h(1) == pytest.approx(3412.14)
+
+
+def test_kw_to_tons():
+    assert cooling.kw_to_tons(3.517) == pytest.approx(1.0)
