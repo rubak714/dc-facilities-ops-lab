@@ -12,3 +12,8 @@ def test_copper_inside_limits():
 def test_copper_permanent_link_too_long():
     ok, why = cabling.copper_ok(91, 2)
     assert not ok and "90 m" in why
+
+
+def test_copper_channel_too_long():
+    ok, why = cabling.copper_ok(88, 13)
+    assert not ok and "100 m" in why
