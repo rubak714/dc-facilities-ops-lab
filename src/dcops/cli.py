@@ -461,3 +461,18 @@ def cmd_brief(args: argparse.Namespace, s: Style) -> int:
         )
     )
     return 0
+
+
+def cmd_dashboard(args: argparse.Namespace, s: Style) -> int:
+    from dcops import dashboard
+
+    scenario, events, statuses, findings, m, actions = _summary_parts(args)
+    html = dashboard.render(scenario, events, statuses, findings, m, actions)
+    out = Path(args.output)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html, encoding="utf-8")
+    print(f"Wrote {out}. Open it in any browser, no internet needed.")
+    return 0
+
+
+# ---------------------------------------------------------------------------- parser
