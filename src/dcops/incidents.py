@@ -35,3 +35,8 @@ class Incident:
     @property
     def first_alarm(self) -> AlarmEvent | None:
         return next((e for e in self.events if e.event == "RAISE"), None)
+
+
+def _minute(ts: str) -> int:
+    t = datetime.fromisoformat(ts)
+    return t.hour * 60 + t.minute
