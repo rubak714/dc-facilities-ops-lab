@@ -22,3 +22,8 @@
 - Stop all planned work on path B.
 - Only authorised staff try a manual start, following the site procedure.
 - Try it yourself: `dcops alarms --scenario gen-fail --advice`.
+
+## While on the generator
+
+- Check fuel and generator alarms every 15 minutes.
+- Track runtime and fuel used.
