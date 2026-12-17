@@ -50,3 +50,11 @@ def test_generator_failure_facts():
     facts = " ".join(inc.facts)
     assert "GEN-A never started" in facts
     assert "UPS-B carried" in facts
+
+
+def test_markdown_keeps_facts_and_causes_apart(full_day):
+    s, incs = full_day
+    md = incidents.to_markdown(incs[0], s)
+    assert md.index("## Facts") < md.index("## Possible causes") < md.index("## Missing evidence")
+    assert "```mermaid" in md
+    assert "dcops safety crah-filter-change" in md
