@@ -43,3 +43,15 @@ def required_airflow_m3s(heat_kw: float, delta_t_k: float) -> float:
 def m3s_to_cfm(m3s: float) -> float:
     """Cubic metres per second to cubic feet per minute (US datasheets love CFM)."""
     return m3s * M3S_TO_CFM
+
+
+@dataclass(frozen=True)
+class CoolingCheck:
+    heat_kw: float
+    installed_kw: float
+    capacity_after_one_failure_kw: float
+    headroom_after_failure_kw: float
+    survives_one_unit_failure: bool
+
+    def to_dict(self) -> dict:
+        return asdict(self)
