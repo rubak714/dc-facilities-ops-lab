@@ -1,0 +1,45 @@
+name: ⚡ New facility fault
+description: Teach the lab a new way that power or cooling plant can fail.
+labels: [fault-catalogue, enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every fault in the catalogue needs the whole story. If you have seen this one on a
+        real site, I would love to hear about it.
+  - type: input
+    id: title
+    attributes:
+      label: Fault title
+      placeholder: "Chiller trips on high condenser pressure on a hot afternoon"
+    validations:
+      required: true
+  - type: textarea
+    id: telemetry
+    attributes:
+      label: What the BMS would show
+    validations:
+      required: true
+  - type: textarea
+    id: causes
+    attributes:
+      label: Possible causes, and the evidence that tells them apart
+    validations:
+      required: true
+  - type: textarea
+    id: actions
+    attributes:
+      label: Immediate actions, in order
+    validations:
+      required: true
+  - type: textarea
+    id: hazards
+    attributes:
+      label: Safety hazards and controls
+      description: Electrical, arc flash, rotating parts, refrigerant, noise, heights...
+    validations:
+      required: true
+  - type: textarea
+    id: whys
+    attributes:
+      label: A typical five whys
