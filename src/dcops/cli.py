@@ -23,6 +23,7 @@ from dcops import (
     contractors,
     cooling,
     faults,
+    generator,
     incidents,
     pm,
     power,
@@ -324,6 +325,32 @@ def cmd_safety(args: argparse.Namespace, s: Style) -> int:
     return 0
 
 
+def cmd_generator(args: argparse.Namespace, s: Style) -> int:
+    plan = generator.fuel_plan(
+        args.load, args.kva, args.tank, args.fuel, args.lead_time, args.reserve
+    )
+    if args.json:
+        print(json.dumps(plan.to_dict(), indent=2))
+        return 0 if plan.tanker_in_time else 1
+    _heading(s, "Generator: how long can this path run on diesel?")
+    print(f"  Set          {args.kva:g} kVA  →  {plan.rated_kw:g} kW at PF 0.8")
+    print(f"  Loading      {gauge(plan.loading_pct / 100)} {plan.loading_pct:5.1f} %")
+    print(f"  Burn         {plan.burn_l_per_h:.1f} l/h at {args.load:g} kW")
+    print(
+        f"  Usable fuel  {plan.usable_l:.0f} l ({args.fuel:g} % of {args.tank:g} l, "
+        f"{args.reserve:g} % kept back)"
+    )
+    print(f"  Runtime      {plan.runtime_h:.1f} h")
+    if plan.tanker_in_time:
+        print(
+            f"  Call tanker  within {s(f'{plan.call_tanker_within_h:.1f} h', 'bold', 'teal')} "
+            f"(delivery takes {plan.lead_time_h:g} h)"
+        )
+    for w in plan.warnings:
+        print(s(f"  ⚠ {w}", "amber"))
+    return 0 if plan.tanker_in_time else 1
+
+
 def cmd_explain(args: argparse.Namespace, s: Style) -> int:
     f = faults.get(args.fault)
     print(s(f"{f.code}: {f.title}", "bold", "teal"), s(f"[{f.severity}, {f.asset}]", "dim"))
@@ -506,6 +533,18 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--ups-kw", type=float, default=DEFAULT_SITE.ups_kw)
     sp.add_argument("--json", action="store_true")
     sp.set_defaults(func=cmd_power)
+
+    sp = sub.add_parser("generator", help="diesel burn, runtime and when to call the tanker")
+    sp.add_argument("--load", type=float, default=24.0, help="load on the generator in kW")
+    sp.add_argument("--kva", type=float, default=DEFAULT_SITE.generator_kva)
+    sp.add_argument("--tank", type=float, default=DEFAULT_SITE.generator_tank_l, help="litres")
+    sp.add_argument("--fuel", type=float, default=80.0, help="fuel level in %%")
+    sp.add_argument("--reserve", type=float, default=generator.DEFAULT_RESERVE_PCT)
+    sp.add_argument(
+        "--lead-time", type=float, default=DEFAULT_SITE.fuel_lead_time_h, help="delivery hours"
+    )
+    sp.add_argument("--json", action="store_true")
+    sp.set_defaults(func=cmd_generator)
 
     sp = sub.add_parser("cooling", help="heat load, airflow and N+1 check")
     sp.add_argument("--it", type=float, default=24.0, help="IT load in kW")
