@@ -1,0 +1,14 @@
+# MOP-001 Generator GEN-A monthly no-load run
+
+> Training document written for this project to practise the MOP format.
+> Real steps come from the manufacturer manual and the site's approved MOP.
+> Only authorised staff carry out this work.
+
+| Field | Value |
+|---|---|
+| Asset | GEN-A, diesel generator, path A |
+| PM task | Monthly no-load run and visual inspection (see the [asset register](../../src/dcops/data/assets.csv)) |
+| Customer risk | Low. Path A stays on the grid. Path B is not touched. |
+| Roles | Performer (authorised technician), Verifier (second technician), Approver (shift lead) |
+| Duration | About 60 minutes |
+| Safety checklist | `dcops safety generator-run` |
