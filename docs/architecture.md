@@ -72,6 +72,7 @@ src/dcops/
 ├── power.py         # kW, kVA, current, UPS path check, redundancy, battery runtime
 ├── cooling.py       # heat load, airflow, N+1, dew point, chillers, fan affinity laws
 ├── capacity.py      # build-out: which limit is reached first?
+├── generator.py     # diesel burn, runtime, reserve, when to call the tanker
 ├── simulate.py      # one day of BMS telemetry, six scenarios, ground truth
 ├── alarms.py        # rules with persistence and hysteresis, plus honest scoring
 ├── sla.py           # tickets, respond and resolve clocks
