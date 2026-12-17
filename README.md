@@ -84,3 +84,28 @@ dcops dashboard -o out/site.html           # the control room screen, works offl
 ```
 
 ---
+
+## 🗺️ Three job posts, one lab
+
+The two L3 posts (FRA88, FRA89) share almost the same text. The L4 post (FRA18) adds
+rounds and log taking, SLAs, leading RCAs, contractors, training and cabling. Here is the
+short version. The [full job map](docs/job-map.md) goes line by line.
+
+| The job posts say | In the lab |
+|---|---|
+| Safety first, world-class safety culture | Five safety rules **enforced in order** in [`safety.py`](src/dcops/safety.py) |
+| 100 % uptime on customer infrastructure | 2N power, N+1 cooling, and a generator that refuses to start |
+| Facility monitoring via BMS, PMS and walkthroughs | A simulated BMS, an [alarm engine](src/dcops/alarms.py) and a [round checker](src/dcops/rounds.py) |
+| Preventive maintenance to the highest standard | [`pm.py`](src/dcops/pm.py): overdue, due soon, PM compliance |
+| Build-out and retrofit | [`capacity.py`](src/dcops/capacity.py): which limit runs out first? |
+| Incident reports, trend summaries, recommended actions | [`incidents.py`](src/dcops/incidents.py), [`summary.py`](src/dcops/summary.py), [examples](docs/examples/README.md) |
+| Method statements, SOPs, emergency procedures | [Seven procedures](docs/procedures/README.md) in one format |
+| UPS, switchgear, ATS, generators, chillers, VFDs, transformers, fire detection | All in the [asset register](src/dcops/data/assets.csv) and the [round](src/dcops/data/walkthrough_round.csv) |
+| *FRA18:* troubleshoot within SLAs | [`sla.py`](src/dcops/sla.py): respond and resolve clocks |
+| *FRA18:* lead RCA with SMEs | [`rca.py`](src/dcops/rca.py): five whys, fishbone, who is in the room |
+| *FRA18:* supervise contractors, train technicians | [`contractors.py`](src/dcops/contractors.py), [`training.py`](src/dcops/training.py) |
+| *FRA18:* low voltage copper and fibre cabling | [`cabling.py`](src/dcops/cabling.py): 90 + 10 m rule, fibre loss budget |
+
+<p align="center"><img src="docs/assets/power-chain.svg" alt="The simulated site: two independent power paths, each with utility, transformer, ATS with a diesel generator, UPS with battery and PDU, meeting at the IT load" width="100%"></p>
+
+---
