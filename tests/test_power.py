@@ -49,3 +49,6 @@ def test_current_needs_a_positive_voltage():
 
 @pytest.mark.parametrize(
     ("measured", "ok"), [(400, True), (360, True), (440, True), (359, False), (441, False)]
+)
+def test_voltage_tolerance_is_plus_minus_ten_percent(measured, ok):
+    assert power.voltage_in_tolerance(measured) is ok
