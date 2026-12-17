@@ -32,3 +32,15 @@ LIMITS: dict[tuple[str, str], tuple[float, float, str]] = {
     ("HALL", "Relative humidity"): (20, 70, "Too dry means static, too wet means condensation"),
     ("FD", "Panel status (0 = normal 1 = fault)"): (0, 0, "Any fire panel fault needs follow-up"),
 }
+
+
+@dataclass(frozen=True)
+class Finding:
+    asset_id: str
+    reading: str
+    value: str
+    limit: str
+    why: str
+
+    def to_dict(self) -> dict:
+        return asdict(self)
