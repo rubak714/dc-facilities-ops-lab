@@ -48,3 +48,11 @@ def test_three_units_do_not():
 def test_n_plus_1_needs_units():
     with pytest.raises(ValueError):
         cooling.n_plus_1_check(26, 10, 0)
+
+
+def test_units_needed():
+    assert cooling.units_needed(26, 10) == 3
+    assert cooling.units_needed(30, 10) == 3
+    assert cooling.units_needed(0, 10) == 1
+    with pytest.raises(ValueError):
+        cooling.units_needed(10, 0)
