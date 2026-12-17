@@ -53,3 +53,18 @@ def voltage_in_tolerance(
 ) -> bool:
     """Is a measured voltage inside nominal +/- tolerance?"""
     return abs(measured - nominal) <= nominal * tolerance
+
+
+@dataclass(frozen=True)
+class UpsCheck:
+    """Can ONE UPS path carry the whole load? (the 2N failure case)"""
+
+    load_kw: float
+    load_kva: float
+    kw_loading_pct: float
+    kva_loading_pct: float
+    limiting_rating: str
+    survives_single_path_failure: bool
+
+    def to_dict(self) -> dict:
+        return asdict(self)
