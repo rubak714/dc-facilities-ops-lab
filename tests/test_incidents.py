@@ -36,3 +36,9 @@ def test_crah_facts_come_from_the_data(full_day):
 
 def test_overdue_pm_is_linked(full_day):
     assert [s.task.asset_id for s in full_day[1][0].overdue_pm] == ["CRAH-2"]
+
+
+def test_utility_loss_facts(full_day):
+    facts = " ".join(full_day[1][1].facts)
+    assert "lost for 20 minutes" in facts
+    assert "stayed powered" in facts
