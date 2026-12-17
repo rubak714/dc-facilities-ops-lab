@@ -46,3 +46,10 @@ def single_phase_current(kva: float, voltage: float = PHASE_VOLTAGE_V) -> float:
     if voltage <= 0:
         raise ValueError("voltage must be positive")
     return kva * 1000 / voltage
+
+
+def voltage_in_tolerance(
+    measured: float, nominal: float = LINE_VOLTAGE_V, tolerance: float = VOLTAGE_TOLERANCE
+) -> bool:
+    """Is a measured voltage inside nominal +/- tolerance?"""
+    return abs(measured - nominal) <= nominal * tolerance
