@@ -24,3 +24,9 @@ def test_same_seed_same_day():
     a = simulate.build_scenario("crah-trip", seed=3).rows
     b = simulate.build_scenario("crah-trip", seed=3).rows
     assert a == b
+
+
+def test_different_seed_different_noise():
+    a = simulate.build_scenario("calm-day", seed=1).rows
+    b = simulate.build_scenario("calm-day", seed=2).rows
+    assert a != b
