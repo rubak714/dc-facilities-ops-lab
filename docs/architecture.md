@@ -48,3 +48,18 @@ sequenceDiagram
     ATS->>U: 14:25 back to the grid
     Note over Gen: runs 5 min unloaded to cool down, then stops
 ```
+
+## The life of an alarm
+
+The inlet alarm needs three hot readings in a row to raise, and it only clears below
+26 C. Without that gap (hysteresis) it would flap on and off around 27 C.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Normal
+    Normal --> Pending: reading above 27 C
+    Pending --> Normal: next reading is fine
+    Pending --> Raised: 3 readings in a row
+    Raised --> Raised: 26 to 27 C (hysteresis band)
+    Raised --> Normal: reading below 26 C
+```
