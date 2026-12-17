@@ -34,3 +34,8 @@ def test_half_load_burns_more_than_half_of_full_load():
 def test_burn_rejects_impossible_loads(load):
     with pytest.raises(ValueError):
         generator.fuel_burn_l_per_h(load, 48)
+
+
+def test_burn_rejects_zero_rating():
+    with pytest.raises(ValueError):
+        generator.fuel_burn_l_per_h(10, 0)
