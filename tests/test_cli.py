@@ -70,3 +70,10 @@ def test_tickets(capsys):
     out = run(capsys, "tickets", "--scenario", "gen-fail", "--at", "14:15")[1]
     assert "UPS_A_OUTPUT_LOST" in out
     assert "No open tickets" in run(capsys, "tickets", "--scenario", "calm-day")[1]
+
+
+def test_pm(capsys, tmp_path):
+    out = run(capsys, "pm", "-o", str(tmp_path / "pm.csv"))[1]
+    assert "OVERDUE" in out and "PM compliance" in out
+    assert (tmp_path / "pm.csv").exists()
+    assert json.loads(run(capsys, "pm", "--json")[1])[0]["status"] == "OVERDUE"
