@@ -14,3 +14,9 @@ SQRT3 = math.sqrt(3)
 LINE_VOLTAGE_V = 400.0
 PHASE_VOLTAGE_V = 230.0
 VOLTAGE_TOLERANCE = 0.10  # EN 50160 allows +/- 10 % on the public grid
+
+
+def kva_from_kw(kw: float, power_factor: float) -> float:
+    """Apparent power S (kVA) from real power P (kW): S = P / PF."""
+    _check_pf(power_factor)
+    return kw / power_factor
