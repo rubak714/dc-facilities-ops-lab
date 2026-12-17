@@ -56,3 +56,8 @@ def load_matrix(path: str | Path | None = None) -> list[dict]:
 def _expiry(value: str) -> date | None:
     value = (value or "").strip()
     return date.fromisoformat(value) if value else None
+
+
+def valid(row: dict, competence: str, today: date) -> bool:
+    expires = _expiry(row.get(competence, ""))
+    return expires is not None and expires >= today
