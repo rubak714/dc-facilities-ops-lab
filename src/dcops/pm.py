@@ -53,3 +53,15 @@ class PmStatus:
             status=self.status,
         )
         return d
+
+
+def _task(row: dict) -> PmTask:
+    return PmTask(
+        asset_id=row["asset_id"],
+        type=row["type"],
+        location=row["location"],
+        pm_task=row["pm_task"],
+        interval_days=int(row["interval_days"]),
+        last_done=date.fromisoformat(row["last_done"]),
+        criticality=row["criticality"],
+    )
