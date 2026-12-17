@@ -33,3 +33,9 @@ def test_airflow_needs_a_positive_delta_t():
 
 def test_m3s_to_cfm():
     assert cooling.m3s_to_cfm(1) == pytest.approx(2118.88)
+
+
+def test_four_units_survive_one_failure():
+    r = cooling.n_plus_1_check(26, 10, 4)
+    assert r.survives_one_unit_failure
+    assert r.headroom_after_failure_kw == pytest.approx(4)
