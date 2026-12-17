@@ -31,3 +31,10 @@ def kw_to_btu_h(kw: float) -> float:
 
 def kw_to_tons(kw: float) -> float:
     return kw / KW_PER_TON
+
+
+def required_airflow_m3s(heat_kw: float, delta_t_k: float) -> float:
+    """Airflow needed to carry the heat away: Q = P / (rho x cp x dT)."""
+    if delta_t_k <= 0:
+        raise ValueError("delta T must be positive")
+    return heat_kw / (AIR_DENSITY * AIR_CP * delta_t_k)
