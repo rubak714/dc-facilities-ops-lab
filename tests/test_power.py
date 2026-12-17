@@ -34,3 +34,7 @@ def test_power_factor_outside_range_is_rejected(pf):
 
 def test_three_phase_current_at_400_v():
     assert power.three_phase_current(26.667, 400) == pytest.approx(38.49, abs=0.01)
+
+
+def test_single_phase_current_at_230_v():
+    assert power.single_phase_current(2.3, 230) == pytest.approx(10.0)
