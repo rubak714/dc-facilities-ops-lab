@@ -44,3 +44,8 @@ def test_data_is_escaped():
 def test_replay_slider_starts_at_the_first_fault():
     assert 'value="360"' in render("crah-trip")
     assert 'value="840"' in render("gen-fail")
+
+
+def test_spans():
+    rows = [{"v": v} for v in (0, 1, 1, 0, 1)]
+    assert dashboard._spans(rows, lambda r: r["v"] == 1) == [(1, 3), (4, 4)]
