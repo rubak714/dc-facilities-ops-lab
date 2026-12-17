@@ -56,3 +56,7 @@ def test_runtime_is_zero_below_the_reserve_level():
 
 @pytest.mark.parametrize(
     ("tank", "fuel", "reserve"), [(0, 50, 10), (200, 101, 10), (200, -1, 10), (200, 50, 100)]
+)
+def test_runtime_rejects_bad_inputs(tank, fuel, reserve):
+    with pytest.raises(ValueError):
+        generator.runtime_hours(tank, fuel, 24, 48, reserve)
