@@ -9,3 +9,15 @@
 | **Corrective (CM)** | Fix it after it failed | Replace a tripped fan motor |
 
 A good site does lots of PM and predictive work, so CM stays rare and planned.
+
+## PM compliance
+
+**PM compliance = tasks not overdue ÷ all tasks.** The lab's register has 21 tasks and 4
+are overdue, so compliance is 81 %. The number matters less than the story behind it: in
+the lab, CRAH-2 was 32 days overdue on the day it tripped, and the BMS sensor calibration
+was 30 days overdue on the day a sensor drifted. Two incidents that a calendar could have
+prevented.
+
+```bash
+dcops pm
+```
