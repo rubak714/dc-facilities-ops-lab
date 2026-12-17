@@ -14,3 +14,10 @@ cameras and access control, and often the structured cabling in the data hall to
 
 A **split pair** passes a simple continuity test but fails at speed, because the twisted
 pairs are mixed up. That is why the lab marks `CU-EPMS-007` as FAIL.
+
+## Fibre
+
+| Type | Core | Typical use | Max loss used in the lab |
+|---|---|---|---|
+| OM3 / OM4 multimode | 50 µm | Inside the data hall, up to a few hundred metres | 3.5 dB/km at 850 nm |
+| OS2 single mode | about 9 µm | Between buildings, kilometres | 1.0 dB/km |
