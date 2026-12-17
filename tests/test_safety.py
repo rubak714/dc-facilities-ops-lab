@@ -75,3 +75,8 @@ def test_tick_one_item():
     gate.tick(0)
     assert gate.items[0].done
     assert len(gate.open_items) == len(gate.items) - 1
+
+
+def test_stop_work_authority_is_on_every_checklist():
+    for key in safety.TASKS:
+        assert any("Stop-work" in i.text for i in SafetyGate.for_task(key).items)
