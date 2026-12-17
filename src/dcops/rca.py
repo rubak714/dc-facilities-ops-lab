@@ -111,3 +111,18 @@ KITS: dict[str, RcaKit] = {
 
 def kit_for(code: str) -> RcaKit:
     return KITS[faults.get(code).code]
+
+
+def fishbone_mermaid(head: str, kit: RcaKit) -> str:
+    lines = ["```mermaid", "flowchart LR", f'    HEAD(["{head}"])']
+    for i, (category, causes) in enumerate(kit.fishbone.items()):
+        lines.append(f'    B{i}["{category}"]:::bone --> HEAD')
+        for j, cause in enumerate(causes):
+            lines.append(f'    C{i}{j}["{cause}"]:::cause --> B{i}')
+    lines += [
+        "    classDef bone fill:#0F2A33,color:#FFFFFF,stroke:#00A6A6,stroke-width:2px",
+        "    classDef cause fill:#FFF6DD,color:#0F2A33,stroke:#FFB000",
+        "    style HEAD fill:#E4572E,color:#FFFFFF,stroke:#7A2614,stroke-width:3px",
+        "```",
+    ]
+    return "\n".join(lines)
