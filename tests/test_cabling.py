@@ -7,3 +7,8 @@ from dcops import cabling
 
 def test_copper_inside_limits():
     assert cabling.copper_ok(90, 10) == (True, "channel 100 m")
+
+
+def test_copper_permanent_link_too_long():
+    ok, why = cabling.copper_ok(91, 2)
+    assert not ok and "90 m" in why
