@@ -363,3 +363,10 @@ def cmd_incident(args: argparse.Namespace, s: Style) -> int:
     if not incs:
         print(s("No incidents in this scenario. Nothing to write.", "dim"))
     return 0
+
+
+def cmd_rca(args: argparse.Namespace, s: Style) -> int:
+    _, incs = _incidents(args)
+    for path in rca.write_all(incs, args.output):
+        print(f"Wrote {path}")
+    return 0
