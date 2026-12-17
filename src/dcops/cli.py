@@ -393,3 +393,71 @@ def cmd_summary(args: argparse.Namespace, s: Style) -> int:
     else:
         print(text)
     return 0
+
+
+def cmd_brief(args: argparse.Namespace, s: Style) -> int:
+    """The shift briefing: everything that needs a human today, worst first."""
+    scenario, events, statuses, findings, m, _ = _summary_parts(args)
+    _banner(s, scenario)
+    up = alarms.raised(events)
+    sev = m.alarms_by_severity
+    print(
+        f"  IT availability {s(f'{m.it_availability_pct:.3f} %', 'bold', 'teal')}   "
+        f"alarms {s(str(sev['CRITICAL']), 'bold', 'red')} critical, "
+        f"{s(str(sev['MAJOR']), 'bold', 'amber')} major, "
+        f"{s(str(sev['MINOR']), 'bold', 'blue')} minor   "
+        f"PM compliance {s(f'{m.pm_compliance_pct} %', 'bold')}"
+    )
+    print()
+    _heading(s, "What happened on this shift")
+    if not up:
+        print(s("  Nothing. The plant behaved.", "dim"))
+    for inc in incidents.build_incidents(scenario, events, statuses):
+        first = inc.first_alarm
+        when = first.clock if first else inc.injected.window
+        print(f"  {s.severity(inc.fault.severity, 8)} {when}  {inc.fault.title}")
+        for fact in inc.facts[:2]:
+            print(s(f"                  {fact}", "dim"))
+    still = alarms.still_active(events)
+    if still:
+        print(s(f"  Still active at end of day: {', '.join(still)}", "bold", "amber"))
+    print()
+    _heading(s, "Maintenance that is late")
+    for st in statuses:
+        if st.status == "OVERDUE":
+            print(
+                f"  {s.status('OVERDUE', 8)} {st.task.asset_id.ljust(10)} {st.task.pm_task} "
+                + s(f"({st.days_overdue} d)", "dim")
+            )
+    print()
+    _heading(s, "From the morning round")
+    for f in findings:
+        print(f"  {s('!', 'bold', 'amber')} {f.asset_id.ljust(10)} {f.reading} = {f.value}")
+    permits = contractors.load_permits()
+    issues = contractors.check_permits(permits)
+    held = [p for p in permits if p.permit_id not in contractors.ready_to_start(permits, issues)]
+    if held:
+        print()
+        _heading(s, "Contractor work on hold")
+        for p in held:
+            first_issue = next(
+                i.problem for i in issues if i.permit_id == p.permit_id and i.blocking
+            )
+            print(f"  {s('HOLD', 'bold', 'red')} {p.permit_id} {p.task}: " + s(first_issue, "dim"))
+    holes = training.uncovered(training.load_matrix(), SIM_DAY)
+    if holes:
+        print()
+        _heading(s, "People")
+        for shift, comp in holes:
+            print(
+                f"  {s('!', 'bold', 'red')} Shift {shift} has nobody valid for "
+                f"{training.COMPETENCES[comp]}"
+            )
+    print()
+    print(
+        s(
+            "  Full report: dcops summary -o out/trend_summary.md   Site view: dcops dashboard",
+            "dim",
+        )
+    )
+    return 0
