@@ -130,3 +130,12 @@ def test_a_missed_alarm_lowers_recall():
     result = alarms.score(ev, s.truth)
     assert result.missed == ["INLET_TEMP_HIGH"]
     assert result.recall == 0.5
+
+
+def test_a_false_alarm_lowers_precision():
+    s = simulate.build_scenario("calm-day")
+    ev = alarms.evaluate([row(crah_running=3)])
+    result = alarms.score(ev, s.truth)
+    assert result.false_alarms == ["COOLING_REDUNDANCY_LOST"]
+    assert result.precision == 0.0
+    assert result.to_dict()["recall"] == 1.0
