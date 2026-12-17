@@ -77,3 +77,12 @@ def units_needed(heat_kw: float, unit_kw: float) -> int:
     if unit_kw <= 0:
         raise ValueError("unit capacity must be positive")
     return max(1, math.ceil(heat_kw / unit_kw))
+
+
+def inlet_status(temp_c: float) -> str:
+    """LOW, OK or HIGH against the ASHRAE recommended inlet range."""
+    if temp_c < INLET_MIN_C:
+        return "LOW"
+    if temp_c > INLET_MAX_C:
+        return "HIGH"
+    return "OK"
