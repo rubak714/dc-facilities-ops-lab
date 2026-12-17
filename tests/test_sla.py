@@ -53,3 +53,8 @@ def test_queue_order_puts_p1_first():
     tickets = sla.open_tickets([ev(0, "RAISE", "MINOR_THING", "MINOR"), ev(1, "RAISE", "BIG")])
     q = sla.queue(tickets, T0 + timedelta(minutes=5))
     assert [t.alarm for t in q] == ["BIG", "MINOR_THING"]
+
+
+def test_closed_tickets_leave_the_queue():
+    tickets = sla.open_tickets([ev(0, "RAISE", "X"), ev(5, "CLEAR", "X")])
+    assert sla.queue(tickets, T0 + timedelta(minutes=10)) == []
