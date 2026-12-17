@@ -27,6 +27,7 @@
 
 - Check fuel and generator alarms every 15 minutes.
 - Track runtime and fuel used.
+- Work out when the tanker must be called: `dcops generator --fuel <level now>`.
 
 ## When the grid returns
 
