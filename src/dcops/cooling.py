@@ -38,3 +38,8 @@ def required_airflow_m3s(heat_kw: float, delta_t_k: float) -> float:
     if delta_t_k <= 0:
         raise ValueError("delta T must be positive")
     return heat_kw / (AIR_DENSITY * AIR_CP * delta_t_k)
+
+
+def m3s_to_cfm(m3s: float) -> float:
+    """Cubic metres per second to cubic feet per minute (US datasheets love CFM)."""
+    return m3s * M3S_TO_CFM
