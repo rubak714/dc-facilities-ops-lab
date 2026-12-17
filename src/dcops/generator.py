@@ -1,0 +1,30 @@
+"""Generator fuel: how long can path A run on diesel, and when must the tanker be called?
+
+When the grid drops, the UPS battery buys minutes and the generator buys hours. The
+hours depend on two things: how much fuel is in the tank and how hard the engine works.
+
+The fuel burn here uses a straight line, the usual first guess for a diesel set:
+a fixed part that the engine burns just to turn over, plus a part for every kW of load.
+
+    litres per hour = 0.06 x rated kW + 0.21 x load kW
+
+For a 48 kW set that gives about 13 l/h at full load and 7.9 l/h at half load, which is
+close to typical datasheets. A real site uses the curve from the manufacturer's datasheet.
+"""
+
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass
+
+#: Generators are rated at power factor 0.8, so a 60 kVA set gives 48 kW.
+GENERATOR_RATED_PF = 0.8
+#: Litres per hour per rated kW, burnt even with no load (the engine turning over).
+NO_LOAD_L_PER_KW_H = 0.06
+#: Extra litres per hour for every kW of load.
+LOAD_L_PER_KW_H = 0.21
+#: Fuel kept back and never planned for: sludge at the bottom, the pick-up pipe height.
+DEFAULT_RESERVE_PCT = 10.0
+#: Below this loading a diesel runs too cold and unburnt fuel collects ("wet stacking").
+WET_STACKING_PCT = 30.0
+#: Above this loading there is little headroom left for a load step.
+HIGH_LOADING_PCT = 80.0
