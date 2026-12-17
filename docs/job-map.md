@@ -42,3 +42,13 @@ can someone see that I understand this?** This page is the answer.
 | Lead RCA and meetings with SMEs to finalise mitigations | [`rca.py`](../src/dcops/rca.py): five whys, fishbone, SME list, agenda, owners, `dcops rca` |
 | Network design and low voltage copper and fibre cabling | [`cabling.py`](../src/dcops/cabling.py): copper length rules, fibre loss budget, `dcops cabling` |
 | Shifts, on-call, noise, heights, manual handling | PPE and hazards in [`safety.py`](../src/dcops/safety.py), the [safety culture](safety-culture.md) page |
+
+## Qualifications
+
+| The posts ask for | My honest answer |
+|---|---|
+| Knowledge of key electrical competencies and theory | B.Sc. in Electrical, Electronic and Communication Engineering. The [electrical basics](knowledge/electrical-basics.md) page is me refreshing it. |
+| Bachelor's degree in Electrical or Mechanical Engineering (FRA89, FRA18 preferred) | Yes (EEE), plus an M.Sc. in Communication Systems and Networks |
+| Knowledge of mechanical systems, HVAC, controls | Learning: [cooling and HVAC](knowledge/cooling-and-hvac.md), VFDs, chillers, alarm control logic |
+| Experience in data center engineering | Not yet. This lab is how I prepare, and I say so openly. |
+| Experience in relevant work (FRA18 basic) | Not in a data center yet. I am honest about it in [How this was built](how-this-was-built.md). |
