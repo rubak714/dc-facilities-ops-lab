@@ -63,3 +63,10 @@ class CableResult:
     media: str
     verdict: str  # PASS or FAIL
     detail: str
+
+
+def load_tests(path: str | Path | None = None) -> list[dict]:
+    if path is None:
+        return read_bundled("cable_tests.csv")
+    with Path(path).open(newline="") as f:
+        return list(csv.DictReader(f))
