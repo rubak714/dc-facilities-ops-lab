@@ -39,3 +39,7 @@ def test_at_unity_power_factor_the_kw_rating_is_reported():
     p = plan(units=8, pf=1.0)
     assert p.limits_kw["UPS kW"] < p.limits_kw["UPS kVA"]
     assert p.binding_constraint == "UPS kW"
+
+
+def test_never_negative_racks():
+    assert plan(current=40).new_racks == 0
