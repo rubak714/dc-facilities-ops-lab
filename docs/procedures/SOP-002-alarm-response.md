@@ -27,3 +27,16 @@
 - Open the EOP for the alarm (the alarm advice in `dcops alarms --advice` names it).
 - Before any hands-on work: `dcops safety <task>`.
 - Keep a timeline. You will need it for the incident report.
+
+## Escalation ladder
+
+```mermaid
+flowchart TD
+    A["Alarm acknowledged"] --> B{"Customer load at risk?"}
+    B -- yes --> P1["P1: shift lead + on-call engineer now"]
+    B -- no --> C{"Redundancy lost?"}
+    C -- yes --> P2["P2: shift lead within 15 min"]
+    C -- no --> P3["P3: ticket, fix in normal hours"]
+    P1 --> V["Vendor or SME if not fixed fast"]
+    P2 --> V
+```
