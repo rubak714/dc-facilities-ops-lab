@@ -260,3 +260,18 @@ def cmd_round(args: argparse.Namespace, s: Style) -> int:
         )
         print(s(f"      limit {f.limit}. {f.why}", "dim"))
     return 1 if findings else 0
+
+
+def cmd_permits(args: argparse.Namespace, s: Style) -> int:
+    permits = contractors.load_permits(args.file)
+    issues = contractors.check_permits(permits)
+    ready = contractors.ready_to_start(permits, issues)
+    _heading(s, "Contractor permits to work")
+    for p in permits:
+        ok = p.permit_id in ready
+        print(f"  {s.yes_no(ok, 'GO  ', 'HOLD')} {p.permit_id} {p.contractor}: {p.task}")
+        for i in issues:
+            if i.permit_id == p.permit_id:
+                colour = "red" if i.blocking else "grey"
+                print(s(f"         {'✕' if i.blocking else '·'} {i.problem}", colour))
+    return 0
