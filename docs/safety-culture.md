@@ -8,3 +8,26 @@ safety.* Not uptime. Not speed. Safety. So it comes first here too.
 > mechanical plant. That work is done only by authorised, qualified people, with an
 > approved method statement, on the site's own procedures. The lab teaches the
 > **discipline** around that work, nothing more.
+
+## The five safety rules
+
+In Germany, electrical work follows the five safety rules (die fuenf Sicherheitsregeln)
+from DIN VDE 0105-100 / EN 50110-1. Always all five, always in this order:
+
+| # | Rule | Deutsch |
+|---|---|---|
+| 1 | Disconnect | Freischalten |
+| 2 | Secure against reconnection | Gegen Wiedereinschalten sichern |
+| 3 | Verify the absence of voltage | Spannungsfreiheit feststellen |
+| 4 | Earth and short-circuit | Erden und Kurzschliessen |
+| 5 | Cover or fence off nearby live parts | Benachbarte, unter Spannung stehende Teile abdecken |
+
+In the code, `SafetyGate.apply_rule()` refuses to accept rule 4 before rule 3. A tiny
+thing, but I like that the order is not a suggestion:
+
+```python
+gate = SafetyGate.for_task("breaker-isolation")
+gate.apply_rule(1)
+gate.apply_rule(4)
+# SafetyGateError: Safety rule 4 cannot come before rule 2 (Secure against reconnection).
+```
