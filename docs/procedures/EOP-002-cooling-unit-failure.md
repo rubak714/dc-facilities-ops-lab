@@ -21,3 +21,8 @@
 - Incident report: `dcops incident --scenario crah-trip`.
 - Check the PM history of the unit. In the lab, CRAH-2 was 32 days overdue for its filter
   and belt check on the day it tripped.
+
+## The lesson
+
+The redundancy alarm comes about 70 minutes before the temperature alarm. Act on the
+first one, and the second one may never come.
