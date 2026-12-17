@@ -80,3 +80,8 @@ def test_tick_one_item():
 def test_stop_work_authority_is_on_every_checklist():
     for key in safety.TASKS:
         assert any("Stop-work" in i.text for i in SafetyGate.for_task(key).items)
+
+
+def test_unknown_task():
+    with pytest.raises(KeyError):
+        SafetyGate.for_task("juggling-knives")
