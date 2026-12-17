@@ -66,3 +66,8 @@ def test_mermaid_times_have_no_colons(full_day):
     block = md.split("```mermaid")[1].split("```")[0]
     assert "14.00 :" in block
     assert "14:00" not in block
+
+
+def test_calm_day_has_no_incidents():
+    s = simulate.build_scenario("calm-day")
+    assert incidents.build_incidents(s, alarms.evaluate(s.rows)) == []
