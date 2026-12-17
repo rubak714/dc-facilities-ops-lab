@@ -23,3 +23,7 @@ INLET_MAX_C = 27.0
 def heat_load_kw(it_kw: float, other_losses_kw: float = 0.0) -> float:
     """Heat in the room: IT power plus other losses (lights, UPS losses, people)."""
     return it_kw + other_losses_kw
+
+
+def kw_to_btu_h(kw: float) -> float:
+    return kw * KW_TO_BTU_H
