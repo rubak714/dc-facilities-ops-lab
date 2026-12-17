@@ -31,3 +31,12 @@ def test_missing_only_counts_for_shift_critical_skills():
 def test_worst_first():
     row = tech(lv_switching="2026-11-01", generator_ops="2026-12-15")
     assert training.gaps([row], TODAY)[0].status == "EXPIRED"
+
+
+def test_shift_coverage_and_holes():
+    full = {c: "2027-12-31" for c in training.SHIFT_CRITICAL}
+    matrix = [tech("A", "X", **full), tech("B", "Y", lv_switching="2026-01-01")]
+    assert training.shift_coverage(matrix, TODAY)["X"]["lv_switching"] == 1
+    holes = training.uncovered(matrix, TODAY)
+    assert ("Y", "lv_switching") in holes
+    assert not any(shift == "X" for shift, _ in holes)
