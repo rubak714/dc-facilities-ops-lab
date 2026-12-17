@@ -32,3 +32,10 @@ def kvar(kw: float, power_factor: float) -> float:
     """Reactive power Q (kvar). The third side of the power triangle."""
     s = kva_from_kw(kw, power_factor)
     return math.sqrt(max(s * s - kw * kw, 0.0))
+
+
+def three_phase_current(kva: float, line_voltage: float = LINE_VOLTAGE_V) -> float:
+    """Line current in amps for a balanced load: I = S / (sqrt(3) x V_LL)."""
+    if line_voltage <= 0:
+        raise ValueError("line voltage must be positive")
+    return kva * 1000 / (SQRT3 * line_voltage)
