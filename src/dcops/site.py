@@ -43,3 +43,6 @@ class Site:
     @property
     def paths(self) -> tuple[str, str]:
         return ("A", "B")
+
+
+DEFAULT_SITE = Site()
