@@ -2,7 +2,7 @@
 
 ## The question
 
-What changes at L4 (the FRA18 post)?
+What changes in the more senior version of the role?
 
 ## What I understand now
 

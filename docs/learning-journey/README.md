@@ -4,7 +4,7 @@ I want to be open about how this lab was made, because I think that is the most 
 thing I can share.
 
 When I started, I had an electrical engineering degree, but a lot of the facilities words
-in the job posts (ATS retransfer, VFD, chilled water ΔT, MOP hold points, PM compliance)
+in the role (ATS retransfer, VFD, chilled water ΔT, MOP hold points, PM compliance)
 were new or rusty. I built the lab together with **Claude**, an AI assistant, as my pair
 programmer and teacher.
 
@@ -33,5 +33,5 @@ My way of working:
 | 09 | [MOPs, SOPs and EOPs](09-procedures.md) | Why write down something you already know? | not yet |
 | 10 | [Safety and the five rules](10-safety.md) | What can actually hurt you on a site? | not yet |
 | 11 | [Leading an RCA](11-leading-an-rca.md) | How do you find the reason without blaming a person? | not yet |
-| 12 | [Contractors, training and cabling](12-the-l4-side.md) | What changes at L4? | not yet |
+| 12 | [Contractors, training and cabling](12-the-senior-side.md) | What changes in the senior role? | not yet |
 | 13 | [What I still need to learn](13-what-i-still-need-to-learn.md) | What can a simulator not teach me? | not yet |
