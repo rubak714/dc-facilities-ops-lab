@@ -52,3 +52,10 @@ def test_capacity(capsys):
     code, out = run(capsys, "capacity", "--cooling-units", "5")
     assert "New racks    1" in out
     assert json.loads(run(capsys, "capacity", "--json")[1])["new_racks"] == 0
+
+
+@pytest.mark.parametrize("scenario", ["calm-day", "gen-fail", "full-day"])
+def test_alarms_check_is_perfect(capsys, scenario):
+    code, out = run(capsys, "alarms", "--scenario", scenario, "--check", "--advice")
+    assert code == 0
+    assert "precision 100%, recall 100%" in out
