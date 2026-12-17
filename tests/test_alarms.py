@@ -139,3 +139,10 @@ def test_a_false_alarm_lowers_precision():
     assert result.false_alarms == ["COOLING_REDUNDANCY_LOST"]
     assert result.precision == 0.0
     assert result.to_dict()["recall"] == 1.0
+
+
+def test_redundancy_alarm_comes_long_before_the_temperature_alarm():
+    ev = alarms.evaluate(simulate.build_scenario("crah-trip").rows)
+    first = {e.alarm: e.clock for e in ev if e.event == "RAISE"}
+    assert first["COOLING_REDUNDANCY_LOST"] == "06:00"
+    assert first["INLET_TEMP_HIGH"] > "07:00"
