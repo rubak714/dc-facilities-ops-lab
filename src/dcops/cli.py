@@ -299,3 +299,26 @@ def cmd_cabling(args: argparse.Namespace, s: Style) -> int:
     for r in results:
         print(f"  {s.status(r.verdict, 4)} {r.cable_id.ljust(13)} {r.media.ljust(6)} {r.detail}")
     return 1 if any(r.verdict == "FAIL" for r in results) else 0
+
+
+def cmd_safety(args: argparse.Namespace, s: Style) -> int:
+    if args.task is None:
+        for key, task in safety.TASKS.items():
+            print(f"  {s(key.ljust(24), 'bold', 'amber')} {task.title}")
+        return 0
+    gate = safety.SafetyGate.for_task(args.task)
+    _heading(s, f"Before you start: {gate.task.title}")
+    for item in gate.items:
+        print(f"  ☐ {item.text}")
+    if gate.task.needs_isolation:
+        print()
+        _heading(s, "Isolation: the five safety rules, in this order")
+        for n, (en, de) in enumerate(safety.FIVE_SAFETY_RULES, 1):
+            print(f"  {n}. {en} " + s(f"({de})", "dim"))
+        print(
+            s(
+                "  Only authorised, qualified people switch or isolate. Everyone else stops here.",
+                "amber",
+            )
+        )
+    return 0
