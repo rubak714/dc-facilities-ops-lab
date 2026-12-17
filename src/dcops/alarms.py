@@ -221,3 +221,16 @@ def minutes_active(events: list[AlarmEvent], end_timestamp: str) -> dict[str, in
 
 
 # --------------------------------------------------------------------- scoring
+
+EXPECTED_ALARMS: dict[str, set[str]] = {
+    "CRAH_TRIP": {"COOLING_REDUNDANCY_LOST", "INLET_TEMP_HIGH"},
+    "UTILITY_LOSS": {"UTILITY_A_LOST", "UPS_A_ON_BATTERY", "GEN_A_ON_LOAD"},
+    "GEN_FAIL_TO_START": {
+        "UTILITY_A_LOST",
+        "GEN_A_FAIL_TO_START",
+        "UPS_A_ON_BATTERY",
+        "UPS_A_BATTERY_LOW",
+        "UPS_A_OUTPUT_LOST",
+    },
+    "SENSOR_DRIFT": {"SENSOR_DISAGREEMENT"},
+}
