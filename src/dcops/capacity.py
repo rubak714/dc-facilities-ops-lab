@@ -32,3 +32,40 @@ class BuildOut:
         d = asdict(self)
         d["ups_check_after"] = self.ups_check_after.to_dict()
         return d
+
+
+def racks_that_fit(
+    current_it_kw: float,
+    rack_kw: float,
+    power_factor: float,
+    ups_kw: float,
+    ups_kva: float,
+    cooling_unit_kw: float,
+    cooling_units: int,
+    other_heat_kw: float = 0.0,
+    margin: float = 0.10,
+) -> BuildOut:
+    if rack_kw <= 0:
+        raise ValueError("rack load must be positive")
+    if not 0 <= margin < 1:
+        raise ValueError("margin must be between 0 and 1")
+    usable = 1 - margin
+    limits = {
+        "UPS kW": ups_kw * usable,
+        "UPS kVA": ups_kva * usable * power_factor,
+        "Cooling N+1": cooling_unit_kw * (cooling_units - 1) * usable - other_heat_kw,
+    }
+    binding = min(limits, key=limits.get)
+    spare = limits[binding] - current_it_kw
+    racks = max(0, math.floor(spare / rack_kw))
+    after = current_it_kw + racks * rack_kw
+    return BuildOut(
+        current_it_kw=current_it_kw,
+        rack_kw=rack_kw,
+        limits_kw={k: round(v, 1) for k, v in limits.items()},
+        binding_constraint=binding,
+        spare_kw=round(spare, 1),
+        new_racks=racks,
+        it_kw_after=round(after, 1),
+        ups_check_after=power.ups_path_check(after, power_factor, ups_kva, ups_kw),
+    )
