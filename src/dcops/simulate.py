@@ -85,3 +85,20 @@ _SCENARIO_FAULTS: dict[str, tuple[str, ...]] = {
     "sensor-drift": ("SENSOR_DRIFT",),
     "full-day": ("CRAH_TRIP", "UTILITY_LOSS", "SENSOR_DRIFT"),
 }
+
+
+@dataclass(frozen=True)
+class InjectedFault:
+    """What the simulator really broke. The alarm engine never sees this."""
+
+    code: str
+    asset: str
+    start_minute: int
+    end_minute: int
+
+    def clock(self, minute: int) -> str:
+        return f"{minute // 60:02d}:{minute % 60:02d}"
+
+    @property
+    def window(self) -> str:
+        return f"{self.clock(self.start_minute)} to {self.clock(self.end_minute)}"
