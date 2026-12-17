@@ -81,3 +81,9 @@ def test_light_load_warns_about_wet_stacking():
 def test_heavy_load_warns_about_headroom():
     plan = generator.fuel_plan(45, 60, 200, 80, lead_time_h=4)
     assert any("headroom" in w for w in plan.warnings)
+
+
+def test_low_tank_says_call_the_tanker_now():
+    plan = generator.fuel_plan(24, 60, 200, 20, lead_time_h=4)
+    assert not plan.tanker_in_time
+    assert any("now" in w for w in plan.warnings)
