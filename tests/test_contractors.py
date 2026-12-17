@@ -25,3 +25,10 @@ def permit(pid="P1", asset="CRAH-1", path="", start=8, end=10, **flags):
 def test_clean_permit_is_ready():
     p = [permit()]
     assert contractors.ready_to_start(p, contractors.check_permits(p)) == ["P1"]
+
+
+def test_missing_paperwork_blocks():
+    p = [permit(mop_approved=False, rams_received=False, induction_done=False)]
+    issues = contractors.check_permits(p)
+    assert len([i for i in issues if i.blocking]) == 3
+    assert contractors.ready_to_start(p, issues) == []
