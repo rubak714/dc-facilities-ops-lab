@@ -56,3 +56,10 @@ controls, the PPE, and the four checks that are on every list.
 2. PPE checked and worn.
 3. Work area clear, lit and fenced off where needed.
 4. **Stop-work authority.** If anything feels unsafe, stop and escalate. Nobody will mind.
+
+## Contractors
+
+Most maintenance is done by specialist contractors. The DCEO technician keeps them safe
+and keeps the customer load safe. `dcops permits` checks every permit to work for an
+approved MOP, a risk assessment (RAMS), a site induction and an escort on critical plant.
+And one rule above all: **never work on path A and path B at the same time.**
