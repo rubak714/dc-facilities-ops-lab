@@ -7,3 +7,10 @@ from dcops import cooling, rounds
 
 def test_chilled_water_delta_t():
     assert cooling.chilled_water_delta_t(15.9, 10.1) == pytest.approx(5.8)
+
+
+def test_chiller_load():
+    # 2 l/s warming up by 6 K carries about 50 kW
+    assert cooling.chiller_load_kw(2, 6) == pytest.approx(50.2, abs=0.1)
+    with pytest.raises(ValueError):
+        cooling.chiller_load_kw(-1, 5)
