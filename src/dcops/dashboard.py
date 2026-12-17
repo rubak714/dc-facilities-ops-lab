@@ -137,3 +137,44 @@ def _spans(rows: list[dict], test) -> list[tuple[int, int]]:
     if start is not None:
         spans.append((start, len(rows) - 1))
     return spans
+
+
+def _mimic() -> str:
+    """The one-line diagram. Each box has an id the replay script updates."""
+
+    def box(id_: str, x: int, y: int, label: str, w: int = 112) -> str:
+        return (
+            f'<g id="{id_}" class="node"><rect x="{x}" y="{y}" width="{w}" height="46" rx="6"/>'
+            f'<text x="{x + w / 2}" y="{y + 19}" class="nlabel">{label}</text>'
+            f'<text x="{x + w / 2}" y="{y + 36}" class="nstate">·</text></g>'
+        )
+
+    def wire(id_: str, x1: int, y1: int, x2: int, y2: int) -> str:
+        return f'<line id="{id_}" class="wire" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}"/>'
+
+    parts = [
+        '<svg viewBox="0 0 960 300" class="mimic" role="img" aria-label="Power and cooling mimic">'
+    ]
+    for path, y in (("a", 30), ("b", 140)):
+        p = path.upper()
+        parts += [
+            wire(f"w-util-{path}", 132, y + 23, 230, y + 23),
+            wire(f"w-ats-{path}", 342, y + 23, 420, y + 23),
+            wire(f"w-ups-{path}", 532, y + 23, 610, y + 23),
+            wire(f"w-pdu-{path}", 722, y + 23, 800, y + 23 + (40 if path == "a" else -40)),
+            box(f"util-{path}", 20, y, f"Utility {p}"),
+            box(f"ats-{path}", 230, y, f"ATS-{p}"),
+            box(f"ups-{path}", 420, y, f"UPS-{p}"),
+            box(f"pdu-{path}", 610, y, f"PDU-{p}"),
+        ]
+    parts += [
+        wire("w-gen-a", 286, 115, 286, 76),
+        box("gen-a", 230, 92, "GEN-A").replace('y="92"', 'y="92"'),
+        box("it", 800, 85, "IT load", 140),
+    ]
+    for i in range(4):
+        parts.append(box(f"crah-{i + 1}", 20 + i * 150, 240, f"CRAH-{i + 1}", 130))
+    parts.append(box("inlet", 640, 240, "Inlet temp", 140))
+    parts.append(box("clock", 800, 240, "Time", 140))
+    parts.append("</svg>")
+    return "".join(parts)
