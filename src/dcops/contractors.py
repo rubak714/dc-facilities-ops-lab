@@ -1,0 +1,22 @@
+"""Supervising contractors: check every permit to work before the work starts.
+
+Most hands-on maintenance on a site is done by specialist contractors. The
+DCEO technician does not do their job for them, but does make sure they can
+do it safely and without putting the customer load at risk. That means a
+permit to work (PTW), an approved method statement (MOP), the risk
+assessment (RAMS), a site induction, and an escort for critical plant.
+
+The rule that matters most: **never work on path A and path B at the same
+time.** The whole point of 2N is that one path always stays untouched.
+"""
+
+from __future__ import annotations
+
+import csv
+from dataclasses import dataclass
+from datetime import datetime
+from pathlib import Path
+
+from dcops.data import read_bundled
+
+CRITICAL_PREFIXES = ("UPS", "GEN", "ATS", "SWG", "TX", "PDU", "BAT")
