@@ -60,3 +60,14 @@ def test_runtime_is_zero_below_the_reserve_level():
 def test_runtime_rejects_bad_inputs(tank, fuel, reserve):
     with pytest.raises(ValueError):
         generator.runtime_hours(tank, fuel, 24, 48, reserve)
+
+
+def test_fuel_plan_for_the_lab_site():
+    plan = generator.fuel_plan(24, 60, 200, 80, lead_time_h=4)
+    assert plan.rated_kw == pytest.approx(48)
+    assert plan.loading_pct == pytest.approx(50)
+    assert plan.usable_l == pytest.approx(140)
+    assert plan.runtime_h == pytest.approx(17.68, abs=0.01)
+    assert plan.call_tanker_within_h == pytest.approx(13.68, abs=0.01)
+    assert plan.tanker_in_time
+    assert plan.warnings == ()
