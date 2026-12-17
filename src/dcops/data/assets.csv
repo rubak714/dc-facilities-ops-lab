@@ -1,0 +1,17 @@
+asset_id,type,location,pm_task,interval_days,last_done,criticality
+GEN-A,Diesel generator,Generator yard,Monthly no-load run and visual inspection,30,2026-11-03,High
+GEN-A,Diesel generator,Generator yard,Annual load bank test,365,2025-11-20,High
+ATS-A,Automatic transfer switch,LV room A,Annual transfer test (with MOP),365,2026-02-14,High
+UPS-A,UPS,UPS room A,Quarterly inspection and alarm check,90,2026-09-10,High
+UPS-B,UPS,UPS room B,Quarterly inspection and alarm check,90,2026-10-02,High
+BAT-A,UPS battery string,Battery room A,Quarterly battery impedance test,90,2026-08-25,High
+BAT-B,UPS battery string,Battery room B,Quarterly battery impedance test,90,2026-10-02,High
+SWG-LV-A,LV switchgear,LV room A,Annual thermographic survey,365,2026-03-01,High
+TX-1,Transformer,MV room,Annual inspection,365,2026-05-12,High
+PDU-A1,PDU,Data hall 1,Semi-annual inspection,180,2026-07-15,Medium
+CRAH-1,CRAH,Data hall 1,Quarterly filter change and belt check,90,2026-10-20,Medium
+CRAH-2,CRAH,Data hall 1,Quarterly filter change and belt check,90,2026-08-01,Medium
+CRAH-3,CRAH,Data hall 1,Quarterly filter change and belt check,90,2026-10-20,Medium
+CRAH-4,CRAH,Data hall 1,Quarterly filter change and belt check,90,2026-10-21,Medium
+FD-1,Fire detection panel,Security room,Quarterly detector and panel test,90,2026-09-30,High
+BMS-1,Building management system,Control room,Semi-annual sensor calibration check,180,2026-05-05,Medium
