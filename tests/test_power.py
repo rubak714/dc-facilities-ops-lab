@@ -74,3 +74,9 @@ def test_same_load_fits_at_a_better_power_factor():
 
 def test_kw_is_the_limit_at_high_power_factor():
     assert power.ups_path_check(30, 1.0, ups_kva=40, ups_kw=36).limiting_rating == "kW"
+
+
+def test_equal_loading_is_reported_as_equal():
+    assert power.ups_path_check(36, 0.9, ups_kva=40, ups_kw=36).limiting_rating.startswith(
+        "kW and kVA"
+    )
