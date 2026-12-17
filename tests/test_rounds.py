@@ -31,3 +31,8 @@ def test_reading_outside_limits_is_a_finding():
 
 def test_fire_panel_fault_is_always_a_finding():
     assert rounds.check_round([reading("FD-1", "Panel status (0 = normal 1 = fault)", 1)])
+
+
+def test_balanced_phases_are_fine():
+    rows = [reading("SWG-LV-B", f"Phase current L{i}", 100, "A") for i in (1, 2, 3)]
+    assert rounds.check_round(rows) == []
