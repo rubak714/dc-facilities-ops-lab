@@ -68,3 +68,10 @@ def test_one_open_item_is_enough_to_block():
     gate.tick_all()
     gate.items[-1].done = False
     assert not gate.cleared
+
+
+def test_tick_one_item():
+    gate = SafetyGate.for_task("sensor-check")
+    gate.tick(0)
+    assert gate.items[0].done
+    assert len(gate.open_items) == len(gate.items) - 1
