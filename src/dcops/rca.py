@@ -13,3 +13,11 @@ from pathlib import Path
 
 from dcops import faults
 from dcops.incidents import Incident
+
+
+@dataclass(frozen=True)
+class RcaKit:
+    five_whys: tuple[str, ...]
+    fishbone: dict[str, tuple[str, ...]]  # category -> causes
+    smes: tuple[str, ...]
+    mitigations: tuple[tuple[str, str], ...]  # (action, owner)
