@@ -65,3 +65,13 @@ def _task(row: dict) -> PmTask:
         last_done=date.fromisoformat(row["last_done"]),
         criticality=row["criticality"],
     )
+
+
+def load_register(path: str | Path | None = None) -> list[PmTask]:
+    """Load an asset register CSV. Without a path, the bundled example is used."""
+    if path is None:
+        rows = read_bundled("assets.csv")
+    else:
+        with Path(path).open(newline="") as f:
+            rows = list(csv.DictReader(f))
+    return [_task(r) for r in rows]
