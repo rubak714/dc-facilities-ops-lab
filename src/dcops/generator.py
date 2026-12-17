@@ -28,3 +28,10 @@ DEFAULT_RESERVE_PCT = 10.0
 WET_STACKING_PCT = 30.0
 #: Above this loading there is little headroom left for a load step.
 HIGH_LOADING_PCT = 80.0
+
+
+def rated_kw(kva: float, power_factor: float = GENERATOR_RATED_PF) -> float:
+    """Turn the kVA on the nameplate into kW."""
+    if kva <= 0:
+        raise ValueError("generator kVA must be positive")
+    return kva * power_factor
