@@ -188,3 +188,15 @@ def to_markdown(incident: Incident, scenario: Scenario) -> str:
         "",
     ]
     return "\n".join(lines)
+
+
+def write_all(incidents: list[Incident], scenario: Scenario, out_dir: str | Path) -> list[Path]:
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for inc in incidents:
+        slug = inc.fault.code.lower().replace("_", "-")
+        path = out / f"{inc.incident_id}-{slug}.md"
+        path.write_text(to_markdown(inc, scenario), encoding="utf-8")
+        paths.append(path)
+    return paths
