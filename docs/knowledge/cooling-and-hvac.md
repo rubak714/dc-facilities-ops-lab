@@ -64,3 +64,10 @@ Four 10 kW CRAHs for 26 kW of heat: three can carry it (N = 3), one is spare. On
 In the lab, when CRAH-2 trips, the room still overheats near its racks, because capacity in
 kW is not the same as cold air in the right place. Containment and airflow matter as much
 as the number on the nameplate.
+
+## Self-check
+
+1. A hall has 40 kW of heat. How many tons of cooling is that?
+2. A fan VFD goes from 50 Hz to 35 Hz. Roughly how much power does the fan use now?
+3. Why can a hall overheat even when the remaining CRAHs have enough kW on paper?
+4. Why is a low chilled water ΔT a problem?
