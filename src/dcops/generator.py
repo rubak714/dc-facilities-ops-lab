@@ -46,3 +46,21 @@ def fuel_burn_l_per_h(load_kw: float, rated: float) -> float:
     if load_kw > rated:
         raise ValueError(f"load {load_kw:g} kW is above the rating of {rated:g} kW")
     return NO_LOAD_L_PER_KW_H * rated + LOAD_L_PER_KW_H * load_kw
+
+
+def runtime_hours(
+    tank_l: float,
+    fuel_pct: float,
+    load_kw: float,
+    rated: float,
+    reserve_pct: float = DEFAULT_RESERVE_PCT,
+) -> float:
+    """Hours until the tank reaches the reserve level, at a steady load."""
+    if tank_l <= 0:
+        raise ValueError("tank size must be positive")
+    if not 0 <= fuel_pct <= 100:
+        raise ValueError("fuel level must be between 0 and 100 %")
+    if not 0 <= reserve_pct < 100:
+        raise ValueError("reserve must be between 0 and 100 %")
+    usable_l = max(0.0, tank_l * (fuel_pct - reserve_pct) / 100)
+    return usable_l / fuel_burn_l_per_h(load_kw, rated)
