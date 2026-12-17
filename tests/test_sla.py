@@ -58,3 +58,10 @@ def test_queue_order_puts_p1_first():
 def test_closed_tickets_leave_the_queue():
     tickets = sla.open_tickets([ev(0, "RAISE", "X"), ev(5, "CLEAR", "X")])
     assert sla.queue(tickets, T0 + timedelta(minutes=10)) == []
+
+
+def test_ticket_ids_count_up():
+    s = simulate.build_scenario("gen-fail")
+    tickets = sla.open_tickets(alarms.evaluate(s.rows))
+    assert [t.ticket_id for t in tickets][:2] == ["FAC-0001", "FAC-0002"]
+    assert all(t.priority.name == "P1" for t in tickets)
