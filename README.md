@@ -159,3 +159,26 @@ short version. The [full job map](docs/job-map.md) goes line by line.
 <sub>The full story is in [How this was built](docs/how-this-was-built.md).</sub>
 
 ---
+
+## 🎛️ The control room
+
+`dcops dashboard` writes one HTML file that looks like a BMS screen: a **mimic panel** of
+both power paths and the cooling plant, and a **slider to replay the day minute by minute**.
+Drag it and watch CRAH-2 trip, the generator start and the ATS move.
+
+<p align="center"><img src="docs/assets/dashboard.png" alt="The dashboard replayed to 07:10: CRAH-2 tripped and shown in red, inlet temperature 27.5 C in red, trend charts with the cooling trip shaded and the 27 C limit dashed" width="100%"></p>
+
+<details>
+<summary><b>⚡ See the generator failure at 14:12</b></summary>
+<br>
+<p align="center"><img src="docs/assets/dashboard-gen-fail.png" alt="Mimic panel at 14:12 in the gen-fail scenario: utility A lost, GEN-A not running, UPS-A output lost, PDU-A without supply, UPS-B carrying 27.2 kW and the IT load fed by path B only" width="100%"></p>
+
+Utility A lost, GEN-A never started, UPS-A ran its battery flat and dropped its output. The
+IT load is still powered, by path B alone. That is 2N doing its job, and also nine minutes
+with no safety net at all.
+</details>
+
+Every status has an **icon and a word** as well as a colour (✓ ! ✕). A control room screen
+that only works for people who can tell red from green is not finished.
+
+---
