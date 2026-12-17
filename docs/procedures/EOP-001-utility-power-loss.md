@@ -13,3 +13,12 @@
 4. Confirm the ATS transferred and the UPS left battery mode.
 5. Tell the shift lead the facts: time, path, generator status, UPS status, customer impact
    yes or no.
+
+## If the generator does NOT start (`GEN_A_FAIL_TO_START`)
+
+- This is the most urgent case. The UPS battery is the only source for path A, for minutes.
+- Escalate at once to the shift lead and the on-call engineer.
+- Watch the battery (`UPS_A_BATTERY_LOW`). Confirm path B can carry the whole load (2N).
+- Stop all planned work on path B.
+- Only authorised staff try a manual start, following the site procedure.
+- Try it yourself: `dcops alarms --scenario gen-fail --advice`.
