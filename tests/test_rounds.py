@@ -17,3 +17,7 @@ def test_bundled_round_findings():
     found = {(f.asset_id, f.reading) for f in findings}
     assert ("UPS-B", "Battery temperature") in found
     assert ("SWG-LV-A", "Phase current imbalance") in found
+
+
+def test_reading_inside_limits_is_fine():
+    assert rounds.check_round([reading("UPS-A", "Load", 34, "%")]) == []
