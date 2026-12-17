@@ -28,3 +28,9 @@ def test_due_date():
 def test_overdue_items(statuses):
     overdue = {s.task.asset_id for s in statuses if s.status == "OVERDUE"}
     assert {"CRAH-2", "BMS-1", "GEN-A"} <= overdue
+
+
+def test_worst_first(statuses):
+    assert statuses[0].status == "OVERDUE"
+    order = [pm.STATUS_ORDER[s.status] for s in statuses]
+    assert order == sorted(order)
