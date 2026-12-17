@@ -190,3 +190,11 @@ def evaluate(rows: list[dict], rules: list[Rule] | None = None) -> list[AlarmEve
 
 def raised(events: list[AlarmEvent]) -> list[AlarmEvent]:
     return [e for e in events if e.event == "RAISE"]
+
+
+def still_active(events: list[AlarmEvent]) -> list[str]:
+    """Alarms raised and not cleared by the end of the log."""
+    state: dict[str, bool] = {}
+    for e in events:
+        state[e.alarm] = e.event == "RAISE"
+    return [name for name, up in state.items() if up]
