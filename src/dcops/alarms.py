@@ -198,3 +198,26 @@ def still_active(events: list[AlarmEvent]) -> list[str]:
     for e in events:
         state[e.alarm] = e.event == "RAISE"
     return [name for name, up in state.items() if up]
+
+
+def minutes_active(events: list[AlarmEvent], end_timestamp: str) -> dict[str, int]:
+    """How long each alarm was up, in minutes, summed over the day."""
+    from datetime import datetime
+
+    opened: dict[str, datetime] = {}
+    total: dict[str, int] = {}
+    for e in events:
+        t = datetime.fromisoformat(e.timestamp)
+        if e.event == "RAISE":
+            opened[e.alarm] = t
+        elif e.alarm in opened:
+            total[e.alarm] = total.get(e.alarm, 0) + int(
+                (t - opened.pop(e.alarm)).total_seconds() // 60
+            )
+    end = datetime.fromisoformat(end_timestamp)
+    for name, t in opened.items():
+        total[name] = total.get(name, 0) + int((end - t).total_seconds() // 60) + 1
+    return total
+
+
+# --------------------------------------------------------------------- scoring
