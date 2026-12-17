@@ -88,3 +88,45 @@ class FuelPlan:
         data["warnings"] = list(self.warnings)
         data["tanker_in_time"] = self.tanker_in_time
         return data
+
+
+def fuel_plan(
+    load_kw: float,
+    kva: float,
+    tank_l: float,
+    fuel_pct: float,
+    lead_time_h: float,
+    reserve_pct: float = DEFAULT_RESERVE_PCT,
+) -> FuelPlan:
+    """The whole picture for one generator: burn, runtime and when to call the tanker."""
+    if lead_time_h < 0:
+        raise ValueError("delivery lead time cannot be negative")
+    rated = rated_kw(kva)
+    burn = fuel_burn_l_per_h(load_kw, rated)
+    hours = runtime_hours(tank_l, fuel_pct, load_kw, rated, reserve_pct)
+    loading = 100 * load_kw / rated
+    warnings: list[str] = []
+    if loading < WET_STACKING_PCT:
+        warnings.append(
+            f"Loading {loading:.0f} % is below {WET_STACKING_PCT:.0f} %: long runs risk wet "
+            "stacking. Plan a load bank test."
+        )
+    if loading > HIGH_LOADING_PCT:
+        warnings.append(
+            f"Loading {loading:.0f} % is above {HIGH_LOADING_PCT:.0f} %: little headroom "
+            "for a load step."
+        )
+    call_within = hours - lead_time_h
+    if call_within <= 0:
+        warnings.append("The tank runs low before a delivery can arrive. Call the tanker now.")
+    return FuelPlan(
+        load_kw=load_kw,
+        rated_kw=rated,
+        loading_pct=loading,
+        burn_l_per_h=burn,
+        usable_l=max(0.0, tank_l * (fuel_pct - reserve_pct) / 100),
+        runtime_h=hours,
+        lead_time_h=lead_time_h,
+        call_tanker_within_h=call_within,
+        warnings=tuple(warnings),
+    )
