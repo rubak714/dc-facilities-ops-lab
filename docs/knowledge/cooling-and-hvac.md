@@ -30,3 +30,8 @@ Air needed: **Q = P / (ρ × c_p × ΔT)**. With ρ = 1.2 kg/m³ and c_p = 1.005
 Server fronts face each other across a **cold aisle**. Their backs face the **hot aisles**.
 Blanking panels and closed doors stop hot air from sneaking back to the fronts. A missing
 blanking panel is a tiny thing that causes real hot spots.
+
+## ASHRAE inlet range
+
+The ASHRAE TC 9.9 recommended range for server inlet air is **18 to 27 C**. The lab raises
+`INLET_TEMP_HIGH` above 27 C (after three readings in a row) and clears it below 26 C.
