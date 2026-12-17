@@ -1,0 +1,40 @@
+name: 🐛 Bug report
+description: Something in the lab misbehaved. Let us find the root cause together.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time! A good bug report is a small incident report:
+        what you saw (facts), what you expected, and how to make it happen again.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      placeholder: "dcops alarms --scenario crah-trip raised INLET_TEMP_HIGH three times"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Exact command (with --seed)
+      description: The seed makes the simulated day repeatable, so please include it.
+      placeholder: dcops alarms --scenario full-day --seed 7 --check
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and Python
+      placeholder: dcops 0.1.0 on Python 3.12
+  - type: textarea
+    id: output
+    attributes:
+      label: Output or traceback
+      render: shell
