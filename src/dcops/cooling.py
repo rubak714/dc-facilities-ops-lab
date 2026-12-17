@@ -107,3 +107,18 @@ def chiller_load_kw(flow_l_s: float, delta_t_k: float) -> float:
     if flow_l_s < 0:
         raise ValueError("flow cannot be negative")
     return flow_l_s * 4.186 * delta_t_k
+
+
+def fan_affinity(speed_ratio: float) -> dict[str, float]:
+    """Fan affinity laws: flow ~ speed, pressure ~ speed squared, power ~ speed cubed.
+
+    This is why variable frequency drives (VFDs) save so much energy: a fan at
+    80 % speed moves 80 % of the air for only about half the power.
+    """
+    if speed_ratio < 0:
+        raise ValueError("speed ratio cannot be negative")
+    return {
+        "flow": speed_ratio,
+        "pressure": speed_ratio**2,
+        "power": speed_ratio**3,
+    }
