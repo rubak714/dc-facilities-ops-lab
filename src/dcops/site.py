@@ -21,6 +21,8 @@ class Site:
     battery_voltage_v: float = 480.0
     battery_amp_hours: float = 7.0
     generator_kva: float = 60.0  # per path
+    generator_tank_l: float = 200.0  # day tank per generator
+    fuel_lead_time_h: float = 4.0  # contract time for an emergency delivery
     # cooling: N+1
     crah_units: tuple[str, ...] = ("CRAH-1", "CRAH-2", "CRAH-3", "CRAH-4")
     crah_unit_kw: float = 10.0
