@@ -85,3 +85,7 @@ def test_equal_loading_is_reported_as_equal():
 def test_ups_ratings_must_be_positive():
     with pytest.raises(ValueError):
         power.ups_path_check(10, 0.9, ups_kva=0, ups_kw=36)
+
+
+def test_ups_check_serialises():
+    assert power.ups_path_check(24, 0.9, 40, 36).to_dict()["load_kva"] == pytest.approx(26.67)
