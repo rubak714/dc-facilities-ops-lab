@@ -139,3 +139,23 @@ def redundancy(module_kw: float, needed: int, scheme: str) -> Redundancy:
         usable_kw=needed * module_kw,
         after_one_failure_kw=after,
     )
+
+
+def battery_runtime_minutes(
+    load_kw: float,
+    battery_voltage: float,
+    amp_hours: float,
+    strings: int = 1,
+    inverter_efficiency: float = 0.94,
+    usable_fraction: float = 0.8,
+) -> float:
+    """Very rough UPS battery runtime.
+
+    Ignores the Peukert effect, temperature and ageing, which all make the
+    real runtime shorter. Real sites use the manufacturer discharge tables.
+    """
+    if load_kw <= 0:
+        raise ValueError("load must be positive")
+    usable_wh = battery_voltage * amp_hours * strings * usable_fraction
+    dc_load_w = load_kw * 1000 / inverter_efficiency
+    return 60 * usable_wh / dc_load_w
