@@ -5,3 +5,12 @@ from datetime import date
 import pytest
 
 from dcops import alarms, pm, rounds, simulate, summary
+
+
+def build(name):
+    s = simulate.build_scenario(name)
+    ev = alarms.evaluate(s.rows)
+    st = pm.pm_status(pm.load_register(), date(2026, 12, 1))
+    f = rounds.check_round(rounds.load_round())
+    m = summary.metrics(s, ev, st, pm.compliance_pct(st), f)
+    return s, ev, st, f, m
