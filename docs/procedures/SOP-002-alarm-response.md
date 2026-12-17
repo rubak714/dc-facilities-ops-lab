@@ -4,3 +4,20 @@
 
 **Purpose:** respond to every BMS alarm the same calm way, inside the SLA.
 **Applies to:** all alarms from the BMS and EPMS.
+
+## The first five minutes
+
+1. **Acknowledge** the alarm in the BMS so the team knows someone is on it. This starts
+   the response clock in `sla.py`.
+2. **Read it twice.** Which asset, which path, which value?
+3. **Check the other side.** If path A alarms, is path B healthy? If one CRAH alarms, are
+   the others running?
+4. **Decide the priority:**
+
+| Priority | Means | Example targets in the lab |
+|---|---|---|
+| P1 | Customer load at risk, or power redundancy lost | respond 5 min, resolve 4 h |
+| P2 | Cooling redundancy lost, or a critical system degraded | respond 15 min, resolve 8 h |
+| P3 | Something is not right, but the design still covers it | respond 1 h, resolve 72 h |
+
+5. **Tell the shift lead** for every P1 and P2, with facts: time, asset, value, impact.
