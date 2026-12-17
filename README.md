@@ -266,3 +266,18 @@ More in [Safety culture](docs/safety-culture.md): the hazards of a data centre s
 contractors, near misses and the hierarchy of controls.
 
 ---
+
+## 📝 Reports a manager actually reads
+
+Every incident report keeps **facts**, **possible causes** and **missing evidence** apart,
+links the overdue maintenance automatically, and draws its own timeline. Have a look:
+
+- ❄️ [Cooling unit trip](docs/examples/INC-20261201-01-crah-trip.md): the first alarm came 70 minutes early
+- ⚡ [Utility power loss](docs/examples/INC-20261201-02-utility-loss.md): the design working, zero impact
+- 🛑 [Generator fails to start](docs/examples/INC-20261201-04-gen-fail-to-start.md): path B alone for 9 minutes
+- 🧑‍🤝‍🧑 [RCA meeting pack](docs/examples/RCA-gen-fail-to-start.md): who is in the room, five whys, owners
+- 📈 [Trend summary](docs/examples/trend-summary-full-day.md): the page for management
+
+<p align="center"><img src="docs/assets/shift-loop.svg" alt="The shift loop: watch, alarm, respond, report, RCA, fix the process, trend to management, and back to watch" width="100%"></p>
+
+---
