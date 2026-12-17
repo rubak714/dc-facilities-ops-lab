@@ -77,3 +77,12 @@ def test_generator_burns_fuel(full_day):
 def test_load_is_shared_between_paths(full_day):
     r = full_day.rows[100]
     assert r["ups_a_load_kw"] == pytest.approx(r["ups_b_load_kw"])
+
+
+def test_generator_failure_flattens_the_battery_and_path_b_takes_over():
+    rows = simulate.build_scenario("gen-fail").rows
+    assert all(r["gen_a_running"] == 0 for r in rows)
+    lost = [r for r in rows if r["ups_a_output_ok"] == 0]
+    assert 5 <= len(lost) <= 15
+    assert all(r["ups_a_load_kw"] == 0 and r["ups_b_load_kw"] > 20 for r in lost)
+    assert min(r["ups_a_battery_pct"] for r in rows) == 0
