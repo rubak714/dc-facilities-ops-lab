@@ -31,3 +31,10 @@ def test_fibre_budget_short_multimode_link():
 
 def test_fibre_budget_with_splices():
     assert cabling.fibre_loss_budget(1000, "OS2@1310", 2, 2) == pytest.approx(3.1)
+
+
+def test_unknown_fibre():
+    with pytest.raises(KeyError):
+        cabling.fibre_loss_budget(100, "OM9@999")
+    with pytest.raises(ValueError):
+        cabling.fibre_loss_budget(-5)
