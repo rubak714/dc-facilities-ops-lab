@@ -110,7 +110,7 @@ def _chart(
         )
     for n, (_, values, colour) in enumerate(series):
         # the second line is dashed so two equal lines (A and B sharing load) both show
-        parts.append(_polyline(values, lo, hi, colour, dash="7 5" if n else ""))
+        parts.append(_polyline(values, lo, hi, colour, 1.6 if n else 3.0, "7 5" if n else ""))
     legend_x = PAD + 6
     for name, _, colour in series:
         parts.append(
