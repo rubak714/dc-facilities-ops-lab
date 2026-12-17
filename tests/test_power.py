@@ -125,3 +125,8 @@ def test_battery_runtime_rough_estimate():
 
 def test_more_load_means_less_runtime():
     assert power.battery_runtime_minutes(20, 480, 7) < power.battery_runtime_minutes(10, 480, 7)
+
+
+def test_battery_runtime_needs_a_load():
+    with pytest.raises(ValueError):
+        power.battery_runtime_minutes(0, 480, 7)
