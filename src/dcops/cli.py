@@ -223,3 +223,25 @@ def cmd_tickets(args: argparse.Namespace, s: Style) -> int:
         met = sum(1 for t in closed if t.state(now) == "met")
         print(s(f"  {len(closed)} closed today, {met} within SLA", "dim"))
     return 0
+
+
+def cmd_pm(args: argparse.Namespace, s: Style) -> int:
+    statuses = _pm(args)
+    if args.output:
+        pm.write_schedule(statuses, args.output)
+    if args.json:
+        print(json.dumps([x.to_dict() for x in statuses], indent=2))
+        return 0
+    _heading(s, f"Preventive maintenance on {SIM_DAY}")
+    for st in statuses:
+        if st.status == "OK" and not args.all:
+            continue
+        print(
+            f"  {s.status(st.status, 9)} {st.task.asset_id.ljust(10)} {st.task.pm_task} "
+            + s(f"(due {st.due_date}, {st.days_left:+d} d)", "dim")
+        )
+    print(
+        f"  PM compliance {gauge(pm.compliance_pct(statuses) / 100)} "
+        f"{pm.compliance_pct(statuses)} %"
+    )
+    return 0
