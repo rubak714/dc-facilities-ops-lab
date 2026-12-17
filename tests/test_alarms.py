@@ -88,3 +88,10 @@ def test_capacity_warning_needs_five_readings():
 
 def test_humidity_out_of_range():
     assert "HUMIDITY_OUT_OF_RANGE" in names(alarms.evaluate([row(humidity_pct=80)] * 5))
+
+
+def test_every_rule_has_advice_and_a_known_severity():
+    for rule in alarms.default_rules():
+        assert rule.advice
+        assert rule.severity in alarms.SEVERITY_RANK
+        assert rule.persist >= 1
