@@ -53,3 +53,10 @@ def test_hysteresis_keeps_the_alarm_up_between_26_and_27():
     assert names(ev) == ["INLET_TEMP_HIGH"]
     assert names(ev, "CLEAR") == ["INLET_TEMP_HIGH"]
     assert ev[-1].clock == "00:06"
+
+
+def test_without_hysteresis_the_alarm_would_flap():
+    rule = next(r for r in alarms.default_rules() if r.name == "INLET_TEMP_HIGH")
+    flappy = alarms.Rule(rule.name, rule.severity, 1, rule.check, rule.advice)
+    ev = alarms.evaluate(series([28, 26.9, 27.2, 26.9, 27.2]), rules=[flappy])
+    assert len(names(ev)) == 3
