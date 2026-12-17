@@ -1,7 +1,7 @@
 # Safety culture
 
-Every job post I built this lab for starts with the same line: *the highest standards for
-safety.* Not uptime. Not speed. Safety. So it comes first here too.
+Every description of this role I have read starts with the same line: *the highest
+standards for safety.* Not uptime. Not speed. Safety. So it comes first here too.
 
 > [!CAUTION]
 > This repository does not teach anyone how to switch, isolate or open real electrical or
@@ -41,7 +41,7 @@ gate.apply_rule(4)
 | Stored energy | UPS capacitors, batteries | Wait the discharge time, verify with a meter |
 | Batteries | Battery rooms | Face shield, acid-resistant gloves, ventilation (hydrogen) |
 | Rotating parts | Fans, belts, generators | Lock off, wait for a full stop, guards on |
-| Noise | Generator rooms | Hearing protection (the job posts mention it too) |
+| Noise | Generator rooms | Hearing protection (the role descriptions mention it too) |
 | Fuel | Generator yard | Spill kit, no ignition sources |
 | Refrigerant | Chillers, CRAHs | Only certified people open the circuit |
 | Heights | Ladders, cable trays, sensors | Right ladder, three points of contact, a second person |
