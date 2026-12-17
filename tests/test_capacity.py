@@ -33,3 +33,9 @@ def test_a_fifth_cooling_unit_frees_one_rack():
 
 def test_with_plenty_of_cooling_a_poor_power_factor_makes_kva_the_limit():
     assert plan(units=8, pf=0.85).binding_constraint == "UPS kVA"
+
+
+def test_at_unity_power_factor_the_kw_rating_is_reported():
+    p = plan(units=8, pf=1.0)
+    assert p.limits_kw["UPS kW"] < p.limits_kw["UPS kVA"]
+    assert p.binding_constraint == "UPS kW"
