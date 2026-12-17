@@ -23,3 +23,10 @@ def test_affinity_laws():
     assert law["power"] == pytest.approx(0.512)
     with pytest.raises(ValueError):
         cooling.fan_affinity(-0.1)
+
+
+def test_vfd_speed_ratio():
+    assert cooling.vfd_speed_ratio(40) == pytest.approx(0.8)
+    assert cooling.vfd_speed_ratio(30, base_hz=60) == pytest.approx(0.5)
+    with pytest.raises(ValueError):
+        cooling.vfd_speed_ratio(40, base_hz=0)
