@@ -53,3 +53,11 @@ def test_markdown(full_day):
     assert md.startswith("# Facilities trend summary")
     assert "| IT power availability | 100.000 % |" in md
     assert "`SENSOR_DISAGREEMENT`" in md
+
+
+def test_quiet_day_markdown():
+    s = simulate.build_scenario("calm-day")
+    m = summary.metrics(s, [], [], 100.0, [])
+    md = summary.to_markdown(s, m, [], [])
+    assert "Enjoy the coffee" in md
+    assert "no alarms all day" in md
