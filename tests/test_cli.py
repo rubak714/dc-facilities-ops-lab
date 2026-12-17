@@ -95,3 +95,16 @@ def test_safety(capsys):
 def test_explain(capsys):
     assert "Do now" in run(capsys, "explain", "crah_trip")[1]
     assert main(["explain", "nope"]) == 2
+
+
+def test_files(capsys, tmp_path):
+    run(capsys, "simulate", "-o", str(tmp_path / "t.csv"))
+    run(capsys, "incident", "-o", str(tmp_path / "inc"))
+    run(capsys, "rca", "-o", str(tmp_path / "rca"))
+    run(capsys, "summary", "-o", str(tmp_path / "sum.md"))
+    run(capsys, "dashboard", "-o", str(tmp_path / "site.html"))
+    assert len((tmp_path / "t.csv").read_text().splitlines()) == 1441
+    assert len(list((tmp_path / "inc").iterdir())) == 3
+    assert len(list((tmp_path / "rca").iterdir())) == 3
+    assert "Recommended actions" in (tmp_path / "sum.md").read_text()
+    assert "<svg" in (tmp_path / "site.html").read_text()
