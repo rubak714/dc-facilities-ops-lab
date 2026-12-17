@@ -46,3 +46,8 @@ def test_calm_day_has_no_truth_and_no_trouble():
 def test_full_day_ground_truth(full_day):
     assert [f.code for f in full_day.truth] == ["CRAH_TRIP", "UTILITY_LOSS", "SENSOR_DRIFT"]
     assert full_day.truth[0].window == "06:00 to 07:30"
+
+
+def test_crah_trip_takes_one_unit_away(full_day):
+    assert full_day.rows[6 * 60 + 10]["crah_running"] == 3
+    assert full_day.rows[5 * 60]["crah_running"] == 4
