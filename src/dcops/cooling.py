@@ -86,3 +86,12 @@ def inlet_status(temp_c: float) -> str:
     if temp_c > INLET_MAX_C:
         return "HIGH"
     return "OK"
+
+
+def dew_point_c(temp_c: float, rh_pct: float) -> float:
+    """Dew point with the Magnus formula. Below it, water condenses on things."""
+    if not 0 < rh_pct <= 100:
+        raise ValueError("relative humidity must be between 0 and 100")
+    a, b = 17.62, 243.12
+    gamma = math.log(rh_pct / 100) + a * temp_c / (b + temp_c)
+    return b * gamma / (a - gamma)
