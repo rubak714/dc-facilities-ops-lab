@@ -42,3 +42,9 @@
 | 6 | Stop the generator, let it cool down as the manual says | ☐ | ☐ |
 | 7 | **Hold point:** controller back in AUTO, no alarms | ☐ | ☐ |
 | 8 | Record post-run readings and update `last_done` in the PM register | ☐ | ☐ |
+
+## Back-out plan
+
+If any reading is abnormal or an alarm appears: stop the generator, return the controller
+to AUTO if it is safe, tell the shift lead, raise a ticket. No second start without
+approval.
