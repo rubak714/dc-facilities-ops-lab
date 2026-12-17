@@ -65,3 +65,9 @@ def _pm(args: argparse.Namespace) -> list[pm.PmStatus]:
 
 
 # ------------------------------------------------------------------------- commands
+
+
+def cmd_scenarios(args: argparse.Namespace, s: Style) -> int:
+    for name, blurb in simulate.SCENARIOS.items():
+        print(f"  {s(name.ljust(13), 'bold', 'amber')} {blurb}")
+    return 0
