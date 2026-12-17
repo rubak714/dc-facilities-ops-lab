@@ -197,3 +197,29 @@ def cmd_alarms(args: argparse.Namespace, s: Style) -> int:
             print(f"  {s('false alarm', 'amber')} {name}")
         return 0 if result.perfect else 1
     return 0
+
+
+def cmd_tickets(args: argparse.Namespace, s: Style) -> int:
+    scenario = _scenario(args)
+    events = alarms.evaluate(scenario.rows)
+    hh, mm = (int(x) for x in args.at.split(":"))
+    now = scenario.start.replace(hour=hh, minute=mm)
+    seen = [e for e in events if datetime.fromisoformat(e.timestamp) <= now]
+    tickets = sla.open_tickets(seen, response_minutes=args.response)
+    _banner(s, scenario)
+    _heading(s, f"Ticket queue at {args.at}")
+    queue = sla.queue(tickets, now)
+    if not queue:
+        print(s("  No open tickets. Go and do a walkthrough round.", "dim"))
+    for t in queue:
+        state = t.state(now)
+        colour = {"breached": "red", "at-risk": "amber"}.get(state, "teal")
+        print(
+            f"  {s(t.priority.name, 'bold')} {t.ticket_id}  {t.alarm.ljust(24)} "
+            f"{s(state.ljust(8), 'bold', colour)} {sla.humanize(t.time_left(now))} left"
+        )
+    closed = [t for t in tickets if t.resolved is not None]
+    if closed:
+        met = sum(1 for t in closed if t.state(now) == "met")
+        print(s(f"  {len(closed)} closed today, {met} within SLA", "dim"))
+    return 0
