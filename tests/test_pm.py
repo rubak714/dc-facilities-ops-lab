@@ -51,3 +51,10 @@ def test_days_overdue(statuses):
 def test_compliance(statuses):
     assert pm.compliance_pct([]) == 100.0
     assert 0 < pm.compliance_pct(statuses) < 100
+
+
+def test_overdue_for_one_asset(statuses):
+    assert [s.task.pm_task for s in pm.overdue_for(statuses, "CRAH-2")] == [
+        "Quarterly filter change and belt check"
+    ]
+    assert pm.overdue_for(statuses, "CRAH-1") == []
