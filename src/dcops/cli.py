@@ -380,3 +380,16 @@ def _summary_parts(args: argparse.Namespace):
     m = summary.metrics(scenario, events, statuses, pm.compliance_pct(statuses), findings)
     actions = summary.recommended_actions(m, events, statuses, findings)
     return scenario, events, statuses, findings, m, actions
+
+
+def cmd_summary(args: argparse.Namespace, s: Style) -> int:
+    scenario, events, _, _, m, actions = _summary_parts(args)
+    text = summary.to_markdown(scenario, m, actions, events)
+    if args.output:
+        out = Path(args.output)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(text, encoding="utf-8")
+        print(f"Wrote {out} ({len(actions)} recommended actions)")
+    else:
+        print(text)
+    return 0
