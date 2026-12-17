@@ -77,3 +77,34 @@ def load_permits(path: str | Path | None = None) -> list[Permit]:
         )
         for r in rows
     ]
+
+
+def check_permits(permits: list[Permit]) -> list[PermitIssue]:
+    """Everything that should stop (or at least slow down) a permit."""
+    issues: list[PermitIssue] = []
+    for p in permits:
+        if p.end <= p.start:
+            issues.append(PermitIssue(p.permit_id, "Ends before it starts", True))
+        if not p.mop_approved:
+            issues.append(PermitIssue(p.permit_id, "Method statement (MOP) not approved", True))
+        if not p.rams_received:
+            issues.append(PermitIssue(p.permit_id, "Risk assessment (RAMS) not received", True))
+        if not p.induction_done:
+            issues.append(PermitIssue(p.permit_id, "Contractor has no site induction", True))
+        if p.critical and not p.escort:
+            issues.append(PermitIssue(p.permit_id, "Critical plant without a site escort", True))
+        elif not p.escort:
+            issues.append(
+                PermitIssue(p.permit_id, "No escort named (fine for low-risk work)", False)
+            )
+    for i, a in enumerate(permits):
+        for b in permits[i + 1 :]:
+            if a.path and b.path and a.path != b.path and a.overlaps(b):
+                issues.append(
+                    PermitIssue(
+                        a.permit_id,
+                        f"Overlaps {b.permit_id} on the other power path: never A and B at once",
+                        True,
+                    )
+                )
+    return issues
