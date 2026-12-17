@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 360" role="img" aria-labelledby="t d">
+  <title id="t">How the data hall is cooled</title>
+  <desc id="d">A chiller sends chilled water to four CRAH units. The CRAHs push cold air under the raised floor and up into the cold aisle. Servers take cold air in at the front and blow hot air out of the back into the hot aisles, and the hot air returns to the CRAHs.</desc>
+  <style>
+    .l{font:700 14px Segoe UI,Roboto,Arial,sans-serif;fill:#E8F1F2;text-anchor:middle}
+    .s{font:12px Segoe UI,Roboto,Arial,sans-serif;fill:#8FB3BA;text-anchor:middle}
+    .cold{stroke:#4EA8FF;stroke-width:4;fill:none;marker-end:url(#c)}
+    .hot{stroke:#FF5A4E;stroke-width:4;fill:none;marker-end:url(#h)}
+  </style>
+  <defs>
+    <marker id="c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4EA8FF"/></marker>
+    <marker id="h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#FF5A4E"/></marker>
+  </defs>
+  <rect width="980" height="360" rx="16" fill="#0B1F26"/>
+  <rect x="20" y="20" width="170" height="60" rx="8" fill="#12313B" stroke="#4EA8FF" stroke-width="2.5"/>
+  <text class="l" x="105" y="46">CH-1 chiller</text><text class="s" x="105" y="64">water out ~10 C, back ~16 C</text>
+  <path d="M105 80 V110" stroke="#4EA8FF" stroke-width="3" stroke-dasharray="6 4"/>
+  <rect x="20" y="110" width="170" height="160" rx="8" fill="#12313B" stroke="#1FC8B5" stroke-width="2.5"/>
+  <text class="l" x="105" y="148">CRAH 1 to 4</text><text class="s" x="105" y="168">N+1: 3 carry the heat,</text><text class="s" x="105" y="184">1 is the spare</text>
+  <text class="s" x="105" y="214">fans on a VFD:</text><text class="s" x="105" y="230">80 % speed ≈ 51 % power</text>
+  <rect x="20" y="290" width="940" height="46" fill="#10262D"/>
+  <text class="s" x="760" y="318">raised floor: cold air ~18 C</text>
+  <path class="cold" d="M105 270 V312 H440 V250"/>
+  <rect x="300" y="130" width="110" height="150" fill="#12313B" stroke="#23505C" stroke-width="2"/>
+  <text class="l" x="355" y="200">racks</text><text class="s" x="355" y="218">front →</text>
+  <rect x="470" y="130" width="110" height="150" fill="#12313B" stroke="#23505C" stroke-width="2"/>
+  <text class="l" x="525" y="200">racks</text><text class="s" x="525" y="218">← front</text>
+  <text class="l" x="440" y="112" style="fill:#4EA8FF">cold aisle</text>
+  <text class="s" x="440" y="124">18 to 27 C</text>
+  <path class="cold" d="M440 170 H418"/><path class="cold" d="M440 170 H462"/>
+  <text class="l" x="245" y="112" style="fill:#FF5A4E">hot aisle</text>
+  <path class="hot" d="M300 190 H200"/>
+  <text class="l" x="640" y="112" style="fill:#FF5A4E">hot aisle</text>
+  <path class="hot" d="M580 190 H640 V40 H230 V100 H198"/>
+  <rect x="700" y="150" width="250" height="76" rx="8" fill="#2B2410" stroke="#FFB000" stroke-width="2"/>
+  <text class="l" x="825" y="176" style="fill:#FFB000">The lesson of CRAH_TRIP</text>
+  <text class="s" x="825" y="196">3 units are enough on paper,</text>
+  <text class="s" x="825" y="212">but the air near the dead unit is not</text>
+</svg>
