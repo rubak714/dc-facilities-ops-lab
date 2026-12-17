@@ -15,3 +15,8 @@ def test_kw_to_btu_h():
 
 def test_kw_to_tons():
     assert cooling.kw_to_tons(3.517) == pytest.approx(1.0)
+
+
+def test_airflow_for_12_kw_at_10_k():
+    # 12.06 kW / (1.2 x 1.005 x 10) is about 1 m3/s
+    assert cooling.required_airflow_m3s(12.06, 10) == pytest.approx(1.0, abs=0.01)
