@@ -111,7 +111,8 @@ def recommended_actions(
             )
     for f in findings:
         actions.append(
-            f"Round finding: {f.asset_id} {f.reading} = {f.value} (limit {f.limit}). {f.why}."
+            f"Round finding: {f.asset_id} {f.reading} = {f.value} (limit {f.limit}). "
+            f"{f.why.rstrip('.')}."
         )
     return actions
 
