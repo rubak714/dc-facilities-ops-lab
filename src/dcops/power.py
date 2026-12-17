@@ -159,3 +159,10 @@ def battery_runtime_minutes(
     usable_wh = battery_voltage * amp_hours * strings * usable_fraction
     dc_load_w = load_kw * 1000 / inverter_efficiency
     return 60 * usable_wh / dc_load_w
+
+
+def pue(total_facility_kw: float, it_kw: float) -> float:
+    """Power Usage Effectiveness = total facility power / IT power. 1.0 is perfect."""
+    if it_kw <= 0:
+        raise ValueError("IT load must be positive")
+    return total_facility_kw / it_kw
