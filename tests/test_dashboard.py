@@ -20,3 +20,9 @@ def test_single_offline_file():
     assert html.startswith("<!doctype html>")
     assert "http://" not in html and "https://" not in html
     assert "<script src" not in html
+
+
+def test_has_every_section():
+    html = render()
+    for part in ("Mimic panel", "Trends", "Alarm log", "Recommended actions", 'id="gen-a"'):
+        assert part in html
