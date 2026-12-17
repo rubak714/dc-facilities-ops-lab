@@ -98,3 +98,11 @@ def pm_status(tasks: list[PmTask], today: date, due_soon_days: int = DUE_SOON_DA
         )
     )
     return result
+
+
+def compliance_pct(statuses: list[PmStatus]) -> float:
+    """Share of PM tasks that are not overdue."""
+    if not statuses:
+        return 100.0
+    ok = sum(1 for s in statuses if s.status != "OVERDUE")
+    return round(100 * ok / len(statuses), 1)
