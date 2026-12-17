@@ -108,3 +108,8 @@ def test_still_active_and_minutes_active():
     )
     assert alarms.still_active(ev) == ["COOLING_REDUNDANCY_LOST"]
     assert alarms.minutes_active(ev, "2026-12-01T00:04:00") == {"COOLING_REDUNDANCY_LOST": 5}
+
+
+def test_minutes_active_for_a_cleared_alarm():
+    ev = alarms.evaluate(series([28, 28, 28, 28, 25]))
+    assert alarms.minutes_active(ev, "2026-12-01T00:04:00") == {"INLET_TEMP_HIGH": 2}
