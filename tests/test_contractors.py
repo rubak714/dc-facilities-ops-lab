@@ -4,3 +4,19 @@ from datetime import datetime
 
 from dcops import contractors
 from dcops.contractors import Permit
+
+
+def permit(pid="P1", asset="CRAH-1", path="", start=8, end=10, **flags):
+    defaults = {"mop_approved": True, "rams_received": True, "induction_done": True}
+    defaults.update(flags)
+    return Permit(
+        permit_id=pid,
+        contractor="Example (fictional)",
+        task="Test",
+        asset_id=asset,
+        path=path,
+        start=datetime(2026, 12, 1, start),
+        end=datetime(2026, 12, 1, end),
+        escort=flags.pop("escort", "A. Person"),
+        **{k: defaults[k] for k in ("mop_approved", "rams_received", "induction_done")},
+    )
