@@ -27,3 +27,17 @@
 - [ ] Inlet temperatures normal, IT load not near its peak
 - [ ] No other cooling work planned at the same time
 - [ ] New filters of the right size and class, belt in stock
+
+## Steps
+
+| # | Action | Performer | Verifier |
+|---|---|---|---|
+| 1 | Tell the BMS operator that CRAH-2 will be off; expect `COOLING_REDUNDANCY_LOST` | ☐ | ☐ |
+| 2 | Stop CRAH-2 from its controller, then isolate and lock off at the local isolator | ☐ | ☐ |
+| 3 | **Hold point:** fan fully stopped, lock and tag in place | ☐ | ☐ |
+| 4 | Replace the filters, note the old filter condition (photo) | ☐ | ☐ |
+| 5 | Check belt tension and wear; replace if worn | ☐ | ☐ |
+| 6 | Remove tools, close panels, remove the lock and tag | ☐ | ☐ |
+| 7 | Restart CRAH-2 | ☐ | ☐ |
+| 8 | **Hold point:** unit running, no alarms, redundancy alarm cleared | ☐ | ☐ |
+| 9 | Update `last_done` in the PM register | ☐ | ☐ |
