@@ -107,3 +107,7 @@ KITS: dict[str, RcaKit] = {
         ),
     ),
 }
+
+
+def kit_for(code: str) -> RcaKit:
+    return KITS[faults.get(code).code]
