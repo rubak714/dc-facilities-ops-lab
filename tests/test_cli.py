@@ -108,3 +108,9 @@ def test_files(capsys, tmp_path):
     assert len(list((tmp_path / "rca").iterdir())) == 3
     assert "Recommended actions" in (tmp_path / "sum.md").read_text()
     assert "<svg" in (tmp_path / "site.html").read_text()
+
+
+def test_summary_to_stdout_and_quiet_incidents(capsys, tmp_path):
+    assert "# Facilities trend summary" in run(capsys, "summary")[1]
+    out = run(capsys, "incident", "--scenario", "calm-day", "-o", str(tmp_path))[1]
+    assert "No incidents" in out
