@@ -49,3 +49,10 @@ gate.apply_rule(4)
 
 `dcops safety <task>` prints the full checklist for a task: these hazards, their
 controls, the PPE, and the four checks that are on every list.
+
+## The four checks on every list
+
+1. Permit to work or approved MOP in hand, and the shift lead knows the job is starting.
+2. PPE checked and worn.
+3. Work area clear, lit and fenced off where needed.
+4. **Stop-work authority.** If anything feels unsafe, stop and escalate. Nobody will mind.
