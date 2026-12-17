@@ -117,3 +117,7 @@ TASKS: dict[str, Task] = {
         ),
     )
 }
+
+
+class SafetyGateError(RuntimeError):
+    """Raised when someone tries to start work before the checklist is done."""
