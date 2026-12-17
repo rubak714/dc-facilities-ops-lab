@@ -70,3 +70,50 @@ class Task:
     needs_isolation: bool
     two_person: bool
     ppe: tuple[str, ...]
+
+
+TASKS: dict[str, Task] = {
+    t.key: t
+    for t in (
+        Task(
+            "generator-run",
+            "Monthly generator test run (MOP-001)",
+            ("noise", "rotating-parts", "hot-surfaces", "fuel"),
+            needs_isolation=False,
+            two_person=True,
+            ppe=("hearing protection", "safety glasses", "gloves", "safety shoes"),
+        ),
+        Task(
+            "crah-filter-change",
+            "Cooling unit filter change and belt check",
+            ("rotating-parts", "electric-shock", "manual-handling"),
+            needs_isolation=True,
+            two_person=False,
+            ppe=("gloves", "safety glasses", "dust mask", "safety shoes"),
+        ),
+        Task(
+            "ups-battery-inspection",
+            "UPS battery visual inspection and impedance test",
+            ("battery", "stored-energy", "electric-shock", "manual-handling"),
+            needs_isolation=False,
+            two_person=True,
+            ppe=("face shield", "acid-resistant gloves", "insulated tools", "safety shoes"),
+        ),
+        Task(
+            "breaker-isolation",
+            "Isolate an LV breaker for maintenance (qualified people only)",
+            ("arc-flash", "electric-shock", "stored-energy"),
+            needs_isolation=True,
+            two_person=True,
+            ppe=("arc-rated clothing and face shield", "insulating gloves", "safety shoes"),
+        ),
+        Task(
+            "sensor-check",
+            "Check a BMS sensor with a calibrated handheld",
+            ("heights",),
+            needs_isolation=False,
+            two_person=False,
+            ppe=("safety shoes",),
+        ),
+    )
+}
