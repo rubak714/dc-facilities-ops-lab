@@ -40,3 +40,10 @@ def test_balanced_phases_are_fine():
 
 def test_unknown_readings_are_ignored():
     assert rounds.check_round([reading("LIFT-1", "Mood", 3)]) == []
+
+
+def test_load_round_from_file(tmp_path):
+    p = tmp_path / "round.csv"
+    p.write_text("time,asset_id,reading,value,unit\n08:00,UPS-A,Load,61,%\n")
+    (f,) = rounds.check_round(rounds.load_round(p))
+    assert f.to_dict()["asset_id"] == "UPS-A"
