@@ -89,3 +89,9 @@ def test_ups_ratings_must_be_positive():
 
 def test_ups_check_serialises():
     assert power.ups_path_check(24, 0.9, 40, 36).to_dict()["load_kva"] == pytest.approx(26.67)
+
+
+def test_n_has_no_spare():
+    r = power.redundancy(10, 3, "N")
+    assert r.modules_installed == 3
+    assert not r.survives_one_failure(30)
