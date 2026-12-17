@@ -26,3 +26,10 @@ def test_new_gate_is_blocked():
     gate = SafetyGate.for_task("generator-run")
     with pytest.raises(SafetyGateError, match="checklist item"):
         gate.require_cleared()
+
+
+def test_ticked_gate_without_isolation_is_clear():
+    gate = SafetyGate.for_task("generator-run")
+    gate.tick_all()
+    gate.require_cleared()
+    assert gate.cleared
