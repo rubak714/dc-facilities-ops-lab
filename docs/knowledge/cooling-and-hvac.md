@@ -57,3 +57,10 @@ dcops cooling --vfd-hz 40
 Heat carried by water: P = flow × 4.186 × ΔT (kW, with flow in litres per second). 2 l/s
 warming up by 6 K carries about 50 kW. A **low ΔT** usually means the water is moving
 without picking up much heat, which wastes pump energy.
+
+## N+1 cooling, and the lesson of CRAH_TRIP
+
+Four 10 kW CRAHs for 26 kW of heat: three can carry it (N = 3), one is spare. On paper.
+In the lab, when CRAH-2 trips, the room still overheats near its racks, because capacity in
+kW is not the same as cold air in the right place. Containment and airflow matter as much
+as the number on the nameplate.
