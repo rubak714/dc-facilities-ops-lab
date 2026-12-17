@@ -31,3 +31,14 @@
 The catch with 2N: each path must stay **below 50 %** of its rating in normal use, or it
 cannot take the other path's load when it has to. That is why the walkthrough round flags
 a UPS above 50 %.
+
+## A grid outage in the lab
+
+1. 14:00 the grid drops on path A. UPS-A carries the load on battery.
+2. GEN-A starts. 14:01 the ATS moves path A onto the generator.
+3. 14:20 the grid comes back. The ATS waits five minutes to be sure it is stable.
+4. 14:25 back on the grid. The generator runs unloaded for five minutes to cool down.
+
+And in the `gen-fail` scenario, the generator never starts. UPS-A runs its battery flat in
+about eleven minutes and drops its output. Path B carries the whole site alone. Nothing goes
+dark, but for nine minutes the site has no electrical redundancy at all.
