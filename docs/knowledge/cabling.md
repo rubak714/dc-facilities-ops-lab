@@ -38,3 +38,10 @@ again.** And never look into a fibre or an optic: the laser light can be invisib
 ```bash
 dcops cabling
 ```
+
+## Self-check
+
+1. A copper run is 93 m from outlet to panel, with 3 m of patch cords. Pass or fail? Why?
+2. What is a split pair, and why does a cheap continuity tester miss it?
+3. Work out the loss budget for 300 m of OM4 with two connector pairs and one splice.
+4. What is the first thing you do when a fibre link fails its loss test?
