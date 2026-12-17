@@ -72,3 +72,8 @@ def test_generator_sequence(full_day):
 
 def test_generator_burns_fuel(full_day):
     assert full_day.rows[-1]["gen_a_fuel_pct"] < full_day.rows[0]["gen_a_fuel_pct"]
+
+
+def test_load_is_shared_between_paths(full_day):
+    r = full_day.rows[100]
+    assert r["ups_a_load_kw"] == pytest.approx(r["ups_b_load_kw"])
