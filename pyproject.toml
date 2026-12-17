@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dc-facilities-ops-lab"
+version = "0.1.0"
+description = "A hands-on Data Center Engineering Operations lab: power and cooling maths, BMS alarms, preventive maintenance, walkthrough rounds, incident reports, RCA and safe switching on a simulated data hall."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "rubaiya", email = "101013219+rubak714@users.noreply.github.com" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["data-center", "dceo", "facilities", "ups", "generator", "hvac", "bms", "maintenance"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Environment :: Console",
+    "Topic :: System :: Monitoring",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.5"]
+
+[project.scripts]
+dcops = "dcops.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/rubak714/dc-facilities-ops-lab"
+Issues = "https://github.com/rubak714/dc-facilities-ops-lab/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dcops = ["py.typed", "data/*.csv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# Prose-heavy catalogues and the dashboard CSS read better with long lines.
+"src/dcops/faults.py" = ["E501"]
+"src/dcops/dashboard.py" = ["E501"]
+"src/dcops/rounds.py" = ["E501"]
