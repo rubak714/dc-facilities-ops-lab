@@ -20,7 +20,7 @@
 ## Facts
 
 - Grid supply on path A was lost for 20 minutes.
-- UPS-A ran on battery for 11 minute(s), lowest charge 0 %.
+- UPS-A ran on battery for 11 minutes, lowest charge 0 %.
 - GEN-A never started.
 - UPS-A dropped its output for 9 minutes; UPS-B carried up to 27.4 kW alone (76 % of its rating).
 - The IT load stayed powered the whole time.

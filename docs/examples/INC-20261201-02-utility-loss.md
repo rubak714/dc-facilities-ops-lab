@@ -37,7 +37,7 @@ timeline
 ## Facts (from the data)
 
 - Grid supply on path A was lost for 20 minutes.
-- UPS-A ran on battery for 1 minute(s), lowest charge 91 %.
+- UPS-A ran on battery for 1 minute, lowest charge 91 %.
 - Path A ran on GEN-A for 24 minutes and used 2.1 % fuel.
 - The IT load stayed powered the whole time.
 - PM register: GEN-A 'Annual load bank test' was 11 days overdue on this day.
