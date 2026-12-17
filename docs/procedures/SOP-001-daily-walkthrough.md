@@ -22,3 +22,13 @@ shift.
 | 8 | EF-1 exhaust fan | Vibration | Below 4.5 mm/s |
 | 9 | Data hall | Cold aisle inlet, humidity, blanking panels, doors closed | Inlet 18 to 27 C, RH 20 to 70 % |
 | 10 | FD-1 fire panel | Normal, fault or disabled zones | Must be normal |
+
+## After the round
+
+1. Enter the readings in a CSV like [`walkthrough_round.csv`](../../src/dcops/data/walkthrough_round.csv)
+   and run `dcops round my-round.csv`.
+2. Every reading out of limits becomes a ticket with the asset, the value and the limit.
+3. Anything that could affect customers (fire panel fault, UPS alarm, cooling at N): tell
+   the shift lead **now**, do not wait for the end of the round.
+4. Compare with the last rounds. A slow trend (a battery a little warmer every day)
+   matters even inside the limits.
