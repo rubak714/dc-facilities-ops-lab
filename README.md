@@ -324,3 +324,19 @@ ruff format --check src tests   # formatting
 - **An escaping test** for the dashboard, because asset names are data, and data can be cheeky.
 
 ---
+
+## 🔧 Where the lab meets my hands
+
+A simulator teaches the logic. It cannot teach how a plant room sounds. So I keep a
+[hands-on lab log](docs/hands-on-lab/README.md) with twelve safe exercises: an energy meter
+on home devices (real power factor!), a desk fan against the affinity laws, a 24 hour
+temperature log, a one-week "round" at home, an RJ45 cable with a deliberate split pair,
+a certified first aid course...
+
+### 📸 Hands-on proof
+
+| Exercise | Date | Proof |
+|---|---|---|
+| *First entries coming soon* | | [proof page](docs/hands-on-lab/proof.md) |
+
+I add a row only after I have done the exercise myself, with a dated photo or screenshot.
