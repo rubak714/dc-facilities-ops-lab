@@ -126,3 +126,65 @@ def build_incidents(
             )
         )
     return incidents
+
+
+def to_markdown(incident: Incident, scenario: Scenario) -> str:
+    f = incident.fault
+    lines = [
+        f"# {incident.incident_id} {f.title} (simulated)",
+        "",
+        "> [!NOTE]",
+        f"> Written by `dcops incident` from scenario `{scenario.name}` (seed {scenario.seed}). "
+        "Training data only, no real site.",
+        "",
+        "| | |",
+        "|---|---|",
+        f"| **Asset** | {f.asset} |",
+        f"| **Severity** | {f.severity} |",
+        f"| **Window** | {scenario.start:%Y-%m-%d}, {incident.injected.window} |",
+        f"| **Procedure** | [{f.procedure}](../procedures/{f.procedure}) |",
+        "",
+        "## What happened",
+        "",
+        f.story,
+        "",
+        "## Timeline",
+        "",
+        "| Time | Event | Alarm | Severity |",
+        "|---|---|---|---|",
+    ]
+    lines += [f"| {e.clock} | {e.event} | `{e.alarm}` | {e.severity} |" for e in incident.events]
+    if incident.events:
+        lines += ["", "```mermaid", "timeline", f"    title {f.asset}, {f.title}"]
+        grouped: dict[str, list[str]] = {}
+        for e in incident.events:
+            verb = "raised" if e.event == "RAISE" else "cleared"
+            # Mermaid splits on ":", so the time is written 14.00 here
+            grouped.setdefault(e.clock.replace(":", "."), []).append(f"{e.alarm} {verb}")
+        for clock, items in grouped.items():
+            lines.append(f"    {clock} : " + " : ".join(items))
+        lines.append("```")
+    lines += ["", "## Facts (from the data)", ""]
+    lines += [f"- {x}" for x in incident.facts]
+    for s in incident.overdue_pm:
+        lines.append(
+            f"- PM register: {s.task.asset_id} '{s.task.pm_task}' was {s.days_overdue} days "
+            "overdue on this day."
+        )
+    lines += ["", "## Possible causes (not confirmed)", ""]
+    lines += [f"- {x}" for x in f.possible_causes]
+    lines += ["", "## Missing evidence", ""]
+    lines += [f"- [ ] {x}" for x in f.missing_evidence]
+    lines += ["", "## Immediate actions", ""]
+    lines += [f"{i}. {x}" for i, x in enumerate(f.immediate_actions, 1)]
+    lines += ["", "## Prevention", ""]
+    lines += [f"- {x}" for x in f.prevention]
+    lines += [
+        "",
+        "## Safety",
+        "",
+        f"Any hands-on work for this incident starts with `dcops safety {f.safety_task}`. "
+        "Nobody opens a panel because an alarm is red.",
+        "",
+    ]
+    return "\n".join(lines)
