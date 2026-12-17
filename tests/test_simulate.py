@@ -14,3 +14,7 @@ def test_one_reading_per_minute(full_day):
     assert len(full_day.rows) == 1440
     assert full_day.rows[0]["timestamp"] == "2026-12-01T00:00:00"
     assert full_day.rows[-1]["timestamp"] == "2026-12-01T23:59:00"
+
+
+def test_every_reading_has_every_field(full_day):
+    assert all(set(r) == set(simulate.FIELDS) for r in full_day.rows)
