@@ -392,3 +392,14 @@ Each page ends with self-check questions. No peeking.
 Know a fault I missed, or a better five whys? I would love to hear it. Start with
 [CONTRIBUTING.md](CONTRIBUTING.md), or use the [new fault form](../../issues/new?template=new_fault.yml).
 Please be kind, we follow a [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## 🙏 Acknowledgements
+
+- **[Claude](https://claude.ai)** (Anthropic's AI assistant) was my pair programmer and my
+  teacher on this project. It wrote most of the code, tests and docs and explained the
+  facilities topics I did not know yet. I directed it, reviewed it, ran it and learned from
+  it. The full story is in [How this was built](docs/how-this-was-built.md).
+- The five whys come from the Toyota Production System and the fishbone from Kaoru
+  Ishikawa. Still the best tools I know to turn a bad night into a better process.
+- Every technician who ever wrote a clear MOP and waited at the hold point. You are why the
+  lights stay on.
