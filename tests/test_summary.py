@@ -19,3 +19,12 @@ def build(name):
 @pytest.fixture(scope="module")
 def full_day():
     return build("full-day")
+
+
+def test_metrics(full_day):
+    m = full_day[-1]
+    assert m.minutes == 1440
+    assert m.it_availability_pct == 100.0
+    assert m.redundancy_lost_min == 90
+    assert m.on_generator_min == 24
+    assert m.alarms_by_severity == {"CRITICAL": 2, "MAJOR": 3, "MINOR": 1}
