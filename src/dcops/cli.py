@@ -275,3 +275,19 @@ def cmd_permits(args: argparse.Namespace, s: Style) -> int:
                 colour = "red" if i.blocking else "grey"
                 print(s(f"         {'✕' if i.blocking else '·'} {i.problem}", colour))
     return 0
+
+
+def cmd_training(args: argparse.Namespace, s: Style) -> int:
+    matrix = training.load_matrix(args.file)
+    gaps = training.gaps(matrix, SIM_DAY)
+    _heading(s, f"Training matrix on {SIM_DAY}")
+    for g in gaps:
+        colour = {"EXPIRED": "red", "EXPIRING": "amber"}.get(g.status, "grey")
+        when = f" ({g.expires})" if g.expires else ""
+        print(f"  {s(g.status.ljust(8), 'bold', colour)} {g.technician.ljust(10)} {g.label}{when}")
+    holes = training.uncovered(matrix, SIM_DAY)
+    for shift, comp in holes:
+        print(
+            s(f"  Shift {shift} has nobody valid for {training.COMPETENCES[comp]}", "bold", "red")
+        )
+    return 1 if holes else 0
