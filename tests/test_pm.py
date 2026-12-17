@@ -46,3 +46,8 @@ def test_days_overdue(statuses):
     crah = next(s for s in statuses if s.task.asset_id == "CRAH-2")
     assert crah.days_overdue == 32
     assert crah.days_left == -32
+
+
+def test_compliance(statuses):
+    assert pm.compliance_pct([]) == 100.0
+    assert 0 < pm.compliance_pct(statuses) < 100
