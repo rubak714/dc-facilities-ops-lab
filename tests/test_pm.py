@@ -12,3 +12,9 @@ TODAY = date(2026, 12, 1)
 @pytest.fixture(scope="module")
 def statuses():
     return pm.pm_status(pm.load_register(), TODAY)
+
+
+def test_bundled_register_loads():
+    tasks = pm.load_register()
+    assert len(tasks) >= 16
+    assert all(t.interval_days > 0 for t in tasks)
