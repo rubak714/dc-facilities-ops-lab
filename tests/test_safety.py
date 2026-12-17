@@ -33,3 +33,14 @@ def test_ticked_gate_without_isolation_is_clear():
     gate.tick_all()
     gate.require_cleared()
     assert gate.cleared
+
+
+def test_isolation_task_needs_all_five_rules():
+    gate = SafetyGate.for_task("breaker-isolation")
+    gate.tick_all()
+    for n in range(1, 5):
+        gate.apply_rule(n)
+    with pytest.raises(SafetyGateError, match="4 of 5"):
+        gate.require_cleared()
+    gate.apply_rule(5)
+    assert gate.cleared
