@@ -3,3 +3,17 @@
 import pytest
 
 from dcops import capacity
+
+
+def plan(units=4, current=27.0, margin=0.10, pf=0.9):
+    return capacity.racks_that_fit(
+        current_it_kw=current,
+        rack_kw=3,
+        power_factor=pf,
+        ups_kw=36,
+        ups_kva=40,
+        cooling_unit_kw=10,
+        cooling_units=units,
+        other_heat_kw=2,
+        margin=margin,
+    )
