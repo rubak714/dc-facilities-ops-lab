@@ -64,3 +64,9 @@ def test_alarms_check_is_perfect(capsys, scenario):
 def test_alarms_json(capsys):
     data = json.loads(run(capsys, "alarms", "--json", "--scenario", "crah-trip")[1])
     assert data["score"]["recall"] == 1.0
+
+
+def test_tickets(capsys):
+    out = run(capsys, "tickets", "--scenario", "gen-fail", "--at", "14:15")[1]
+    assert "UPS_A_OUTPUT_LOST" in out
+    assert "No open tickets" in run(capsys, "tickets", "--scenario", "calm-day")[1]
