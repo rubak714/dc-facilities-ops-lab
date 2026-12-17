@@ -86,3 +86,11 @@ def test_generator_failure_flattens_the_battery_and_path_b_takes_over():
     assert 5 <= len(lost) <= 15
     assert all(r["ups_a_load_kw"] == 0 and r["ups_b_load_kw"] > 20 for r in lost)
     assert min(r["ups_a_battery_pct"] for r in rows) == 0
+
+
+def test_it_load_is_always_carried():
+    for name in simulate.SCENARIOS:
+        for r in simulate.build_scenario(name).rows:
+            assert r["ups_a_load_kw"] + r["ups_b_load_kw"] == pytest.approx(
+                r["it_load_kw"], abs=0.02
+            )
