@@ -60,3 +60,7 @@ def test_without_hysteresis_the_alarm_would_flap():
     flappy = alarms.Rule(rule.name, rule.severity, 1, rule.check, rule.advice)
     ev = alarms.evaluate(series([28, 26.9, 27.2, 26.9, 27.2]), rules=[flappy])
     assert len(names(ev)) == 3
+
+
+def test_redundancy_alarm_raises_at_once():
+    assert names(alarms.evaluate([row(crah_running=3)])) == ["COOLING_REDUNDANCY_LOST"]
