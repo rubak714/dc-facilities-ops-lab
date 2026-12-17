@@ -32,3 +32,11 @@ That is why a UPS has **two ratings**. A 40 kVA / 36 kW UPS can carry 34 kW at P
 dcops power --load 34 --pf 0.9   # fits
 dcops power --load 34 --pf 0.8   # kVA is the limit
 ```
+
+## Three-phase power
+
+Big loads use three phases, 120 degrees apart. For a balanced load:
+
+**I = S / (√3 × V_LL)**
+
+24 kW at PF 0.9 is 26.7 kVA, so at 400 V: 26 667 / (1.732 × 400) ≈ **38.5 A per phase**.
