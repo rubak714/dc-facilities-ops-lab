@@ -68,3 +68,29 @@ class UpsCheck:
 
     def to_dict(self) -> dict:
         return asdict(self)
+
+
+def ups_path_check(load_kw: float, power_factor: float, ups_kva: float, ups_kw: float) -> UpsCheck:
+    """Check one UPS path against the full load.
+
+    A UPS has two ratings, kW and kVA. Whichever is exceeded first is the
+    constraint. At a poor power factor the kVA rating usually runs out first,
+    which surprises a lot of people (it surprised me).
+    """
+    if ups_kva <= 0 or ups_kw <= 0:
+        raise ValueError("UPS ratings must be positive")
+    load_kva = kva_from_kw(load_kw, power_factor)
+    kw_pct = 100 * load_kw / ups_kw
+    kva_pct = 100 * load_kva / ups_kva
+    if abs(kw_pct - kva_pct) < 0.05:
+        limit = "kW and kVA (equal)"
+    else:
+        limit = "kW" if kw_pct > kva_pct else "kVA"
+    return UpsCheck(
+        load_kw=round(load_kw, 2),
+        load_kva=round(load_kva, 2),
+        kw_loading_pct=round(kw_pct, 1),
+        kva_loading_pct=round(kva_pct, 1),
+        limiting_rating=limit,
+        survives_single_path_failure=kw_pct <= 100 and kva_pct <= 100,
+    )
