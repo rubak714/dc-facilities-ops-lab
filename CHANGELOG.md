@@ -3,6 +3,13 @@
 All notable changes to this project are written down here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- Generator fuel maths and `dcops generator`: burn rate, runtime above the reserve,
+  when to call the tanker, and warnings for wet stacking and low headroom.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added
