@@ -65,3 +65,9 @@ def test_ticket_ids_count_up():
     tickets = sla.open_tickets(alarms.evaluate(s.rows))
     assert [t.ticket_id for t in tickets][:2] == ["FAC-0001", "FAC-0002"]
     assert all(t.priority.name == "P1" for t in tickets)
+
+
+def test_humanize():
+    assert sla.humanize(timedelta(minutes=125)) == "2 h 05 min"
+    assert sla.humanize(timedelta(minutes=7)) == "7 min"
+    assert sla.humanize(timedelta(minutes=-15)) == "-15 min"
