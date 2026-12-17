@@ -24,3 +24,8 @@ def test_airflow_for_12_kw_at_10_k():
 
 def test_bigger_delta_t_needs_less_air():
     assert cooling.required_airflow_m3s(26, 15) < cooling.required_airflow_m3s(26, 10)
+
+
+def test_airflow_needs_a_positive_delta_t():
+    with pytest.raises(ValueError):
+        cooling.required_airflow_m3s(26, 0)
