@@ -106,3 +106,8 @@ def compliance_pct(statuses: list[PmStatus]) -> float:
         return 100.0
     ok = sum(1 for s in statuses if s.status != "OVERDUE")
     return round(100 * ok / len(statuses), 1)
+
+
+def overdue_for(statuses: list[PmStatus], asset_id: str) -> list[PmStatus]:
+    """Overdue tasks for one asset. Handy when that asset just failed."""
+    return [s for s in statuses if s.task.asset_id == asset_id and s.status == "OVERDUE"]
