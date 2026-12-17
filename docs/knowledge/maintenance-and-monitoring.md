@@ -32,3 +32,10 @@ schedule, the work orders and their history. The lab's `assets.csv` is a tiny CM
 Once a shift, a technician walks every critical room and writes down readings. Why do it by
 hand when there is a BMS? Because a BMS only sees what has a sensor. Your eyes, ears and
 nose find the oil drip, the new noise from a bearing, the warm smell from a panel.
+
+## BMS and EPMS
+
+- **BMS** (building management system): cooling, air handling, temperatures, humidity,
+  leak detection, often the alarm front end.
+- **EPMS** (electrical power monitoring system): breakers, meters, UPS, generators, power
+  quality.
