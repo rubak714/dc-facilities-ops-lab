@@ -18,3 +18,8 @@ def test_bundled_register_loads():
     tasks = pm.load_register()
     assert len(tasks) >= 16
     assert all(t.interval_days > 0 for t in tasks)
+
+
+def test_due_date():
+    task = pm.load_register()[0]
+    assert task.due_date() > task.last_done
