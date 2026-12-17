@@ -46,3 +46,9 @@ def test_cooling_with_vfd(capsys):
     code, out = run(capsys, "cooling", "--vfd-hz", "40")
     assert code == 0 and "affinity" in out
     assert run(capsys, "cooling", "--units", "3")[0] == 1
+
+
+def test_capacity(capsys):
+    code, out = run(capsys, "capacity", "--cooling-units", "5")
+    assert "New racks    1" in out
+    assert json.loads(run(capsys, "capacity", "--json")[1])["new_racks"] == 0
