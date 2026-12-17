@@ -47,3 +47,8 @@ If one phase carries much more than the others, that phase heats up, the neutral
 current, and breakers can trip early. The lab measures imbalance as the largest deviation
 from the average, in percent: L1 182 A, L2 179 A, L3 231 A gives 17.1 %. The round flags
 anything above 10 %.
+
+## Voltage tolerance
+
+The public grid in Europe may vary by about ±10 % (EN 50160). Equipment specifications are
+often tighter, so the lab's walkthrough limit for UPS output is 400 V ± 5 %.
