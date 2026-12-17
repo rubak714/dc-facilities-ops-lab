@@ -21,3 +21,9 @@ def test_bundled_round_findings():
 
 def test_reading_inside_limits_is_fine():
     assert rounds.check_round([reading("UPS-A", "Load", 34, "%")]) == []
+
+
+def test_reading_outside_limits_is_a_finding():
+    (f,) = rounds.check_round([reading("GEN-B", "Starter battery voltage", 22.1, "V")])
+    assert f.value == "22.1 V"
+    assert f.limit == "24 to 28.8"
