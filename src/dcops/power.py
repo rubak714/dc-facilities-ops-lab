@@ -166,3 +166,13 @@ def pue(total_facility_kw: float, it_kw: float) -> float:
     if it_kw <= 0:
         raise ValueError("IT load must be positive")
     return total_facility_kw / it_kw
+
+
+def current_imbalance_pct(currents: list[float]) -> float:
+    """Largest deviation from the average phase current, in % of the average."""
+    if not currents:
+        raise ValueError("need at least one current reading")
+    avg = sum(currents) / len(currents)
+    if avg == 0:
+        return 0.0
+    return 100 * max(abs(c - avg) for c in currents) / avg
