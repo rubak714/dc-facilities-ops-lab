@@ -92,3 +92,9 @@ def test_low_tank_says_call_the_tanker_now():
 def test_negative_lead_time_is_rejected():
     with pytest.raises(ValueError):
         generator.fuel_plan(24, 60, 200, 80, lead_time_h=-1)
+
+
+def test_fuel_plan_to_dict_is_json_friendly():
+    data = generator.fuel_plan(24, 60, 200, 80, lead_time_h=4).to_dict()
+    assert data["tanker_in_time"] is True
+    assert data["warnings"] == []
