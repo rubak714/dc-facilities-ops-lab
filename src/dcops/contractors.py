@@ -20,3 +20,25 @@ from pathlib import Path
 from dcops.data import read_bundled
 
 CRITICAL_PREFIXES = ("UPS", "GEN", "ATS", "SWG", "TX", "PDU", "BAT")
+
+
+@dataclass(frozen=True)
+class Permit:
+    permit_id: str
+    contractor: str
+    task: str
+    asset_id: str
+    path: str
+    start: datetime
+    end: datetime
+    mop_approved: bool
+    rams_received: bool
+    induction_done: bool
+    escort: str
+
+    @property
+    def critical(self) -> bool:
+        return self.asset_id.split("-")[0] in CRITICAL_PREFIXES
+
+    def overlaps(self, other: Permit) -> bool:
+        return self.start < other.end and other.start < self.end
