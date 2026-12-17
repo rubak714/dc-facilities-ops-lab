@@ -30,3 +30,10 @@ def test_vfd_speed_ratio():
     assert cooling.vfd_speed_ratio(30, base_hz=60) == pytest.approx(0.5)
     with pytest.raises(ValueError):
         cooling.vfd_speed_ratio(40, base_hz=0)
+
+
+def test_round_covers_mechanical_plant():
+    found = {(f.asset_id, f.reading) for f in rounds.check_round(rounds.load_round())}
+    assert ("VFD-AHU-1", "Heatsink temperature") in found
+    assert ("GEN-B", "Starter battery voltage") in found
+    assert ("CH-1", "Leaving chilled water temperature") not in found
