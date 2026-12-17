@@ -76,3 +76,8 @@ def test_fuel_plan_for_the_lab_site():
 def test_light_load_warns_about_wet_stacking():
     plan = generator.fuel_plan(10, 60, 200, 80, lead_time_h=4)
     assert any("wet stacking" in w for w in plan.warnings)
+
+
+def test_heavy_load_warns_about_headroom():
+    plan = generator.fuel_plan(45, 60, 200, 80, lead_time_h=4)
+    assert any("headroom" in w for w in plan.warnings)
