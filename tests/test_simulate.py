@@ -41,3 +41,8 @@ def test_calm_day_has_no_truth_and_no_trouble():
     s = simulate.build_scenario("calm-day")
     assert s.truth == []
     assert all(r["crah_running"] == 4 and r["utility_a_ok"] == 1 for r in s.rows)
+
+
+def test_full_day_ground_truth(full_day):
+    assert [f.code for f in full_day.truth] == ["CRAH_TRIP", "UTILITY_LOSS", "SENSOR_DRIFT"]
+    assert full_day.truth[0].window == "06:00 to 07:30"
