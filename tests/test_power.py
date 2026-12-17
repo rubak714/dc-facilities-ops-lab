@@ -116,3 +116,8 @@ def test_unknown_redundancy_scheme_is_rejected():
         power.redundancy(10, 3, "N+2N")
     with pytest.raises(ValueError):
         power.redundancy(10, 0, "N")
+
+
+def test_battery_runtime_rough_estimate():
+    # 480 V x 7 Ah x 0.8 = 2688 Wh usable; 12 kW / 0.94 = 12.77 kW from the battery
+    assert power.battery_runtime_minutes(12, 480, 7) == pytest.approx(12.6, abs=0.1)
