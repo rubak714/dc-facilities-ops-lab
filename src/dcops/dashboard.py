@@ -51,3 +51,7 @@ _REPLAY_FIELDS = (
     "inlet_temp_c",
     "gen_a_fuel_pct",
 )
+
+
+def _x(minute: int) -> float:
+    return PAD + (CHART_W - 2 * PAD) * minute / 1439
