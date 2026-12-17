@@ -63,3 +63,9 @@ Most maintenance is done by specialist contractors. The DCEO technician keeps th
 and keeps the customer load safe. `dcops permits` checks every permit to work for an
 approved MOP, a risk assessment (RAMS), a site induction and an escort on critical plant.
 And one rule above all: **never work on path A and path B at the same time.**
+
+## Near misses are gifts
+
+A near miss is an accident that did not happen, this time. Reporting it costs five minutes
+and might save someone's hand next month. A good safety culture thanks the person who
+reports it. A bad one makes them regret it.
