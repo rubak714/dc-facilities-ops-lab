@@ -322,3 +322,29 @@ def cmd_safety(args: argparse.Namespace, s: Style) -> int:
             )
         )
     return 0
+
+
+def cmd_explain(args: argparse.Namespace, s: Style) -> int:
+    f = faults.get(args.fault)
+    print(s(f"{f.code}: {f.title}", "bold", "teal"), s(f"[{f.severity}, {f.asset}]", "dim"))
+    print()
+    print(f"  {f.story}")
+    for title, items in (
+        ("You will see", f.symptoms),
+        ("It could be", f.possible_causes),
+        ("Still missing", f.missing_evidence),
+        ("Do now", f.immediate_actions),
+        ("Stop it happening again", f.prevention),
+    ):
+        print()
+        _heading(s, title)
+        for item in items:
+            print(f"  • {item}")
+    print()
+    print(
+        s(
+            f"  Procedure: docs/procedures/{f.procedure}   Safety: dcops safety {f.safety_task}",
+            "dim",
+        )
+    )
+    return 0
