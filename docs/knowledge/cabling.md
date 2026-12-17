@@ -21,3 +21,20 @@ pairs are mixed up. That is why the lab marks `CU-EPMS-007` as FAIL.
 |---|---|---|---|
 | OM3 / OM4 multimode | 50 µm | Inside the data hall, up to a few hundred metres | 3.5 dB/km at 850 nm |
 | OS2 single mode | about 9 µm | Between buildings, kilometres | 1.0 dB/km |
+
+## The loss budget
+
+Add up every loss along the link:
+
+**budget = fibre length × loss per km + connector pairs × 0.75 dB + splices × 0.3 dB**
+
+120 m of OM4 with two connector pairs: 0.42 + 1.5 = 1.92 dB. A measured 1.32 dB passes.
+A measured 2.10 dB on a 140 m link (budget 1.99 dB) fails, so clean and inspect the
+connectors and test again.
+
+Dirty connectors are the number one cause of fibre problems. **Inspect, clean, inspect
+again.** And never look into a fibre or an optic: the laser light can be invisible.
+
+```bash
+dcops cabling
+```
