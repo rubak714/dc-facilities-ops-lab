@@ -124,3 +124,16 @@ def _chart(
     )
     parts.append("</svg>")
     return f"<figure><figcaption>{escape(title)}</figcaption>{''.join(parts)}</figure>"
+
+
+def _spans(rows: list[dict], test) -> list[tuple[int, int]]:
+    spans, start = [], None
+    for i, r in enumerate(rows):
+        if test(r) and start is None:
+            start = i
+        elif not test(r) and start is not None:
+            spans.append((start, i))
+            start = None
+    if start is not None:
+        spans.append((start, len(rows) - 1))
+    return spans
