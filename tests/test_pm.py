@@ -65,3 +65,14 @@ def test_write_and_reload_schedule(tmp_path, statuses):
     text = path.read_text()
     assert text.startswith("status,asset_id")
     assert "OVERDUE,CRAH-2" in text
+
+
+def test_load_register_from_a_file(tmp_path):
+    p = tmp_path / "assets.csv"
+    p.write_text(
+        "asset_id,type,location,pm_task,interval_days,last_done,criticality\n"
+        "UPS-Z,UPS,Room Z,Check,90,2026-01-01,High\n"
+    )
+    (task,) = pm.load_register(p)
+    assert task.asset_id == "UPS-Z"
+    assert pm.pm_status([task], TODAY)[0].status == "OVERDUE"
