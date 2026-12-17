@@ -42,3 +42,11 @@ def test_utility_loss_facts(full_day):
     facts = " ".join(full_day[1][1].facts)
     assert "lost for 20 minutes" in facts
     assert "stayed powered" in facts
+
+
+def test_generator_failure_facts():
+    s = simulate.build_scenario("gen-fail")
+    (inc,) = incidents.build_incidents(s, alarms.evaluate(s.rows))
+    facts = " ".join(inc.facts)
+    assert "GEN-A never started" in facts
+    assert "UPS-B carried" in facts
