@@ -54,3 +54,109 @@ class AlarmEvent:
 
     def to_dict(self) -> dict:
         return asdict(self)
+
+
+def default_rules(site: Site = DEFAULT_SITE) -> list[Rule]:
+    """The alarm rules for the simulated hall, worst first."""
+    sensor_offset = site.supply_air_offset_c
+    return [
+        Rule(
+            "UTILITY_A_LOST",
+            "CRITICAL",
+            1,
+            lambda r: r["utility_a_ok"] == 0,
+            "Grid supply lost on path A. Confirm the generator started and the ATS "
+            "transferred. Tell the shift lead and follow EOP-001.",
+        ),
+        Rule(
+            "GEN_A_FAIL_TO_START",
+            "CRITICAL",
+            2,
+            lambda r: r["utility_a_ok"] == 0 and r["gen_a_running"] == 0,
+            "Generator did not start. Path A is on battery only. Escalate now and "
+            "confirm path B is healthy and can take the whole load.",
+        ),
+        Rule(
+            "UPS_A_ON_BATTERY",
+            "CRITICAL",
+            1,
+            lambda r: r["ups_a_on_battery"] == 1,
+            "UPS-A is running on battery. Watch the remaining runtime until the "
+            "generator takes the load. Confirm path B is healthy.",
+        ),
+        Rule(
+            "UPS_A_BATTERY_LOW",
+            "CRITICAL",
+            1,
+            lambda r: r["ups_a_battery_pct"] < BATTERY_LOW_PCT,
+            "UPS-A battery charge is low. If the supply does not come back, UPS-A "
+            "will drop its output. Prepare for path A loss.",
+            clear=lambda r: r["ups_a_battery_pct"] >= BATTERY_CLEAR_PCT,
+        ),
+        Rule(
+            "UPS_A_OUTPUT_LOST",
+            "CRITICAL",
+            1,
+            lambda r: r["ups_a_output_ok"] == 0,
+            "Path A no longer feeds the IT load. Everything runs on path B: the site "
+            "has no electrical redundancy left. Escalate and protect path B.",
+        ),
+        Rule(
+            "INLET_TEMP_HIGH",
+            "MAJOR",
+            3,
+            lambda r: r["inlet_temp_c"] > INLET_HIGH_C,
+            "Server inlet above the ASHRAE recommended 27 C. Check the cooling units, "
+            "airflow and blanking panels. Escalate per EOP-002.",
+            clear=lambda r: r["inlet_temp_c"] < INLET_CLEAR_C,
+        ),
+        Rule(
+            "COOLING_REDUNDANCY_LOST",
+            "MAJOR",
+            1,
+            lambda r: r["crah_running"] <= site.crah_needed,
+            "Cooling is running at N with no spare unit. One more failure and the "
+            "hall overheats. Tell the shift lead and check the failed unit.",
+        ),
+        Rule(
+            "GEN_A_ON_LOAD",
+            "MAJOR",
+            1,
+            lambda r: r["ats_a_on_gen"] == 1,
+            "Path A is running on the generator. Watch fuel, generator alarms and the "
+            "UPS battery recharge.",
+        ),
+        Rule(
+            "GEN_A_FUEL_LOW",
+            "MAJOR",
+            1,
+            lambda r: r["gen_a_fuel_pct"] < FUEL_LOW_PCT,
+            "Generator fuel below 50 %. Arrange refuelling per site procedure.",
+        ),
+        Rule(
+            "2N_CAPACITY_EXCEEDED",
+            "MAJOR",
+            5,
+            lambda r: r["ups_a_load_kw"] + r["ups_b_load_kw"]
+            > CAPACITY_WARN_FRACTION * site.ups_kw,
+            "Total load is close to the rating of ONE path. If a path fails, the other "
+            "could overload. Review capacity before adding racks.",
+        ),
+        Rule(
+            "SENSOR_DISAGREEMENT",
+            "MINOR",
+            10,
+            lambda r: abs((r["inlet_temp_c"] - sensor_offset) - r["supply_air_sensor_c"])
+            > SENSOR_DISAGREE_C,
+            "The supply air sensor disagrees with the inlet readings. Possible sensor "
+            "fault. Check with a calibrated handheld before acting on it.",
+        ),
+        Rule(
+            "HUMIDITY_OUT_OF_RANGE",
+            "MINOR",
+            5,
+            lambda r: not HUMIDITY_RANGE[0] <= r["humidity_pct"] <= HUMIDITY_RANGE[1],
+            "Relative humidity outside 20 to 70 %. Too dry means static, too wet "
+            "means condensation. Check the humidifier and the dew point.",
+        ),
+    ]
