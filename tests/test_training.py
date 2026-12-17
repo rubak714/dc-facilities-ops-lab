@@ -26,3 +26,8 @@ def test_expired_expiring_and_missing():
 def test_missing_only_counts_for_shift_critical_skills():
     gaps = training.gaps([tech()], TODAY)
     assert {g.competence for g in gaps} == set(training.SHIFT_CRITICAL)
+
+
+def test_worst_first():
+    row = tech(lv_switching="2026-11-01", generator_ops="2026-12-15")
+    assert training.gaps([row], TODAY)[0].status == "EXPIRED"
