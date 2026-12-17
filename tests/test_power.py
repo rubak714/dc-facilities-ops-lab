@@ -24,3 +24,9 @@ def test_power_triangle_closes():
 
 def test_unity_power_factor_has_no_reactive_power():
     assert power.kvar(10, 1.0) == pytest.approx(0.0)
+
+
+@pytest.mark.parametrize("pf", [0, -0.5, 1.2])
+def test_power_factor_outside_range_is_rejected(pf):
+    with pytest.raises(ValueError):
+        power.kva_from_kw(10, pf)
