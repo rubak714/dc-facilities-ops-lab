@@ -42,3 +42,7 @@ def test_a_healthy_reading_raises_nothing():
 
 def test_one_hot_reading_is_not_an_alarm():
     assert names(alarms.evaluate(series([22, 28, 22, 22]))) == []
+
+
+def test_three_hot_readings_in_a_row_are():
+    assert names(alarms.evaluate(series([22, 28, 28, 28]))) == ["INLET_TEMP_HIGH"]
