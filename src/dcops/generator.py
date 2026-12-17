@@ -64,3 +64,27 @@ def runtime_hours(
         raise ValueError("reserve must be between 0 and 100 %")
     usable_l = max(0.0, tank_l * (fuel_pct - reserve_pct) / 100)
     return usable_l / fuel_burn_l_per_h(load_kw, rated)
+
+
+@dataclass(frozen=True)
+class FuelPlan:
+    load_kw: float
+    rated_kw: float
+    loading_pct: float
+    burn_l_per_h: float
+    usable_l: float
+    runtime_h: float
+    lead_time_h: float
+    call_tanker_within_h: float
+    warnings: tuple[str, ...]
+
+    @property
+    def tanker_in_time(self) -> bool:
+        """True while there is still time to order fuel before the tank runs low."""
+        return self.call_tanker_within_h > 0
+
+    def to_dict(self) -> dict:
+        data = asdict(self)
+        data["warnings"] = list(self.warnings)
+        data["tanker_in_time"] = self.tanker_in_time
+        return data
