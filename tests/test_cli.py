@@ -29,3 +29,9 @@ def test_brief(capsys):
 def test_scenarios_and_faults(capsys):
     assert "gen-fail" in run(capsys, "scenarios")[1]
     assert "SENSOR_DRIFT" in run(capsys, "faults")[1]
+
+
+def test_power_fails_when_one_path_cannot_carry_it(capsys):
+    code, out = run(capsys, "power", "--load", "34", "--pf", "0.8")
+    assert code == 1
+    assert "kVA" in out
