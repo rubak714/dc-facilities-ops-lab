@@ -35,3 +35,9 @@ blanking panel is a tiny thing that causes real hot spots.
 
 The ASHRAE TC 9.9 recommended range for server inlet air is **18 to 27 C**. The lab raises
 `INLET_TEMP_HIGH` above 27 C (after three readings in a row) and clears it below 26 C.
+
+## Humidity and dew point
+
+Too dry: static electricity. Too wet: condensation, when a surface is colder than the
+**dew point**. The lab uses the Magnus formula: 22 C at 45 % RH has a dew point of about
+9.5 C.
