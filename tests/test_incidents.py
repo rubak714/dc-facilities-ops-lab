@@ -58,3 +58,11 @@ def test_markdown_keeps_facts_and_causes_apart(full_day):
     assert md.index("## Facts") < md.index("## Possible causes") < md.index("## Missing evidence")
     assert "```mermaid" in md
     assert "dcops safety crah-filter-change" in md
+
+
+def test_mermaid_times_have_no_colons(full_day):
+    s, incs = full_day
+    md = incidents.to_markdown(incs[1], s)
+    block = md.split("```mermaid")[1].split("```")[0]
+    assert "14.00 :" in block
+    assert "14:00" not in block
