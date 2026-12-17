@@ -44,3 +44,58 @@ def _minute(ts: str) -> int:
 
 def _clock(minute: int) -> str:
     return f"{minute // 60:02d}:{minute % 60:02d}"
+
+
+def _facts(code: str, rows: list[dict], events: list[AlarmEvent], site) -> list[str]:
+    window = [r for r in rows if r["_in_window"]]
+    facts: list[str] = []
+    if code == "CRAH_TRIP":
+        low = min(r["crah_running"] for r in window)
+        peak = max(window, key=lambda r: r["inlet_temp_c"])
+        hot = sum(1 for r in window if r["inlet_temp_c"] > alarm_engine.INLET_HIGH_C)
+        facts += [
+            f"Running cooling units dropped from {site.crah_installed} to {low}.",
+            f"Inlet temperature peaked at {peak['inlet_temp_c']:.1f} C at {peak['timestamp'][11:16]}.",
+            f"Inlet was above {alarm_engine.INLET_HIGH_C:g} C for {hot} minutes.",
+            f"Remaining fans reached {max(r['crah_fan_pct'] for r in window):.0f} % speed.",
+        ]
+        first = {e.alarm: _minute(e.timestamp) for e in reversed(events) if e.event == "RAISE"}
+        if {"COOLING_REDUNDANCY_LOST", "INLET_TEMP_HIGH"} <= first.keys():
+            lead = first["INLET_TEMP_HIGH"] - first["COOLING_REDUNDANCY_LOST"]
+            facts.append(f"The redundancy alarm came {lead} minutes before the temperature alarm.")
+    elif code in ("UTILITY_LOSS", "GEN_FAIL_TO_START"):
+        lost = sum(1 for r in window if r["utility_a_ok"] == 0)
+        battery = sum(r["ups_a_on_battery"] for r in window)
+        on_gen = sum(r["ats_a_on_gen"] for r in window)
+        low_batt = min(r["ups_a_battery_pct"] for r in window)
+        facts += [
+            f"Grid supply on path A was lost for {lost} minutes.",
+            f"UPS-A ran on battery for {battery} minute(s), lowest charge {low_batt:.0f} %.",
+        ]
+        if on_gen:
+            fuel = window[0]["gen_a_fuel_pct"] - window[-1]["gen_a_fuel_pct"]
+            facts.append(f"Path A ran on GEN-A for {on_gen} minutes and used {fuel:.1f} % fuel.")
+        else:
+            facts.append("GEN-A never started.")
+        out = [r for r in window if r["ups_a_output_ok"] == 0]
+        if out:
+            peak_b = max(r["ups_b_load_kw"] for r in out)
+            facts.append(
+                f"UPS-A dropped its output for {len(out)} minutes; UPS-B carried up to "
+                f"{peak_b:.1f} kW alone ({100 * peak_b / site.ups_kw:.0f} % of its rating)."
+            )
+        dropped = any(r["ups_a_load_kw"] + r["ups_b_load_kw"] < r["it_load_kw"] - 0.01 for r in window)
+        facts.append(
+            "The IT load lost power." if dropped else "The IT load stayed powered the whole time."
+        )
+    elif code == "SENSOR_DRIFT":
+        gap = [
+            abs((r["inlet_temp_c"] - site.supply_air_offset_c) - r["supply_air_sensor_c"])
+            for r in window
+        ]
+        facts += [
+            f"The supply air sensor drifted up to {max(gap):.1f} C away from what the inlet readings predict.",
+            f"Inlet temperature stayed between {min(r['inlet_temp_c'] for r in window):.1f} and "
+            f"{max(r['inlet_temp_c'] for r in window):.1f} C, so the room itself was fine.",
+        ]
+    return facts
