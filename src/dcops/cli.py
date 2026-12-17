@@ -54,3 +54,7 @@ def _banner(s: Style, scenario: simulate.Scenario | None = None) -> None:
         parts.append(f"{scenario.start:%Y-%m-%d}")
     print(f" {s('·', 'dim')} ".join(parts))
     print()
+
+
+def _heading(s: Style, text: str) -> None:
+    print(s(f"▌ {text}", "bold", "teal"))
