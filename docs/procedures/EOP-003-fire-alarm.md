@@ -5,3 +5,13 @@
 
 **Trigger:** fire alarm or pre-alarm from the fire detection panel (FD-1).
 **Goal:** people safe first. Then the building. Then the equipment.
+
+## Steps
+
+1. **Life safety first.** If the alarm says evacuate, or you see smoke or fire: leave by the
+   nearest exit, go to the assembly point, follow the fire warden.
+2. Never enter a room where a gas suppression system has released or is about to release.
+3. If it is a pre-alarm and it is safe: read the zone on the panel, tell the shift lead and
+   site security, and follow the site procedure for investigation. Never alone.
+4. Call the fire brigade (112 in Germany) as the site procedure says.
+5. Do not reset the panel until the cause is known and the site procedure allows it.
