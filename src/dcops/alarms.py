@@ -28,3 +28,13 @@ HUMIDITY_RANGE = (20.0, 70.0)
 SEVERITY_RANK = {"CRITICAL": 0, "MAJOR": 1, "MINOR": 2, "INFO": 3}
 
 Check = Callable[[dict], bool]
+
+
+@dataclass(frozen=True)
+class Rule:
+    name: str
+    severity: str
+    persist: int
+    check: Check
+    advice: str
+    clear: Check | None = None  # hysteresis: the alarm only clears when this is true
