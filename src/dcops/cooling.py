@@ -70,3 +70,10 @@ def n_plus_1_check(heat_kw: float, unit_kw: float, units: int) -> CoolingCheck:
         headroom_after_failure_kw=round(after - heat_kw, 2),
         survives_one_unit_failure=after >= heat_kw,
     )
+
+
+def units_needed(heat_kw: float, unit_kw: float) -> int:
+    """N: the smallest number of units that can carry the heat on their own."""
+    if unit_kw <= 0:
+        raise ValueError("unit capacity must be positive")
+    return max(1, math.ceil(heat_kw / unit_kw))
