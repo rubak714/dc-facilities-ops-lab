@@ -226,3 +226,17 @@ you, and finds a missing risk assessment as well.
 </details>
 
 ---
+
+## 🔔 Alarms you can trust
+
+An alarm that cries wolf gets ignored. So every rule has **persistence** (it must be true
+for several readings in a row) and some have **hysteresis** (raise above 27 C, clear only
+below 26 C). The simulator remembers what it really broke, so the engine can be scored:
+
+<p align="center"><img src="docs/assets/demo-alarms.png" alt="dcops alarms for the gen-fail scenario: utility lost, UPS on battery, generator fail to start, battery low, UPS output lost, with precision 100% and recall 100%" width="680"></p>
+
+Across all six scenarios and several seeds: **precision 100 %, recall 100 %**, and
+`calm-day` raises nothing at all. A [test](tests/test_alarms.py) keeps it that way, and
+another one switches hysteresis off just to prove the alarm would flap.
+
+---
