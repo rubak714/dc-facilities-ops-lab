@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" role="img" aria-labelledby="t d">
+  <title id="t">2N power chain of the simulated data hall</title>
+  <desc id="d">Two independent paths, A and B. Each path: utility supply, transformer, ATS with a diesel generator, UPS with batteries, PDU, then both paths meet at the servers, which have two power supplies each.</desc>
+  <style>
+    .box{fill:#12313B;stroke:#1FC8B5;stroke-width:2.5}
+    .gen{fill:#2B2410;stroke:#FFB000;stroke-width:2.5}
+    .bat{fill:#10262D;stroke:#4EA8FF;stroke-width:2.5}
+    .w{stroke:#1FC8B5;stroke-width:5;fill:none}
+    .wg{stroke:#FFB000;stroke-width:4;fill:none;stroke-dasharray:8 6}
+    .l{font:700 15px Segoe UI,Roboto,Arial,sans-serif;fill:#E8F1F2;text-anchor:middle}
+    .s{font:12px Segoe UI,Roboto,Arial,sans-serif;fill:#8FB3BA;text-anchor:middle}
+    .h{font:700 13px Segoe UI,Roboto,Arial,sans-serif;fill:#1FC8B5;letter-spacing:2px}
+  </style>
+  <rect width="980" height="420" rx="16" fill="#0B1F26"/>
+  <text x="24" y="34" class="h">PATH A</text>
+  <text x="24" y="250" class="h">PATH B</text>
+  <!-- path A -->
+  <path class="w" d="M120 80 H170 M270 80 H320 M420 80 H500 M600 80 H650 M750 80 H800 Q830 80 830 150 V180"/>
+  <rect class="box" x="20" y="52" width="100" height="56" rx="8"/><text class="l" x="70" y="78">Utility</text><text class="s" x="70" y="96">grid, MV</text>
+  <rect class="box" x="170" y="52" width="100" height="56" rx="8"/><text class="l" x="220" y="78">TX-A</text><text class="s" x="220" y="96">MV → 400 V</text>
+  <rect class="box" x="320" y="52" width="100" height="56" rx="8"/><text class="l" x="370" y="78">ATS-A</text><text class="s" x="370" y="96">picks a source</text>
+  <rect class="gen" x="320" y="140" width="100" height="56" rx="8"/><text class="l" x="370" y="166">GEN-A</text><text class="s" x="370" y="184">diesel, ~10 s</text>
+  <path class="wg" d="M370 140 V108"/>
+  <rect class="box" x="500" y="52" width="100" height="56" rx="8"/><text class="l" x="550" y="78">UPS-A</text><text class="s" x="550" y="96">40 kVA / 36 kW</text>
+  <rect class="bat" x="500" y="140" width="100" height="44" rx="8"/><text class="l" x="550" y="167">battery</text>
+  <path class="w" d="M550 140 V108" stroke-width="3"/>
+  <rect class="box" x="650" y="52" width="100" height="56" rx="8"/><text class="l" x="700" y="78">PDU-A</text><text class="s" x="700" y="96">to the racks</text>
+  <!-- path B -->
+  <path class="w" d="M120 300 H170 M270 300 H320 M420 300 H500 M600 300 H650 M750 300 H800 Q830 300 830 240 V210"/>
+  <rect class="box" x="20" y="272" width="100" height="56" rx="8"/><text class="l" x="70" y="298">Utility</text><text class="s" x="70" y="316">second feed</text>
+  <rect class="box" x="170" y="272" width="100" height="56" rx="8"/><text class="l" x="220" y="298">TX-B</text><text class="s" x="220" y="316">MV → 400 V</text>
+  <rect class="box" x="320" y="272" width="100" height="56" rx="8"/><text class="l" x="370" y="298">ATS-B</text><text class="s" x="370" y="316">picks a source</text>
+  <rect class="gen" x="320" y="350" width="100" height="56" rx="8"/><text class="l" x="370" y="376">GEN-B</text><text class="s" x="370" y="394">diesel</text>
+  <path class="wg" d="M370 350 V328"/>
+  <rect class="box" x="500" y="272" width="100" height="56" rx="8"/><text class="l" x="550" y="298">UPS-B</text><text class="s" x="550" y="316">40 kVA / 36 kW</text>
+  <rect class="bat" x="500" y="350" width="100" height="44" rx="8"/><text class="l" x="550" y="377">battery</text>
+  <path class="w" d="M550 350 V328" stroke-width="3"/>
+  <rect class="box" x="650" y="272" width="100" height="56" rx="8"/><text class="l" x="700" y="298">PDU-B</text><text class="s" x="700" y="316">to the racks</text>
+  <!-- load -->
+  <rect x="756" y="180" width="214" height="60" rx="10" fill="#1FC8B5"/>
+  <text x="863" y="206" class="l" fill="#0B1F26" style="fill:#0B1F26">IT load ~24 kW</text>
+  <text x="863" y="226" class="s" style="fill:#0B1F26">every server has PSU A + PSU B</text>
+  <text x="520" y="214" class="s" style="font-size:13px">each path can carry ALL the load alone,</text>
+  <text x="520" y="232" class="s" style="font-size:13px">so one whole path can fail (or be maintained)</text>
+</svg>
