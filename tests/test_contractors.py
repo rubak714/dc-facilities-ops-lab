@@ -32,3 +32,8 @@ def test_missing_paperwork_blocks():
     issues = contractors.check_permits(p)
     assert len([i for i in issues if i.blocking]) == 3
     assert contractors.ready_to_start(p, issues) == []
+
+
+def test_critical_plant_needs_an_escort():
+    p = [permit(asset="UPS-A", escort="")]
+    assert any("escort" in i.problem and i.blocking for i in contractors.check_permits(p))
