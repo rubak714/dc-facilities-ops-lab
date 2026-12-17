@@ -106,3 +106,13 @@ def open_tickets(
         elif e.alarm in open_by_alarm:
             open_by_alarm.pop(e.alarm).resolved = t
     return tickets
+
+
+def queue(tickets: list[Ticket], now: datetime) -> list[Ticket]:
+    """Open tickets in the order to work them: priority, then least time left."""
+    order = {"breached": 0, "at-risk": 1, "on-track": 2}
+    still_open = [t for t in tickets if t.resolved is None]
+    return sorted(
+        still_open,
+        key=lambda t: (t.priority.name, order[t.state(now)], t.time_left(now)),
+    )
