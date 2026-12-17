@@ -122,3 +122,10 @@ def fan_affinity(speed_ratio: float) -> dict[str, float]:
         "pressure": speed_ratio**2,
         "power": speed_ratio**3,
     }
+
+
+def vfd_speed_ratio(frequency_hz: float, base_hz: float = 50.0) -> float:
+    """Motor speed as a fraction of base speed, from the VFD output frequency."""
+    if base_hz <= 0:
+        raise ValueError("base frequency must be positive")
+    return frequency_hz / base_hz
