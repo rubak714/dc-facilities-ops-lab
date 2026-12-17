@@ -38,3 +38,7 @@ def names(events, kind="RAISE"):
 
 def test_a_healthy_reading_raises_nothing():
     assert alarms.evaluate([row()]) == []
+
+
+def test_one_hot_reading_is_not_an_alarm():
+    assert names(alarms.evaluate(series([22, 28, 22, 22]))) == []
