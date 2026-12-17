@@ -42,3 +42,10 @@ class Permit:
 
     def overlaps(self, other: Permit) -> bool:
         return self.start < other.end and other.start < self.end
+
+
+@dataclass(frozen=True)
+class PermitIssue:
+    permit_id: str
+    problem: str
+    blocking: bool
