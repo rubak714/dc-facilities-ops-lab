@@ -35,3 +35,14 @@ def rated_kw(kva: float, power_factor: float = GENERATOR_RATED_PF) -> float:
     if kva <= 0:
         raise ValueError("generator kVA must be positive")
     return kva * power_factor
+
+
+def fuel_burn_l_per_h(load_kw: float, rated: float) -> float:
+    """Diesel burnt per hour at this load (straight line model, see module notes)."""
+    if rated <= 0:
+        raise ValueError("rated kW must be positive")
+    if load_kw < 0:
+        raise ValueError("load cannot be negative")
+    if load_kw > rated:
+        raise ValueError(f"load {load_kw:g} kW is above the rating of {rated:g} kW")
+    return NO_LOAD_L_PER_KW_H * rated + LOAD_L_PER_KW_H * load_kw
