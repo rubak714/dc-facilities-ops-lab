@@ -340,3 +340,18 @@ a certified first aid course...
 | *First entries coming soon* | | [proof page](docs/hands-on-lab/proof.md) |
 
 I add a row only after I have done the exercise myself, with a dated photo or screenshot.
+
+## 📚 Learn with me
+
+| Read | You will learn |
+|---|---|
+| [My learning journey](docs/learning-journey/README.md) | What I did not know, how I learned it, what I still need |
+| [Electrical basics](docs/knowledge/electrical-basics.md) | kW vs. kVA, power factor, three-phase, imbalance |
+| [The power chain](docs/knowledge/power-chain.md) | Grid to server, ATS, generator, UPS, N+1 vs. 2N |
+| [Cooling and HVAC](docs/knowledge/cooling-and-hvac.md) | Heat load, CRAHs, chillers, VFDs, affinity laws |
+| [Maintenance and monitoring](docs/knowledge/maintenance-and-monitoring.md) | PM, rounds, BMS, EPMS, alarms people trust |
+| [Low voltage cabling](docs/knowledge/cabling.md) | Copper channel rules, fibre loss budgets |
+
+Each page ends with self-check questions. No peeking.
+
+---
