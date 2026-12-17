@@ -58,3 +58,10 @@ def test_overdue_for_one_asset(statuses):
         "Quarterly filter change and belt check"
     ]
     assert pm.overdue_for(statuses, "CRAH-1") == []
+
+
+def test_write_and_reload_schedule(tmp_path, statuses):
+    path = pm.write_schedule(statuses, tmp_path / "pm.csv")
+    text = path.read_text()
+    assert text.startswith("status,asset_id")
+    assert "OVERDUE,CRAH-2" in text
