@@ -43,3 +43,10 @@ def test_at_unity_power_factor_the_kw_rating_is_reported():
 
 def test_never_negative_racks():
     assert plan(current=40).new_racks == 0
+
+
+def test_bad_inputs_are_rejected():
+    with pytest.raises(ValueError):
+        capacity.racks_that_fit(10, 0, 0.9, 36, 40, 10, 4)
+    with pytest.raises(ValueError):
+        plan(margin=1.0)
