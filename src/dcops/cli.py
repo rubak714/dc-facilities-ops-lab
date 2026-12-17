@@ -476,3 +476,125 @@ def cmd_dashboard(args: argparse.Namespace, s: Style) -> int:
 
 
 # ---------------------------------------------------------------------------- parser
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        prog="dcops",
+        description="DC Facilities Ops Lab: practise DCEO work on a simulated data hall.",
+    )
+    p.add_argument("--version", action="version", version=f"dcops {__version__}")
+    p.add_argument("--no-color", action="store_true", help="plain text output")
+    sub = p.add_subparsers(dest="command", required=True, metavar="COMMAND")
+
+    def scen(sp: argparse.ArgumentParser) -> None:
+        sp.add_argument("--scenario", default=simulate.DEFAULT_SCENARIO, choices=simulate.SCENARIOS)
+        sp.add_argument("--seed", type=int, default=simulate.DEFAULT_SEED)
+
+    sp = sub.add_parser("brief", help="the shift briefing: what needs me today?")
+    scen(sp)
+    sp.set_defaults(func=cmd_brief)
+
+    sub.add_parser("scenarios", help="list the simulated days").set_defaults(func=cmd_scenarios)
+    sub.add_parser("faults", help="list the fault catalogue").set_defaults(func=cmd_faults)
+
+    sp = sub.add_parser("power", help="UPS path check, kVA and current")
+    sp.add_argument("--load", type=float, default=24.0, help="IT load in kW")
+    sp.add_argument("--pf", type=float, default=0.9, help="power factor")
+    sp.add_argument("--voltage", type=float, default=400.0, help="line voltage")
+    sp.add_argument("--ups-kva", type=float, default=DEFAULT_SITE.ups_kva)
+    sp.add_argument("--ups-kw", type=float, default=DEFAULT_SITE.ups_kw)
+    sp.add_argument("--json", action="store_true")
+    sp.set_defaults(func=cmd_power)
+
+    sp = sub.add_parser("cooling", help="heat load, airflow and N+1 check")
+    sp.add_argument("--it", type=float, default=24.0, help="IT load in kW")
+    sp.add_argument(
+        "--other", type=float, default=DEFAULT_SITE.other_heat_kw, help="other heat in kW"
+    )
+    sp.add_argument("--unit-kw", type=float, default=DEFAULT_SITE.crah_unit_kw)
+    sp.add_argument("--units", type=int, default=DEFAULT_SITE.crah_installed)
+    sp.add_argument("--delta-t", type=float, default=12.0, help="air temperature rise in K")
+    sp.add_argument(
+        "--vfd-hz", type=float, default=None, help="show fan affinity at this frequency"
+    )
+    sp.add_argument("--json", action="store_true")
+    sp.set_defaults(func=cmd_cooling)
+
+    sp = sub.add_parser("capacity", help="how many new racks still fit?")
+    sp.add_argument("--current", type=float, default=27.0, help="IT load today in kW")
+    sp.add_argument("--rack-kw", type=float, default=3.0)
+    sp.add_argument("--cooling-units", type=int, default=DEFAULT_SITE.crah_installed)
+    sp.add_argument("--margin", type=float, default=0.10)
+    sp.add_argument("--json", action="store_true")
+    sp.set_defaults(func=cmd_capacity)
+
+    sp = sub.add_parser("simulate", help="write one simulated day of telemetry to CSV")
+    scen(sp)
+    sp.add_argument("-o", "--output", default="out/telemetry.csv")
+    sp.set_defaults(func=cmd_simulate)
+
+    sp = sub.add_parser("alarms", help="run the alarm engine over a simulated day")
+    scen(sp)
+    sp.add_argument("--check", action="store_true", help="score against the ground truth")
+    sp.add_argument("--advice", action="store_true", help="print what to do for each alarm")
+    sp.add_argument("--json", action="store_true")
+    sp.set_defaults(func=cmd_alarms)
+
+    sp = sub.add_parser("tickets", help="the SLA ticket queue at a time of day")
+    scen(sp)
+    sp.add_argument("--at", default="14:05", help="time of day, HH:MM")
+    sp.add_argument("--response", type=int, default=3, help="minutes to pick a ticket up")
+    sp.set_defaults(func=cmd_tickets)
+
+    sp = sub.add_parser("pm", help="preventive maintenance status")
+    sp.add_argument("--register", help="asset register CSV (default: bundled example)")
+    sp.add_argument("--all", action="store_true", help="also list tasks that are OK")
+    sp.add_argument("-o", "--output", help="write the schedule as CSV")
+    sp.add_argument("--json", action="store_true")
+    sp.set_defaults(func=cmd_pm)
+
+    sp = sub.add_parser("round", help="check a walkthrough round")
+    sp.add_argument("file", nargs="?", help="round CSV (default: bundled example)")
+    sp.add_argument("--json", action="store_true")
+    sp.set_defaults(func=cmd_round)
+
+    sp = sub.add_parser("permits", help="check contractor permits to work")
+    sp.add_argument("file", nargs="?")
+    sp.set_defaults(func=cmd_permits)
+
+    sp = sub.add_parser("training", help="training matrix gaps and shift coverage")
+    sp.add_argument("file", nargs="?")
+    sp.set_defaults(func=cmd_training)
+
+    sp = sub.add_parser("cabling", help="check copper and fibre certification results")
+    sp.add_argument("file", nargs="?")
+    sp.set_defaults(func=cmd_cabling)
+
+    sp = sub.add_parser("safety", help="the checklist before a task")
+    sp.add_argument("task", nargs="?", choices=list(safety.TASKS))
+    sp.set_defaults(func=cmd_safety)
+
+    sp = sub.add_parser("explain", help="the whole story of one fault")
+    sp.add_argument("fault")
+    sp.set_defaults(func=cmd_explain)
+
+    for name, func, default, help_ in (
+        ("incident", cmd_incident, "out/incidents", "write incident reports"),
+        ("rca", cmd_rca, "out/rca", "write RCA meeting packs"),
+    ):
+        sp = sub.add_parser(name, help=help_)
+        scen(sp)
+        sp.add_argument("-o", "--output", default=default)
+        sp.set_defaults(func=func)
+
+    sp = sub.add_parser("summary", help="the trend summary for management")
+    scen(sp)
+    sp.add_argument("-o", "--output")
+    sp.set_defaults(func=cmd_summary)
+
+    sp = sub.add_parser("dashboard", help="write the offline site dashboard")
+    scen(sp)
+    sp.add_argument("-o", "--output", default="out/site.html")
+    sp.set_defaults(func=cmd_dashboard)
+    return p
