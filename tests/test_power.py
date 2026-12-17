@@ -136,3 +136,11 @@ def test_pue():
     assert power.pue(36, 24) == pytest.approx(1.5)
     with pytest.raises(ValueError):
         power.pue(10, 0)
+
+
+def test_current_imbalance():
+    assert power.current_imbalance_pct([182, 179, 231]) == pytest.approx(17.1, abs=0.1)
+    assert power.current_imbalance_pct([100, 100, 100]) == pytest.approx(0.0)
+    assert power.current_imbalance_pct([0, 0, 0]) == 0.0
+    with pytest.raises(ValueError):
+        power.current_imbalance_pct([])
