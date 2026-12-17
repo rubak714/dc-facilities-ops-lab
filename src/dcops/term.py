@@ -30,3 +30,30 @@ STATUS_STYLE = {
     "LOW": "blue",
     "HIGH": "red",
 }
+
+
+class Style:
+    def __init__(self, enabled: bool | None = None) -> None:
+        if enabled is None:
+            if "NO_COLOR" in os.environ:
+                enabled = False
+            elif os.environ.get("FORCE_COLOR"):
+                enabled = True  # handy for CI logs and screenshots
+            else:
+                enabled = sys.stdout.isatty()
+        self.enabled = enabled
+
+    def __call__(self, text: str, *styles: str) -> str:
+        if not self.enabled or not styles:
+            return text
+        codes = ";".join(_CODES[s] for s in styles)
+        return f"\033[{codes}m{text}\033[0m"
+
+    def severity(self, sev: str, width: int = 0) -> str:
+        return self(sev.ljust(width), "bold", SEVERITY_STYLE.get(sev, "grey"))
+
+    def status(self, status: str, width: int = 0) -> str:
+        return self(status.ljust(width), "bold", STATUS_STYLE.get(status, "grey"))
+
+    def yes_no(self, ok: bool, yes: str = "yes", no: str = "NO") -> str:
+        return self(yes, "bold", "teal") if ok else self(no, "bold", "red")
