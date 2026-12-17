@@ -41,3 +41,13 @@ The ASHRAE TC 9.9 recommended range for server inlet air is **18 to 27 C**. The 
 Too dry: static electricity. Too wet: condensation, when a surface is colder than the
 **dew point**. The lab uses the Magnus formula: 22 C at 45 % RH has a dew point of about
 9.5 C.
+
+## VFDs and the fan affinity laws
+
+For a fan: flow ∝ speed, pressure ∝ speed², power ∝ speed³. So a fan at 80 % speed moves
+80 % of the air for about **51 % of the power**. That is why almost every modern fan and
+pump runs on a VFD.
+
+```bash
+dcops cooling --vfd-hz 40
+```
