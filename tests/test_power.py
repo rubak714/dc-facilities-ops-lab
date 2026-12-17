@@ -52,3 +52,9 @@ def test_current_needs_a_positive_voltage():
 )
 def test_voltage_tolerance_is_plus_minus_ten_percent(measured, ok):
     assert power.voltage_in_tolerance(measured) is ok
+
+
+def test_ups_survives_a_path_loss_at_normal_load():
+    r = power.ups_path_check(24, 0.9, ups_kva=40, ups_kw=36)
+    assert r.survives_single_path_failure
+    assert r.kw_loading_pct == pytest.approx(66.7)
