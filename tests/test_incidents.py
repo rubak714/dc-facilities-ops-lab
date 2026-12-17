@@ -78,3 +78,9 @@ def test_write_all(tmp_path, full_day):
     paths = incidents.write_all(incs, s, tmp_path)
     assert [p.name for p in paths][0] == "INC-20261201-01-crah-trip.md"
     assert all(p.read_text().startswith("# INC-") for p in paths)
+
+
+def test_one_minute_is_not_minutes(full_day):
+    facts = " ".join(full_day[1][1].facts)
+    assert "on battery for 1 minute," in facts
+    assert "minute(s)" not in facts

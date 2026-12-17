@@ -46,6 +46,10 @@ def _clock(minute: int) -> str:
     return f"{minute // 60:02d}:{minute % 60:02d}"
 
 
+def _plural(n: int, word: str) -> str:
+    return word if n == 1 else word + "s"
+
+
 def _facts(code: str, rows: list[dict], events: list[AlarmEvent], site) -> list[str]:
     window = [r for r in rows if r["_in_window"]]
     facts: list[str] = []
@@ -71,7 +75,8 @@ def _facts(code: str, rows: list[dict], events: list[AlarmEvent], site) -> list[
         low_batt = min(r["ups_a_battery_pct"] for r in window)
         facts += [
             f"Grid supply on path A was lost for {lost} minutes.",
-            f"UPS-A ran on battery for {battery} minute(s), lowest charge {low_batt:.0f} %.",
+            f"UPS-A ran on battery for {battery} {_plural(battery, 'minute')}, "
+            f"lowest charge {low_batt:.0f} %.",
         ]
         if on_gen:
             fuel = window[0]["gen_a_fuel_pct"] - window[-1]["gen_a_fuel_pct"]
