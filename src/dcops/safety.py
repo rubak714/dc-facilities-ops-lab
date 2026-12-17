@@ -60,3 +60,13 @@ ALWAYS: tuple[str, ...] = (
     "Work area clear, lit and fenced off where needed",
     "Stop-work authority: if anything feels unsafe, stop and escalate. Nobody will mind.",
 )
+
+
+@dataclass(frozen=True)
+class Task:
+    key: str
+    title: str
+    hazards: tuple[str, ...]
+    needs_isolation: bool
+    two_person: bool
+    ppe: tuple[str, ...]
