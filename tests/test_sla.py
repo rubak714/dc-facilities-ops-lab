@@ -47,3 +47,9 @@ def test_late_resolution_is_a_breach():
 def test_unanswered_ticket_has_no_response_yet():
     t = sla.Ticket("FAC-1", "X", sla.PRIORITIES["P3"], T0)
     assert t.response_met() is None
+
+
+def test_queue_order_puts_p1_first():
+    tickets = sla.open_tickets([ev(0, "RAISE", "MINOR_THING", "MINOR"), ev(1, "RAISE", "BIG")])
+    q = sla.queue(tickets, T0 + timedelta(minutes=5))
+    assert [t.alarm for t in q] == ["BIG", "MINOR_THING"]
