@@ -77,3 +77,10 @@ def test_pm(capsys, tmp_path):
     assert "OVERDUE" in out and "PM compliance" in out
     assert (tmp_path / "pm.csv").exists()
     assert json.loads(run(capsys, "pm", "--json")[1])[0]["status"] == "OVERDUE"
+
+
+def test_round_permits_training_cabling(capsys):
+    assert run(capsys, "round")[0] == 1
+    assert "HOLD" in run(capsys, "permits")[1]
+    assert run(capsys, "training")[0] == 1
+    assert "FAIL" in run(capsys, "cabling")[1]
