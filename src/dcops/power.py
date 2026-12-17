@@ -94,3 +94,18 @@ def ups_path_check(load_kw: float, power_factor: float, ups_kva: float, ups_kw: 
         limiting_rating=limit,
         survives_single_path_failure=kw_pct <= 100 and kva_pct <= 100,
     )
+
+
+@dataclass(frozen=True)
+class Redundancy:
+    scheme: str
+    modules_installed: int
+    installed_kw: float
+    usable_kw: float
+    after_one_failure_kw: float
+
+    def survives_one_failure(self, load_kw: float) -> bool:
+        return self.after_one_failure_kw >= load_kw
+
+    def to_dict(self) -> dict:
+        return asdict(self)
