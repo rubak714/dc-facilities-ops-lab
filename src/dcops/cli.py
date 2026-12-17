@@ -348,3 +348,9 @@ def cmd_explain(args: argparse.Namespace, s: Style) -> int:
         )
     )
     return 0
+
+
+def _incidents(args: argparse.Namespace) -> tuple[simulate.Scenario, list[incidents.Incident]]:
+    scenario = _scenario(args)
+    events = alarms.evaluate(scenario.rows)
+    return scenario, incidents.build_incidents(scenario, events, _pm(args))
