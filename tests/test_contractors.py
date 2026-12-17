@@ -49,3 +49,8 @@ def test_never_a_and_b_at_the_same_time():
     p = [permit("PA", "UPS-A", "A", 8, 12), permit("PB", "UPS-B", "B", 11, 13)]
     issues = contractors.check_permits(p)
     assert any("never A and B" in i.problem for i in issues)
+
+
+def test_a_then_b_is_fine():
+    p = [permit("PA", "UPS-A", "A", 8, 10), permit("PB", "UPS-B", "B", 10, 12)]
+    assert not any("never A and B" in i.problem for i in contractors.check_permits(p))
