@@ -366,3 +366,12 @@ Each page ends with self-check questions. No peeking.
 - **Calm in the loud moments.** Read the alarm twice, check the other path, then act.
 - **Write it down.** A good procedure or report helps the next person on shift at 3am.
 - **Ask why.** Until the answer is something we can actually fix.
+
+## 🎯 What I am doing next
+
+- [ ] Hands-on exercises with [dated proof](docs/hands-on-lab/proof.md)
+- [ ] A certified first aid course
+- [ ] Explain every module and every number out loud without notes
+- [ ] One feature in this lab written and committed by me
+
+---
