@@ -36,3 +36,11 @@ def test_pack_has_the_meeting_parts():
         assert f"## {heading}" in md
     assert "Blameless" in md
     assert "working hypothesis" in md
+
+
+def test_write_all(tmp_path):
+    s = simulate.build_scenario("full-day")
+    incs = incidents.build_incidents(s, alarms.evaluate(s.rows))
+    paths = rca.write_all(incs, tmp_path)
+    assert len(paths) == 3
+    assert paths[0].name == "RCA-INC-20261201-01.md"
