@@ -88,3 +88,15 @@ src/dcops/
 ├── dashboard.py     # the offline control room screen
 └── cli.py           # the dcops command
 ```
+
+## Choices I made on purpose
+
+1. **Zero runtime dependencies.** It must run on any laptop, even one on a plant room
+   trolley with no internet.
+2. **Every threshold has a name** at the top of its module (`INLET_HIGH_C`,
+   `BATTERY_LOW_PCT`, `IMBALANCE_LIMIT_PCT`...). Easy to find, easy to argue about in a
+   review.
+3. **Facts and guesses are kept apart** in every incident report. That habit matters more
+   than any code.
+4. **Example values are marked as examples.** Real limits come from the manufacturer and
+   the site. The lab teaches the thinking, not the numbers.
