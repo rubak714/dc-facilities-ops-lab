@@ -50,3 +50,10 @@ At 14:00 UPS-A carries about 13.5 kW (half of the IT load). After inverter losse
 battery has to give about 14.3 kW, which lasts about 11 minutes. Real
 batteries give less as they age or get warm, which is why the round checks battery
 temperature.
+
+## Self-check
+
+1. Why must each path in a 2N design stay below 50 % load?
+2. Why does the ATS wait before moving back to the grid?
+3. What three things would you check first if a generator failed to start?
+4. Why is a UPS on battery a CRITICAL alarm even if the IT load is fine?
