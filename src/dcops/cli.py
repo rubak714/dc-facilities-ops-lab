@@ -58,3 +58,10 @@ def _banner(s: Style, scenario: simulate.Scenario | None = None) -> None:
 
 def _heading(s: Style, text: str) -> None:
     print(s(f"▌ {text}", "bold", "teal"))
+
+
+def _pm(args: argparse.Namespace) -> list[pm.PmStatus]:
+    return pm.pm_status(pm.load_register(getattr(args, "register", None)), SIM_DAY)
+
+
+# ------------------------------------------------------------------------- commands
