@@ -21,3 +21,9 @@
 | P3 | Something is not right, but the design still covers it | respond 1 h, resolve 72 h |
 
 5. **Tell the shift lead** for every P1 and P2, with facts: time, asset, value, impact.
+
+## Then
+
+- Open the EOP for the alarm (the alarm advice in `dcops alarms --advice` names it).
+- Before any hands-on work: `dcops safety <task>`.
+- Keep a timeline. You will need it for the incident report.
