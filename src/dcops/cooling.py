@@ -100,3 +100,10 @@ def dew_point_c(temp_c: float, rh_pct: float) -> float:
 def chilled_water_delta_t(entering_c: float, leaving_c: float) -> float:
     """How much the chilled water warms up across the load. Low delta T wastes pumping."""
     return entering_c - leaving_c
+
+
+def chiller_load_kw(flow_l_s: float, delta_t_k: float) -> float:
+    """Heat taken away by chilled water: P = flow x 4.186 kJ/(kg K) x dT (1 l is about 1 kg)."""
+    if flow_l_s < 0:
+        raise ValueError("flow cannot be negative")
+    return flow_l_s * 4.186 * delta_t_k
