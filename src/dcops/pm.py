@@ -77,7 +77,9 @@ def load_register(path: str | Path | None = None) -> list[PmTask]:
     return [_task(r) for r in rows]
 
 
-def pm_status(tasks: list[PmTask], today: date, due_soon_days: int = DUE_SOON_DAYS) -> list[PmStatus]:
+def pm_status(
+    tasks: list[PmTask], today: date, due_soon_days: int = DUE_SOON_DAYS
+) -> list[PmStatus]:
     """Status of every task, worst first: overdue, then due soon, then OK."""
     result = []
     for t in tasks:
@@ -116,7 +118,16 @@ def overdue_for(statuses: list[PmStatus], asset_id: str) -> list[PmStatus]:
 def write_schedule(statuses: list[PmStatus], path: str | Path) -> Path:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    fields = ["status", "asset_id", "type", "pm_task", "criticality", "last_done", "due_date", "days_left"]
+    fields = [
+        "status",
+        "asset_id",
+        "type",
+        "pm_task",
+        "criticality",
+        "last_done",
+        "due_date",
+        "days_left",
+    ]
     with path.open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()

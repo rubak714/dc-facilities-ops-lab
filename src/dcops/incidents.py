@@ -55,7 +55,8 @@ def _facts(code: str, rows: list[dict], events: list[AlarmEvent], site) -> list[
         hot = sum(1 for r in window if r["inlet_temp_c"] > alarm_engine.INLET_HIGH_C)
         facts += [
             f"Running cooling units dropped from {site.crah_installed} to {low}.",
-            f"Inlet temperature peaked at {peak['inlet_temp_c']:.1f} C at {peak['timestamp'][11:16]}.",
+            f"Inlet temperature peaked at {peak['inlet_temp_c']:.1f} C "
+            f"at {peak['timestamp'][11:16]}.",
             f"Inlet was above {alarm_engine.INLET_HIGH_C:g} C for {hot} minutes.",
             f"Remaining fans reached {max(r['crah_fan_pct'] for r in window):.0f} % speed.",
         ]
@@ -84,7 +85,9 @@ def _facts(code: str, rows: list[dict], events: list[AlarmEvent], site) -> list[
                 f"UPS-A dropped its output for {len(out)} minutes; UPS-B carried up to "
                 f"{peak_b:.1f} kW alone ({100 * peak_b / site.ups_kw:.0f} % of its rating)."
             )
-        dropped = any(r["ups_a_load_kw"] + r["ups_b_load_kw"] < r["it_load_kw"] - 0.01 for r in window)
+        dropped = any(
+            r["ups_a_load_kw"] + r["ups_b_load_kw"] < r["it_load_kw"] - 0.01 for r in window
+        )
         facts.append(
             "The IT load lost power." if dropped else "The IT load stayed powered the whole time."
         )
@@ -94,7 +97,8 @@ def _facts(code: str, rows: list[dict], events: list[AlarmEvent], site) -> list[
             for r in window
         ]
         facts += [
-            f"The supply air sensor drifted up to {max(gap):.1f} C away from what the inlet readings predict.",
+            f"The supply air sensor drifted up to {max(gap):.1f} C away from what the "
+            "inlet readings predict.",
             f"Inlet temperature stayed between {min(r['inlet_temp_c'] for r in window):.1f} and "
             f"{max(r['inlet_temp_c'] for r in window):.1f} C, so the room itself was fine.",
         ]

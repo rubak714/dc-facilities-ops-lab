@@ -25,7 +25,11 @@ LIMITS: dict[tuple[str, str], tuple[float, float, str]] = {
     ("UPS", "Battery temperature"): (15, 27, "Every 10 C above 25 C roughly halves battery life"),
     ("UPS", "Output voltage L1-L2"): (380, 420, "400 V +/- 5 %"),
     ("GEN", "Fuel level"): (75, 100, "Keep enough fuel for the site runtime target"),
-    ("GEN", "Coolant heater temperature"): (30, 55, "The heater keeps the engine ready for a fast start"),
+    ("GEN", "Coolant heater temperature"): (
+        30,
+        55,
+        "The heater keeps the engine ready for a fast start",
+    ),
     ("GEN", "Starter battery voltage"): (24.0, 28.8, "A weak starter battery means a failed start"),
     ("CRAH", "Supply air temperature"): (16, 21, "Example supply air setpoint band"),
     ("HALL", "Cold aisle inlet temperature"): (18, 27, "ASHRAE recommended range"),
@@ -74,7 +78,13 @@ def check_round(rows: list[dict]) -> list[Finding]:
         if not lo <= value <= hi:
             unit = r.get("unit", "") or ""
             findings.append(
-                Finding(r["asset_id"], r["reading"], f"{value:g} {unit}".strip(), f"{lo:g} to {hi:g}", why)
+                Finding(
+                    r["asset_id"],
+                    r["reading"],
+                    f"{value:g} {unit}".strip(),
+                    f"{lo:g} to {hi:g}",
+                    why,
+                )
             )
     for asset, currents in phases.items():
         imbalance = current_imbalance_pct(currents)

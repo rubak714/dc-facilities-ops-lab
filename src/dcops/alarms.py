@@ -137,8 +137,9 @@ def default_rules(site: Site = DEFAULT_SITE) -> list[Rule]:
             "2N_CAPACITY_EXCEEDED",
             "MAJOR",
             5,
-            lambda r: r["ups_a_load_kw"] + r["ups_b_load_kw"]
-            > CAPACITY_WARN_FRACTION * site.ups_kw,
+            lambda r: (
+                r["ups_a_load_kw"] + r["ups_b_load_kw"] > CAPACITY_WARN_FRACTION * site.ups_kw
+            ),
             "Total load is close to the rating of ONE path. If a path fails, the other "
             "could overload. Review capacity before adding racks.",
         ),
@@ -146,8 +147,10 @@ def default_rules(site: Site = DEFAULT_SITE) -> list[Rule]:
             "SENSOR_DISAGREEMENT",
             "MINOR",
             10,
-            lambda r: abs((r["inlet_temp_c"] - sensor_offset) - r["supply_air_sensor_c"])
-            > SENSOR_DISAGREE_C,
+            lambda r: (
+                abs((r["inlet_temp_c"] - sensor_offset) - r["supply_air_sensor_c"])
+                > SENSOR_DISAGREE_C
+            ),
             "The supply air sensor disagrees with the inlet readings. Possible sensor "
             "fault. Check with a calibrated handheld before acting on it.",
         ),

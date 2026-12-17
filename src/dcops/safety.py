@@ -183,4 +183,6 @@ class SafetyGate:
         if self.task.needs_isolation and self.rules_done < len(FIVE_SAFETY_RULES):
             problems.append(f"only {self.rules_done} of 5 safety rules done")
         if problems:
-            raise SafetyGateError(f"Work on {self.task.key} is blocked: " + "; ".join(problems) + ".")
+            raise SafetyGateError(
+                f"Work on {self.task.key} is blocked: " + "; ".join(problems) + "."
+            )

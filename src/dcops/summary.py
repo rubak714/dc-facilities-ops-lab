@@ -49,7 +49,9 @@ def metrics(
     rows = scenario.rows
     n = len(rows)
     site = scenario.site
-    it_down = sum(1 for r in rows if r["ups_a_load_kw"] + r["ups_b_load_kw"] < r["it_load_kw"] - 0.01)
+    it_down = sum(
+        1 for r in rows if r["ups_a_load_kw"] + r["ups_b_load_kw"] < r["it_load_kw"] - 0.01
+    )
     by_sev = Counter(e.severity for e in alarm_engine.raised(events))
     return Metrics(
         minutes=n,
@@ -93,7 +95,8 @@ def recommended_actions(
     if m.on_generator_min:
         actions.append(
             f"Path A ran on the generator for {m.on_generator_min} min. Get the grid fault "
-            f"report, check the battery recharge, and top up the fuel ({m.fuel_used_pct:.1f} % used)."
+            "report, check the battery recharge, and top up the fuel "
+            f"({m.fuel_used_pct:.1f} % used)."
         )
     if "SENSOR_DISAGREEMENT" in names:
         actions.append(
@@ -107,7 +110,9 @@ def recommended_actions(
                 "Plan it with a MOP this week."
             )
     for f in findings:
-        actions.append(f"Round finding: {f.asset_id} {f.reading} = {f.value} (limit {f.limit}). {f.why}.")
+        actions.append(
+            f"Round finding: {f.asset_id} {f.reading} = {f.value} (limit {f.limit}). {f.why}."
+        )
     return actions
 
 
@@ -131,7 +136,8 @@ def to_markdown(
         "|---|---|",
         f"| IT power availability | {m.it_availability_pct:.3f} % |",
         f"| Average / peak IT load | {m.avg_it_kw:.1f} kW / {m.peak_it_kw:.1f} kW |",
-        f"| Alarms raised (critical / major / minor) | {sev['CRITICAL']} / {sev['MAJOR']} / {sev['MINOR']} |",
+        "| Alarms raised (critical / major / minor) | "
+        f"{sev['CRITICAL']} / {sev['MAJOR']} / {sev['MINOR']} |",
         f"| Minutes with cooling redundancy lost | {m.redundancy_lost_min} |",
         f"| Minutes with inlet above 27 C | {m.inlet_high_min} |",
         f"| Minutes UPS-A on battery | {m.on_battery_min} |",

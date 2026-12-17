@@ -159,11 +159,7 @@ def build_scenario(
     ups_a_up = True
     for minute in range(MINUTES_PER_DAY):
         hour = minute / 60
-        it = (
-            site.base_it_kw
-            + 3 * math.sin((hour - 9) / 24 * 2 * math.pi)
-            + rng.gauss(0, 0.3)
-        )
+        it = site.base_it_kw + 3 * math.sin((hour - 9) / 24 * 2 * math.pi) + rng.gauss(0, 0.3)
 
         # ---- cooling ----
         crah_running = site.crah_installed
