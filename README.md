@@ -182,3 +182,47 @@ Every status has an **icon and a word** as well as a colour (✓ ! ✕). A contr
 that only works for people who can tell red from green is not finished.
 
 ---
+
+## 📅 Pick your day
+
+Every day is seeded, so you and a friend can open the exact same day and compare answers.
+
+| Scenario | What kind of day it is |
+|---|---|
+| `calm-day` | Nothing breaks. The alarm engine must stay quiet all day. |
+| `crah-trip` | Cooling unit CRAH-2 trips at 06:00. |
+| `utility-loss` | The grid drops on path A at 14:00. The generator saves the day. |
+| `gen-fail` | The grid drops and the generator does **not** start. |
+| `sensor-drift` | A supply air sensor starts lying at 18:00. |
+| `full-day` | Cooling trip, grid loss and sensor drift on one busy day. *(default)* |
+
+**Puzzle 1.** CRAH-2 just stopped. The other three units have 30 kW of capacity and the
+heat load is 26 kW. Nothing is hot yet. Do you call the shift lead now or wait?
+
+<details><summary>Show the answer</summary>
+
+Now. The hall is at N with no spare cooling. In the lab, `COOLING_REDUNDANCY_LOST` raises
+at 06:00 and `INLET_TEMP_HIGH` only at 07:10. Those 70 minutes are your gift. Use them:
+check the unit, walk the aisles near it, look at the PM history (it was 32 days overdue).
+</details>
+
+**Puzzle 2.** The UPS is rated 40 kVA / 36 kW. The load is 34 kW. Can one path carry it
+when the other fails?
+
+<details><summary>Show the answer</summary>
+
+It depends on the power factor. At 0.9 it is 37.8 kVA: yes. At 0.8 it is 42.5 kVA: no, the
+kVA rating runs out first. Run `dcops power --load 34 --pf 0.8` and see.
+</details>
+
+**Puzzle 3.** Two contractors want to start at 10:00: one on UPS-B, one load testing GEN-A.
+Both have their paperwork. Do you let them start?
+
+<details><summary>Show the answer</summary>
+
+Not both. One works on path A, the other on path B, at the same time. If anything goes
+wrong, the site has no healthy path left. Sequence them. `dcops permits` holds this one for
+you, and finds a missing risk assessment as well.
+</details>
+
+---
