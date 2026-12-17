@@ -39,3 +39,15 @@ nose find the oil drip, the new noise from a bearing, the warm smell from a pane
   leak detection, often the alarm front end.
 - **EPMS** (electrical power monitoring system): breakers, meters, UPS, generators, power
   quality.
+
+## Good alarms
+
+An alarm should be **actionable**, **trusted** and **rare**. Two techniques make that
+possible:
+
+- **Persistence (debounce):** the condition must hold for N readings before raising.
+- **Hysteresis:** clear at a different value than you raise. Raise above 27 C, clear below
+  26 C.
+
+Too many alarms is not "extra safe". It is **alarm fatigue**, and it is how a real alarm
+gets ignored.
