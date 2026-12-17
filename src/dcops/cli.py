@@ -132,3 +132,28 @@ def cmd_cooling(args: argparse.Namespace, s: Style) -> int:
             f"for {law['power']:.0%} power (affinity laws)"
         )
     return 0 if ok else 1
+
+
+def cmd_capacity(args: argparse.Namespace, s: Style) -> int:
+    site = DEFAULT_SITE
+    plan = capacity.racks_that_fit(
+        current_it_kw=args.current,
+        rack_kw=args.rack_kw,
+        power_factor=site.power_factor,
+        ups_kw=site.ups_kw,
+        ups_kva=site.ups_kva,
+        cooling_unit_kw=site.crah_unit_kw,
+        cooling_units=args.cooling_units,
+        other_heat_kw=site.other_heat_kw,
+        margin=args.margin,
+    )
+    if args.json:
+        print(json.dumps(plan.to_dict(), indent=2))
+        return 0
+    _heading(s, f"Build-out: how many {args.rack_kw:g} kW racks still fit?")
+    for name, limit in plan.limits_kw.items():
+        mark = s("◀ binding", "bold", "amber") if name == plan.binding_constraint else ""
+        print(f"  {name.ljust(12)} {limit:6.1f} kW  {mark}")
+    print(f"  Today        {plan.current_it_kw:6.1f} kW  (spare {plan.spare_kw:+.1f} kW)")
+    print(f"  New racks    {s(str(plan.new_racks), 'bold')}")
+    return 0
