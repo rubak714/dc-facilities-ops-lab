@@ -40,3 +40,10 @@ Big loads use three phases, 120 degrees apart. For a balanced load:
 **I = S / (√3 × V_LL)**
 
 24 kW at PF 0.9 is 26.7 kVA, so at 400 V: 26 667 / (1.732 × 400) ≈ **38.5 A per phase**.
+
+## Phase imbalance
+
+If one phase carries much more than the others, that phase heats up, the neutral carries
+current, and breakers can trip early. The lab measures imbalance as the largest deviation
+from the average, in percent: L1 182 A, L2 179 A, L3 231 A gives 17.1 %. The round flags
+anything above 10 %.
