@@ -55,3 +55,7 @@ def test_crah_trip_takes_one_unit_away(full_day):
 
 def test_inlet_gets_hot_during_the_trip(full_day):
     assert max(r["inlet_temp_c"] for r in full_day.rows[360:450]) > 27
+
+
+def test_fans_speed_up_when_it_gets_warm(full_day):
+    assert full_day.rows[7 * 60 + 20]["crah_fan_pct"] > full_day.rows[5 * 60]["crah_fan_pct"]
