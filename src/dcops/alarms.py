@@ -234,3 +234,31 @@ EXPECTED_ALARMS: dict[str, set[str]] = {
     },
     "SENSOR_DRIFT": {"SENSOR_DISAGREEMENT"},
 }
+
+
+@dataclass(frozen=True)
+class Score:
+    expected: int
+    detected: int
+    raised: int
+    false_alarms: list[str]
+    missed: list[str]
+
+    @property
+    def recall(self) -> float:
+        return 1.0 if self.expected == 0 else self.detected / self.expected
+
+    @property
+    def precision(self) -> float:
+        if self.raised == 0:
+            return 1.0
+        return (self.raised - len(self.false_alarms)) / self.raised
+
+    @property
+    def perfect(self) -> bool:
+        return not self.false_alarms and not self.missed
+
+    def to_dict(self) -> dict:
+        d = asdict(self)
+        d.update(precision=self.precision, recall=self.recall)
+        return d
