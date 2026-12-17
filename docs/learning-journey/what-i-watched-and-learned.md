@@ -54,3 +54,29 @@ Every link was checked on 17 December 2026 and opened to the named video.
 | [Variable Frequency Drives Explained - VFD Basics IGBT inverter](https://www.youtube.com/watch?v=yEPe7RDtkgo) | The Engineering Mindset | [Cooling and HVAC](../knowledge/cooling-and-hvac.md) | not yet | |
 | [How Variable Frequency Drives Work in HVAC Systems](https://www.youtube.com/watch?v=DymWILTmSNc) | MEP Academy | [Cooling and HVAC](../knowledge/cooling-and-hvac.md) | not yet | |
 | [Star Delta Starter Explained - Working Principle](https://www.youtube.com/watch?v=h89TTwlNnpY) | The Engineering Mindset | [Electrical basics](../knowledge/electrical-basics.md) | not yet | |
+
+## Safety
+
+These are general training videos. They follow US rules (OSHA). In Germany the rules come
+from DGUV and the five safety rules, so I use these only to see the idea of lockout and
+tagout, then check the German version in [Safety and the five rules](10-safety.md).
+
+| Video | Channel | Lab topic | Watched | What I took from it |
+|---|---|---|---|---|
+| [Lockout Tagout (LOTO) Explained: A Step-by-Step Guide](https://www.youtube.com/watch?v=QwvfliRxp8g) | (training video) | [Safety and the five rules](10-safety.md) | not yet | |
+| [The Lockout/Tagout Electrical Safety Toolbox Talk](https://www.youtube.com/watch?v=Uc0kQqO246A) | (training video) | [Safety and the five rules](10-safety.md) | not yet | |
+
+## Channels I follow
+
+- [The Engineering Mindset](https://www.youtube.com/@EngineeringMindset): animated basics on electricity, HVAC and chillers.
+- [Practical Engineering](https://www.youtube.com/@PracticalEngineeringChannel): the grid and big infrastructure, told as stories.
+- [MEP Academy](https://www.youtube.com/@MEPAcademy): building services, with several data center episodes.
+- [Eaton](https://www.youtube.com/@eatoncorp): manufacturer explainers on UPS and power quality.
+- [RealPars](https://www.youtube.com/@realpars): automation and electrical basics, short and clear.
+
+## What I do with a video
+
+1. Watch once without notes.
+2. Watch again and write three things I can explain without the video.
+3. Find the same idea in this lab and run or read it.
+4. Fill in the last column. If I cannot write one honest line, I watch it again.
