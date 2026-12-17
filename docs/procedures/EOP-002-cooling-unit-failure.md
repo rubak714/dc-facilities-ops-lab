@@ -15,3 +15,9 @@
    trips again, do not repeat it. Call the vendor.
 6. If the inlet keeps rising: escalate, and list the hottest racks for the customer team.
 7. When the unit is back: watch the temperature until it is stable below 26 C.
+
+## After
+
+- Incident report: `dcops incident --scenario crah-trip`.
+- Check the PM history of the unit. In the lab, CRAH-2 was 32 days overdue for its filter
+  and belt check on the day it tripped.
