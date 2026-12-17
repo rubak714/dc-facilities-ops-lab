@@ -113,3 +113,12 @@ def test_still_active_and_minutes_active():
 def test_minutes_active_for_a_cleared_alarm():
     ev = alarms.evaluate(series([28, 28, 28, 28, 25]))
     assert alarms.minutes_active(ev, "2026-12-01T00:04:00") == {"INLET_TEMP_HIGH": 2}
+
+
+@pytest.mark.parametrize("name", list(simulate.SCENARIOS))
+@pytest.mark.parametrize("seed", [1, 7, 42])
+def test_engine_is_perfect_against_ground_truth(name, seed):
+    s = simulate.build_scenario(name, seed=seed)
+    result = alarms.score(alarms.evaluate(s.rows), s.truth)
+    assert result.perfect, result
+    assert result.precision == 1.0 and result.recall == 1.0
