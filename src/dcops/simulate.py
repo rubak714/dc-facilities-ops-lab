@@ -115,3 +115,17 @@ class Scenario:
     @property
     def start(self) -> datetime:
         return datetime.fromisoformat(self.rows[0]["timestamp"])
+
+
+def _truth_for(codes: tuple[str, ...]) -> list[InjectedFault]:
+    truth = []
+    for code in codes:
+        if code == "CRAH_TRIP":
+            truth.append(InjectedFault(code, "CRAH-2", *CRAH_TRIP))
+        elif code == "UTILITY_LOSS":
+            truth.append(InjectedFault(code, "UTILITY-A", *UTILITY_LOSS))
+        elif code == "GEN_FAIL_TO_START":
+            truth.append(InjectedFault(code, "GEN-A", *UTILITY_LOSS))
+        elif code == "SENSOR_DRIFT":
+            truth.append(InjectedFault(code, "BMS-1", SENSOR_DRIFT_START, MINUTES_PER_DAY - 1))
+    return truth
