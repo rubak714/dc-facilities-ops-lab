@@ -68,3 +68,44 @@ def metrics(
         pm_due_soon=sum(1 for s in pm_statuses if s.status == "DUE_SOON"),
         round_findings=len(findings),
     )
+
+
+def recommended_actions(
+    m: Metrics,
+    events: list[AlarmEvent],
+    pm_statuses: list[PmStatus],
+    findings: list[Finding],
+) -> list[str]:
+    """Most important first. Every action says what to do, not only what is wrong."""
+    names = {e.alarm for e in alarm_engine.raised(events)}
+    actions: list[str] = []
+    if m.ups_a_output_lost_min:
+        actions.append(
+            f"UPS-A dropped its output for {m.ups_a_output_lost_min} min and path B carried the "
+            "site alone. Find out why GEN-A did not start before the next grid event."
+        )
+    if m.redundancy_lost_min:
+        actions.append(
+            f"Cooling ran at N for {m.redundancy_lost_min} min and the inlet was above 27 C for "
+            f"{m.inlet_high_min} min with 3 of 4 units running. Check airflow and containment: "
+            "3 units are enough on paper but were not enough in the aisle."
+        )
+    if m.on_generator_min:
+        actions.append(
+            f"Path A ran on the generator for {m.on_generator_min} min. Get the grid fault "
+            f"report, check the battery recharge, and top up the fuel ({m.fuel_used_pct:.1f} % used)."
+        )
+    if "SENSOR_DISAGREEMENT" in names:
+        actions.append(
+            "The supply air sensor drifted. Check it with a calibrated handheld and schedule a "
+            "recalibration (the BMS-1 calibration PM is linked)."
+        )
+    for s in pm_statuses:
+        if s.status == "OVERDUE":
+            actions.append(
+                f"PM overdue: {s.task.asset_id} {s.task.pm_task} ({s.days_overdue} days). "
+                "Plan it with a MOP this week."
+            )
+    for f in findings:
+        actions.append(f"Round finding: {f.asset_id} {f.reading} = {f.value} (limit {f.limit}). {f.why}.")
+    return actions
