@@ -14,3 +14,9 @@ def test_five_rules_in_order():
 
 def test_every_hazard_has_a_control():
     assert set(safety.HAZARDS) == set(safety.CONTROLS)
+
+
+def test_every_task_uses_known_hazards():
+    for task in safety.TASKS.values():
+        assert set(task.hazards) <= set(safety.HAZARDS)
+        assert task.ppe
