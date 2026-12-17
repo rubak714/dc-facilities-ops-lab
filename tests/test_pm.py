@@ -34,3 +34,9 @@ def test_worst_first(statuses):
     assert statuses[0].status == "OVERDUE"
     order = [pm.STATUS_ORDER[s.status] for s in statuses]
     assert order == sorted(order)
+
+
+def test_due_soon_window():
+    task = pm.PmTask("X-1", "Thing", "Here", "Check", 30, date(2026, 11, 10), "Low")
+    assert pm.pm_status([task], TODAY)[0].status == "DUE_SOON"
+    assert pm.pm_status([task], TODAY, due_soon_days=5)[0].status == "OK"
