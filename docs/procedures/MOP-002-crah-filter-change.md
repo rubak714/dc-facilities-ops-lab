@@ -20,3 +20,10 @@
 | Rotating fan and belt | Isolate at the local isolator, lock off, wait for a full stop |
 | Electric shock | Isolation by an authorised person, five safety rules |
 | Dust | Gloves, glasses, dust mask, bag the old filters |
+
+## Before you start
+
+- [ ] CRAH-1, 3 and 4 running with no alarms
+- [ ] Inlet temperatures normal, IT load not near its peak
+- [ ] No other cooling work planned at the same time
+- [ ] New filters of the right size and class, belt in stock
