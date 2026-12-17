@@ -26,3 +26,7 @@ def test_every_injected_fault_is_in_the_catalogue():
         for injected in simulate.build_scenario(name).truth:
             assert injected.code in faults.CATALOG
             assert injected.code in alarms.EXPECTED_ALARMS
+
+
+def test_get_is_case_insensitive():
+    assert faults.get("crah_trip").asset == "CRAH-2"
