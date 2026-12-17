@@ -1,0 +1,8 @@
+"""Tests for facility tickets and SLA clocks."""
+
+from datetime import datetime, timedelta
+
+from dcops import alarms, simulate, sla
+from dcops.alarms import AlarmEvent
+
+T0 = datetime(2026, 12, 1, 14, 0)
