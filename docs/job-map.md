@@ -28,3 +28,17 @@ can someone see that I understand this?** This page is the answer.
 | Review incident reports, periodic trend summaries, recommended actions to management | [`incidents.py`](../src/dcops/incidents.py), [`summary.py`](../src/dcops/summary.py), [examples](examples/README.md) |
 | Method statements, SOPs, emergency procedures, PM programmes, technical documentation | [MOPs, SOPs and EOPs](procedures/README.md), the [knowledge pages](knowledge/README.md) |
 | M&E plant: generators, switchgear, UPS, PDU, AHU, fire detection, building automation | All of them are assets in the [register](../src/dcops/data/assets.csv) and readings in the [round](../src/dcops/data/walkthrough_round.csv) |
+
+## What FRA18 adds
+
+| FRA18 says | Where it lives here |
+|---|---|
+| Own safety initiatives, remediate safety risks with other teams | Contractor permit checks in [`contractors.py`](../src/dcops/contractors.py), stop-work authority on every checklist |
+| UPS, switchgear, breakers, ATS, generators, chillers, HVAC, exhaust fans, VFDs, transformers | ATS sequence in the simulator; chiller, VFD, exhaust fan and transformer readings in the round; fan affinity laws in [`cooling.py`](../src/dcops/cooling.py) |
+| Troubleshoot events within internal SLAs | [`sla.py`](../src/dcops/sla.py): tickets, respond and resolve clocks, `dcops tickets` |
+| Daily operational readings through rounds and log taking | [`rounds.py`](../src/dcops/rounds.py), [SOP-001](procedures/SOP-001-daily-walkthrough.md) |
+| Supervise contractors and technicians | [`contractors.py`](../src/dcops/contractors.py): permits, RAMS, induction, escort, never A and B at once |
+| Training and guidance for technicians | [`training.py`](../src/dcops/training.py): training matrix, expiry, shift coverage |
+| Lead RCA and meetings with SMEs to finalise mitigations | [`rca.py`](../src/dcops/rca.py): five whys, fishbone, SME list, agenda, owners, `dcops rca` |
+| Network design and low voltage copper and fibre cabling | [`cabling.py`](../src/dcops/cabling.py): copper length rules, fibre loss budget, `dcops cabling` |
+| Shifts, on-call, noise, heights, manual handling | PPE and hazards in [`safety.py`](../src/dcops/safety.py), the [safety culture](safety-culture.md) page |
