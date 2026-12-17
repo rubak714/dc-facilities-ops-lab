@@ -1,0 +1,13 @@
+# MOP-002 CRAH-2 filter change and belt check
+
+> Training document written for this project to practise the MOP format.
+> Real steps come from the manufacturer manual and the site's approved MOP.
+
+| Field | Value |
+|---|---|
+| Asset | CRAH-2, data hall 1 |
+| PM task | Quarterly filter change and belt check (32 days overdue in the lab) |
+| Customer risk | Medium. The hall runs at N while CRAH-2 is off. |
+| Roles | Performer (mechanical technician or contractor), Verifier, Approver (shift lead) |
+| Duration | About 45 minutes |
+| Safety checklist | `dcops safety crah-filter-change` |
