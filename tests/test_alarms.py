@@ -122,3 +122,11 @@ def test_engine_is_perfect_against_ground_truth(name, seed):
     result = alarms.score(alarms.evaluate(s.rows), s.truth)
     assert result.perfect, result
     assert result.precision == 1.0 and result.recall == 1.0
+
+
+def test_a_missed_alarm_lowers_recall():
+    s = simulate.build_scenario("crah-trip")
+    ev = [e for e in alarms.evaluate(s.rows) if e.alarm != "INLET_TEMP_HIGH"]
+    result = alarms.score(ev, s.truth)
+    assert result.missed == ["INLET_TEMP_HIGH"]
+    assert result.recall == 0.5
