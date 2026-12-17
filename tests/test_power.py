@@ -130,3 +130,9 @@ def test_more_load_means_less_runtime():
 def test_battery_runtime_needs_a_load():
     with pytest.raises(ValueError):
         power.battery_runtime_minutes(0, 480, 7)
+
+
+def test_pue():
+    assert power.pue(36, 24) == pytest.approx(1.5)
+    with pytest.raises(ValueError):
+        power.pue(10, 0)
