@@ -126,3 +126,46 @@ def fishbone_mermaid(head: str, kit: RcaKit) -> str:
         "```",
     ]
     return "\n".join(lines)
+
+
+def to_markdown(incident: Incident) -> str:
+    kit = kit_for(incident.fault.code)
+    f = incident.fault
+    lines = [
+        f"# RCA pack: {incident.incident_id} {f.title}",
+        "",
+        "> [!IMPORTANT]",
+        "> Blameless. We look for weak processes and weak barriers, not for a person to blame.",
+        "",
+        "## Who is in the room",
+        "",
+        "- RCA lead (runs the meeting, owns this document)",
+    ]
+    lines += [f"- {s}" for s in kit.smes]
+    lines += [
+        "",
+        "## Agenda (45 minutes)",
+        "",
+        "1. Timeline and facts, read out loud (10 min)",
+        "2. Five whys, challenged by the SMEs (15 min)",
+        "3. Fishbone: anything we missed? (10 min)",
+        "4. Agree mitigations, owners and dates (10 min)",
+        "",
+        "## Facts",
+        "",
+    ]
+    lines += [f"- {x}" for x in incident.facts]
+    lines += [
+        "",
+        "## Five whys",
+        "",
+        "> [!NOTE]",
+        "> A working hypothesis until every item on the missing evidence list is closed.",
+        "",
+    ]
+    lines += [f"{i}. {w}" for i, w in enumerate(kit.five_whys, 1)]
+    lines += ["", "## Fishbone", "", fishbone_mermaid(f.asset + " " + f.code, kit), ""]
+    lines += ["## Mitigations", "", "| Action | Owner | Due | Done |", "|---|---|---|---|"]
+    lines += [f"| {a} | {o} | | ☐ |" for a, o in kit.mitigations]
+    lines.append("")
+    return "\n".join(lines)
