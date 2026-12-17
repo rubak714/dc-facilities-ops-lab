@@ -21,3 +21,12 @@ diagrams and the first drafts of every page.
 - **Set up and own the repository.** I created it and I am responsible for every claim in it.
 - **Am learning every part of it.** I work through a private guide, from theory to code,
   so I can explain any file and any number without notes.
+
+## What I bring that the code does not show
+
+- A B.Sc. in Electrical, Electronic and Communication Engineering and an M.Sc. in
+  Communication Systems and Networks. The electrical theory here is a refresh, not new.
+- Azure Administrator (AZ-104) and Terraform Associate certifications: I know how
+  operations teams use runbooks, monitoring and change control.
+- Shift work at an Amazon logistics site, so early starts, late finishes and site safety
+  rules are already part of my week.
