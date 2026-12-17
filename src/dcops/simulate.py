@@ -226,3 +226,13 @@ def build_scenario(
             }
         )
     return Scenario(name=name, seed=seed, rows=rows, truth=_truth_for(codes), site=site)
+
+
+def write_csv(rows: list[dict], path: str | Path) -> Path:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=FIELDS)
+        writer.writeheader()
+        writer.writerows(rows)
+    return path
