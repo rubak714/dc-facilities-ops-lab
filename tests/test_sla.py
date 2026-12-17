@@ -6,3 +6,8 @@ from dcops import alarms, simulate, sla
 from dcops.alarms import AlarmEvent
 
 T0 = datetime(2026, 12, 1, 14, 0)
+
+
+def ev(minute, kind, alarm, sev="CRITICAL"):
+    ts = (T0 + timedelta(minutes=minute)).isoformat()
+    return AlarmEvent(ts, kind, alarm, sev)
