@@ -14,3 +14,8 @@ def build(name):
     f = rounds.check_round(rounds.load_round())
     m = summary.metrics(s, ev, st, pm.compliance_pct(st), f)
     return s, ev, st, f, m
+
+
+@pytest.fixture(scope="module")
+def full_day():
+    return build("full-day")
