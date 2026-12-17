@@ -71,3 +71,10 @@ def test_mermaid_times_have_no_colons(full_day):
 def test_calm_day_has_no_incidents():
     s = simulate.build_scenario("calm-day")
     assert incidents.build_incidents(s, alarms.evaluate(s.rows)) == []
+
+
+def test_write_all(tmp_path, full_day):
+    s, incs = full_day
+    paths = incidents.write_all(incs, s, tmp_path)
+    assert [p.name for p in paths][0] == "INC-20261201-01-crah-trip.md"
+    assert all(p.read_text().startswith("# INC-") for p in paths)
