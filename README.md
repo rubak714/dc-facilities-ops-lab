@@ -25,3 +25,23 @@ reports a manager actually reads.
 </div>
 
 ---
+
+## 👋 Hi, I am Rubaiya
+
+I studied electrical engineering, and I want to work where electrical engineering keeps the
+cloud alive: the power and cooling plant of a data centre. So I took three DCEO Technician
+job posts for Frankfurt (FRA88, FRA89 and FRA18), went through them line by line, and
+built a lab where every responsibility has something you can run, read or test.
+
+My favourite scenario is the scary one: the grid drops and the generator does not start.
+The UPS battery counts down on screen, and the only thing keeping the servers alive is
+path B. I built it on purpose, because that moment is exactly what this job exists for.
+
+> [!IMPORTANT]
+> **Everything here runs on a simulated data hall.** The plant, the faults and the
+> readings come from code. The maths, the alarm logic, the procedures and the safety rules
+> are real. I have not worked on live M&E plant yet, and nothing in this repo pretends I
+> have. My real hands-on practice goes in a [separate log](docs/hands-on-lab/README.md),
+> only after it happened.
+
+---
