@@ -108,3 +108,9 @@ def check_permits(permits: list[Permit]) -> list[PermitIssue]:
                     )
                 )
     return issues
+
+
+def ready_to_start(permits: list[Permit], issues: list[PermitIssue]) -> list[str]:
+    """Permit ids with no blocking issue."""
+    blocked = {i.permit_id for i in issues if i.blocking}
+    return [p.permit_id for p in permits if p.permit_id not in blocked]
