@@ -10,3 +10,10 @@ def reading(asset, name, value, unit=""):
 def test_asset_class():
     assert rounds.asset_class("UPS-A") == "UPS"
     assert rounds.asset_class("SWG-LV-A") == "SWG"
+
+
+def test_bundled_round_findings():
+    findings = rounds.check_round(rounds.load_round())
+    found = {(f.asset_id, f.reading) for f in findings}
+    assert ("UPS-B", "Battery temperature") in found
+    assert ("SWG-LV-A", "Phase current imbalance") in found
