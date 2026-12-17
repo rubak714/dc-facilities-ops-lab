@@ -42,3 +42,11 @@ a UPS above 50 %.
 And in the `gen-fail` scenario, the generator never starts. UPS-A runs its battery flat in
 about eleven minutes and drops its output. Path B carries the whole site alone. Nothing goes
 dark, but for nine minutes the site has no electrical redundancy at all.
+
+## Battery runtime, roughly
+
+Usable energy (Wh) ÷ battery load (W). The lab uses 480 V × 7 Ah × 80 % usable = 2.7 kWh.
+At 14:00 UPS-A carries about 13.5 kW (half of the IT load). After inverter losses the
+battery has to give about 14.3 kW, which lasts about 11 minutes. Real
+batteries give less as they age or get warm, which is why the round checks battery
+temperature.
