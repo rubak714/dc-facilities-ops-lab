@@ -22,3 +22,10 @@
 | Fuel leak or fire | Check for leaks before start, extinguisher present, no hot work nearby |
 | Grid fails during the test | The ATS stays in AUTO, so it can still transfer. Follow EOP-001. |
 | Generator left out of AUTO after the test | Hold point at the end: the Verifier confirms AUTO |
+
+## Before you start (all must be true)
+
+- [ ] Change approved, BMS team told that generator alarms are expected
+- [ ] Path B healthy, no active critical alarms on site
+- [ ] No other work on path A, and none on path B either
+- [ ] Fuel at least 75 %, starter battery voltage normal
