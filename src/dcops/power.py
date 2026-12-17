@@ -109,3 +109,33 @@ class Redundancy:
 
     def to_dict(self) -> dict:
         return asdict(self)
+
+
+def redundancy(module_kw: float, needed: int, scheme: str) -> Redundancy:
+    """What a redundancy scheme gives you for a load that needs `needed` modules.
+
+    N    : exactly what the load needs. One failure and you are short.
+    N+1  : one spare module. One failure and you are still fine.
+    2N   : two complete copies (paths A and B). A whole path can fail.
+    """
+    if needed < 1 or module_kw <= 0:
+        raise ValueError("need at least one module with a positive rating")
+    scheme = scheme.upper().replace(" ", "")
+    if scheme == "N":
+        installed = needed
+        after = (needed - 1) * module_kw
+    elif scheme == "N+1":
+        installed = needed + 1
+        after = needed * module_kw
+    elif scheme == "2N":
+        installed = 2 * needed
+        after = needed * module_kw  # one whole path is left
+    else:
+        raise ValueError("scheme must be N, N+1 or 2N")
+    return Redundancy(
+        scheme=scheme,
+        modules_installed=installed,
+        installed_kw=installed * module_kw,
+        usable_kw=needed * module_kw,
+        after_one_failure_kw=after,
+    )
