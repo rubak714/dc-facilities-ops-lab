@@ -64,3 +64,10 @@ def test_without_hysteresis_the_alarm_would_flap():
 
 def test_redundancy_alarm_raises_at_once():
     assert names(alarms.evaluate([row(crah_running=3)])) == ["COOLING_REDUNDANCY_LOST"]
+
+
+def test_generator_fail_to_start_needs_two_readings():
+    one = alarms.evaluate([row(utility_a_ok=0)])
+    two = alarms.evaluate([row(utility_a_ok=0), row(utility_a_ok=0)])
+    assert "GEN_A_FAIL_TO_START" not in names(one)
+    assert "GEN_A_FAIL_TO_START" in names(two)
