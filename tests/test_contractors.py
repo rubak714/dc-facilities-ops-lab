@@ -37,3 +37,9 @@ def test_missing_paperwork_blocks():
 def test_critical_plant_needs_an_escort():
     p = [permit(asset="UPS-A", escort="")]
     assert any("escort" in i.problem and i.blocking for i in contractors.check_permits(p))
+
+
+def test_low_risk_without_escort_is_only_a_note():
+    p = [permit(asset="CRAH-1", escort="")]
+    issues = contractors.check_permits(p)
+    assert issues and not any(i.blocking for i in issues)
