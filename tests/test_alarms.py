@@ -30,3 +30,7 @@ def row(**over):
 
 def series(temps):
     return [row(timestamp=f"2026-12-01T00:{i:02d}:00", inlet_temp_c=t) for i, t in enumerate(temps)]
+
+
+def names(events, kind="RAISE"):
+    return [e.alarm for e in events if e.event == kind]
