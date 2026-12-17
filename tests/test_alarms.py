@@ -34,3 +34,7 @@ def series(temps):
 
 def names(events, kind="RAISE"):
     return [e.alarm for e in events if e.event == kind]
+
+
+def test_a_healthy_reading_raises_nothing():
+    assert alarms.evaluate([row()]) == []
