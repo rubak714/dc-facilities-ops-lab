@@ -56,3 +56,36 @@ def load_round(path: str | Path | None = None) -> list[dict]:
         return read_bundled("walkthrough_round.csv")
     with Path(path).open(newline="") as f:
         return list(csv.DictReader(f))
+
+
+def check_round(rows: list[dict]) -> list[Finding]:
+    """Every reading out of range, plus phase imbalance per asset."""
+    findings: list[Finding] = []
+    phases: dict[str, list[float]] = {}
+    for r in rows:
+        value = float(r["value"])
+        if r["reading"].startswith("Phase current"):
+            phases.setdefault(r["asset_id"], []).append(value)
+            continue
+        key = (asset_class(r["asset_id"]), r["reading"])
+        if key not in LIMITS:
+            continue
+        lo, hi, why = LIMITS[key]
+        if not lo <= value <= hi:
+            unit = r.get("unit", "") or ""
+            findings.append(
+                Finding(r["asset_id"], r["reading"], f"{value:g} {unit}".strip(), f"{lo:g} to {hi:g}", why)
+            )
+    for asset, currents in phases.items():
+        imbalance = current_imbalance_pct(currents)
+        if imbalance > IMBALANCE_LIMIT_PCT:
+            findings.append(
+                Finding(
+                    asset,
+                    "Phase current imbalance",
+                    f"{imbalance:.1f} %",
+                    f"<= {IMBALANCE_LIMIT_PCT:g} %",
+                    "Unbalanced phases heat up cables and breakers. Check how the load is spread.",
+                )
+            )
+    return findings
