@@ -39,3 +39,8 @@ def test_burn_rejects_impossible_loads(load):
 def test_burn_rejects_zero_rating():
     with pytest.raises(ValueError):
         generator.fuel_burn_l_per_h(10, 0)
+
+
+def test_runtime_keeps_the_reserve_back():
+    # 200 l at 80 %, 10 % reserve: 140 l usable, at 7.92 l/h
+    assert generator.runtime_hours(200, 80, 24, 48) == pytest.approx(140 / 7.92)
