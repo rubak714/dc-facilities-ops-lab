@@ -44,3 +44,10 @@ def test_isolation_task_needs_all_five_rules():
         gate.require_cleared()
     gate.apply_rule(5)
     assert gate.cleared
+
+
+def test_rules_cannot_be_skipped():
+    gate = SafetyGate.for_task("breaker-isolation")
+    gate.apply_rule(1)
+    with pytest.raises(SafetyGateError, match="before rule 2"):
+        gate.apply_rule(4)
