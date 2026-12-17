@@ -19,3 +19,20 @@ def test_fishbone_is_mermaid():
     assert text.startswith("```mermaid\nflowchart LR")
     assert "classDef bone" in text
     assert text.rstrip().endswith("```")
+
+
+def test_pack_has_the_meeting_parts():
+    s = simulate.build_scenario("crah-trip")
+    (inc,) = incidents.build_incidents(s, alarms.evaluate(s.rows))
+    md = rca.to_markdown(inc)
+    for heading in (
+        "Who is in the room",
+        "Agenda",
+        "Facts",
+        "Five whys",
+        "Fishbone",
+        "Mitigations",
+    ):
+        assert f"## {heading}" in md
+    assert "Blameless" in md
+    assert "working hypothesis" in md
