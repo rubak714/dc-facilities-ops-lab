@@ -1,0 +1,5 @@
+permit_id,contractor,task,asset_id,path,start,end,mop_approved,rams_received,induction_done,escort
+PTW-0101,Example Elektro GmbH (fictional),UPS-B quarterly service,UPS-B,B,2026-12-01T08:00,2026-12-01T12:00,yes,yes,yes,T. Weber
+PTW-0102,Example Klima Service (fictional),CRAH-2 filter change and belt check,CRAH-2,,2026-12-01T09:00,2026-12-01T11:00,yes,yes,yes,
+PTW-0103,Example Generator Service (fictional),GEN-A load bank test,GEN-A,A,2026-12-01T10:00,2026-12-01T14:00,yes,no,yes,S. Yilmaz
+PTW-0104,Example Fire Safety (fictional),FD-1 quarterly detector test,FD-1,,2026-12-01T13:00,2026-12-01T15:00,no,yes,no,
