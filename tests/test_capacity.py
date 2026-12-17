@@ -17,3 +17,9 @@ def plan(units=4, current=27.0, margin=0.10, pf=0.9):
         other_heat_kw=2,
         margin=margin,
     )
+
+
+def test_cooling_is_the_binding_limit_today():
+    p = plan()
+    assert p.binding_constraint == "Cooling N+1"
+    assert p.new_racks == 0
