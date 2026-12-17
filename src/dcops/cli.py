@@ -71,3 +71,9 @@ def cmd_scenarios(args: argparse.Namespace, s: Style) -> int:
     for name, blurb in simulate.SCENARIOS.items():
         print(f"  {s(name.ljust(13), 'bold', 'amber')} {blurb}")
     return 0
+
+
+def cmd_faults(args: argparse.Namespace, s: Style) -> int:
+    for code, fault in faults.CATALOG.items():
+        print(f"  {s.severity(fault.severity, 8)} {s(code.ljust(18), 'bold')} {fault.title}")
+    return 0
