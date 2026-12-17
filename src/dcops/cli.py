@@ -157,3 +157,12 @@ def cmd_capacity(args: argparse.Namespace, s: Style) -> int:
     print(f"  Today        {plan.current_it_kw:6.1f} kW  (spare {plan.spare_kw:+.1f} kW)")
     print(f"  New racks    {s(str(plan.new_racks), 'bold')}")
     return 0
+
+
+def cmd_simulate(args: argparse.Namespace, s: Style) -> int:
+    scenario = _scenario(args)
+    path = simulate.write_csv(scenario.rows, args.output)
+    print(f"Wrote {len(scenario.rows)} readings to {path}")
+    for fault in scenario.truth:
+        print(f"  injected {s(fault.code, 'amber')} on {fault.asset}, {fault.window}")
+    return 0
