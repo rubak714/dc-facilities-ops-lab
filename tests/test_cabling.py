@@ -17,3 +17,8 @@ def test_copper_permanent_link_too_long():
 def test_copper_channel_too_long():
     ok, why = cabling.copper_ok(88, 13)
     assert not ok and "100 m" in why
+
+
+def test_copper_negative_length():
+    with pytest.raises(ValueError):
+        cabling.copper_ok(-1, 2)
