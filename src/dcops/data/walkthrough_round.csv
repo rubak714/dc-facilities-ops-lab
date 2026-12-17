@@ -1,0 +1,20 @@
+time,asset_id,reading,value,unit
+08:10,UPS-A,Load,34,%
+08:10,UPS-A,Battery temperature,24.1,C
+08:10,UPS-A,Output voltage L1-L2,401,V
+08:12,UPS-B,Load,35,%
+08:12,UPS-B,Battery temperature,29.5,C
+08:12,UPS-B,Output voltage L1-L2,398,V
+08:20,GEN-A,Fuel level,91,%
+08:20,GEN-A,Coolant heater temperature,41,C
+08:20,GEN-A,Starter battery voltage,25.9,V
+08:25,SWG-LV-A,Phase current L1,182,A
+08:25,SWG-LV-A,Phase current L2,179,A
+08:25,SWG-LV-A,Phase current L3,231,A
+08:35,CRAH-1,Supply air temperature,18.4,C
+08:35,CRAH-2,Supply air temperature,18.9,C
+08:35,CRAH-3,Supply air temperature,18.6,C
+08:35,CRAH-4,Supply air temperature,18.5,C
+08:40,HALL-1,Cold aisle inlet temperature,23.0,C
+08:40,HALL-1,Relative humidity,46,%
+08:45,FD-1,Panel status (0 = normal 1 = fault),0,
