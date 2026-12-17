@@ -186,3 +186,6 @@ def _table(headers: list[str], rows: list[list[str]], empty: str) -> str:
     head = "".join(f"<th>{escape(h)}</th>" for h in headers)
     body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
     return f"<table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>"
+
+
+_SEV_ICON = {"CRITICAL": "✕", "MAJOR": "!", "MINOR": "i", "INFO": "·"}
