@@ -240,3 +240,29 @@ Across all six scenarios and several seeds: **precision 100 %, recall 100 %**, a
 another one switches hysteresis off just to prove the alarm would flap.
 
 ---
+
+## 🦺 Safety first (and second, and third)
+
+> [!CAUTION]
+> This repo never explains how to switch, isolate or open real plant. That is work for
+> authorised, qualified people with an approved method statement. The lab teaches the
+> discipline around it.
+
+The five safety rules (die fuenf Sicherheitsregeln) are in the code, and the order is not
+a suggestion:
+
+```python
+gate = SafetyGate.for_task("breaker-isolation")
+gate.apply_rule(1)   # Disconnect
+gate.apply_rule(4)
+# SafetyGateError: Safety rule 4 cannot come before rule 2 (Secure against reconnection).
+```
+
+Every checklist ends with the line I like best:
+
+> **Stop-work authority:** if anything feels unsafe, stop and escalate. Nobody will mind.
+
+More in [Safety culture](docs/safety-culture.md): the hazards of a data centre site,
+contractors, near misses and the hierarchy of controls.
+
+---
