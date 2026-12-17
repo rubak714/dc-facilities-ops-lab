@@ -386,3 +386,9 @@ Each page ends with self-check questions. No peeking.
 - [ ] A chiller fault scenario (high condenser pressure on a hot afternoon)
 - [ ] Read my own logged sensor data into the alarm engine
 - [ ] A week of rounds with trend detection (warm today, warmer tomorrow)
+
+## 🤝 Contributing
+
+Know a fault I missed, or a better five whys? I would love to hear it. Start with
+[CONTRIBUTING.md](CONTRIBUTING.md), or use the [new fault form](../../issues/new?template=new_fault.yml).
+Please be kind, we follow a [Code of Conduct](CODE_OF_CONDUCT.md).
