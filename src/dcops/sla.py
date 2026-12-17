@@ -13,3 +13,11 @@ from datetime import datetime, timedelta
 from dcops.alarms import AlarmEvent
 
 AT_RISK_FRACTION = 0.25  # less than a quarter of the time left means "at risk"
+
+
+@dataclass(frozen=True)
+class Priority:
+    name: str
+    meaning: str
+    respond: timedelta
+    resolve: timedelta
