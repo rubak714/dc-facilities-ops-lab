@@ -70,3 +70,33 @@ def load_tests(path: str | Path | None = None) -> list[dict]:
         return read_bundled("cable_tests.csv")
     with Path(path).open(newline="") as f:
         return list(csv.DictReader(f))
+
+
+def check_tests(rows: list[dict]) -> list[CableResult]:
+    """Check certification results: copper by length and wiremap, fibre by loss."""
+    out = []
+    for r in rows:
+        media = r["media"]
+        if media == "copper":
+            ok, why = copper_ok(float(r["permanent_link_m"]), float(r["patch_m"]))
+            if r.get("wiremap", "pass").lower() != "pass":
+                ok, why = False, f"wiremap {r['wiremap']}"
+            out.append(CableResult(r["cable_id"], media, "PASS" if ok else "FAIL", why))
+        else:
+            budget = fibre_loss_budget(
+                float(r["permanent_link_m"]),
+                r["fibre"],
+                int(r["connector_pairs"]),
+                int(r["splices"]),
+            )
+            measured = float(r["measured_loss_db"])
+            ok = measured <= budget
+            out.append(
+                CableResult(
+                    r["cable_id"],
+                    media,
+                    "PASS" if ok else "FAIL",
+                    f"{measured:.2f} dB measured, budget {budget:.2f} dB",
+                )
+            )
+    return out
