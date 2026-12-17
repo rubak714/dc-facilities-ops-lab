@@ -58,7 +58,9 @@ def test_units_needed():
         cooling.units_needed(10, 0)
 
 
-@pytest.mark.parametrize(("temp", "status"), [(17.9, "LOW"), (18, "OK"), (27, "OK"), (27.1, "HIGH")])
+@pytest.mark.parametrize(
+    ("temp", "status"), [(17.9, "LOW"), (18, "OK"), (27, "OK"), (27.1, "HIGH")]
+)
 def test_inlet_status(temp, status):
     assert cooling.inlet_status(temp) == status
 
