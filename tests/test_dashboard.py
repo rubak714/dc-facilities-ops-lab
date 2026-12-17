@@ -13,3 +13,10 @@ def render(name="full-day", findings=None):
     f = rounds.check_round(rounds.load_round()) if findings is None else findings
     m = summary.metrics(s, ev, st, pm.compliance_pct(st), f)
     return dashboard.render(s, ev, st, f, m, summary.recommended_actions(m, ev, st, f))
+
+
+def test_single_offline_file():
+    html = render()
+    assert html.startswith("<!doctype html>")
+    assert "http://" not in html and "https://" not in html
+    assert "<script src" not in html
