@@ -55,3 +55,18 @@ class CoolingCheck:
 
     def to_dict(self) -> dict:
         return asdict(self)
+
+
+def n_plus_1_check(heat_kw: float, unit_kw: float, units: int) -> CoolingCheck:
+    """Can the room stay cool if one cooling unit fails?"""
+    if units < 1:
+        raise ValueError("need at least one cooling unit")
+    total = unit_kw * units
+    after = unit_kw * (units - 1)
+    return CoolingCheck(
+        heat_kw=round(heat_kw, 2),
+        installed_kw=total,
+        capacity_after_one_failure_kw=after,
+        headroom_after_failure_kw=round(after - heat_kw, 2),
+        survives_one_unit_failure=after >= heat_kw,
+    )
