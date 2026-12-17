@@ -598,3 +598,17 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("-o", "--output", default="out/site.html")
     sp.set_defaults(func=cmd_dashboard)
     return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    style = Style(enabled=False) if args.no_color else Style()
+    try:
+        return args.func(args, style)
+    except (KeyError, ValueError) as exc:
+        print(f"dcops: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
