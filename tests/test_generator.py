@@ -28,3 +28,9 @@ def test_half_load_burns_more_than_half_of_full_load():
     full = generator.fuel_burn_l_per_h(48, 48)
     assert half == pytest.approx(7.92)
     assert half > full / 2
+
+
+@pytest.mark.parametrize("load", [-1, 49])
+def test_burn_rejects_impossible_loads(load):
+    with pytest.raises(ValueError):
+        generator.fuel_burn_l_per_h(load, 48)
