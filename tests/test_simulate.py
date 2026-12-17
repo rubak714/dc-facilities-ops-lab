@@ -30,3 +30,8 @@ def test_different_seed_different_noise():
     a = simulate.build_scenario("calm-day", seed=1).rows
     b = simulate.build_scenario("calm-day", seed=2).rows
     assert a != b
+
+
+def test_unknown_scenario_is_rejected():
+    with pytest.raises(KeyError):
+        simulate.build_scenario("alien-invasion")
