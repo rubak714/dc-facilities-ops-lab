@@ -35,3 +35,9 @@ def test_different_seed_different_noise():
 def test_unknown_scenario_is_rejected():
     with pytest.raises(KeyError):
         simulate.build_scenario("alien-invasion")
+
+
+def test_calm_day_has_no_truth_and_no_trouble():
+    s = simulate.build_scenario("calm-day")
+    assert s.truth == []
+    assert all(r["crah_running"] == 4 and r["utility_a_ok"] == 1 for r in s.rows)
