@@ -40,3 +40,7 @@ class Incident:
 def _minute(ts: str) -> int:
     t = datetime.fromisoformat(ts)
     return t.hour * 60 + t.minute
+
+
+def _clock(minute: int) -> str:
+    return f"{minute // 60:02d}:{minute % 60:02d}"
