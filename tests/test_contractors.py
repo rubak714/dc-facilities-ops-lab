@@ -20,3 +20,8 @@ def permit(pid="P1", asset="CRAH-1", path="", start=8, end=10, **flags):
         escort=flags.pop("escort", "A. Person"),
         **{k: defaults[k] for k in ("mop_approved", "rams_received", "induction_done")},
     )
+
+
+def test_clean_permit_is_ready():
+    p = [permit()]
+    assert contractors.ready_to_start(p, contractors.check_permits(p)) == ["P1"]
