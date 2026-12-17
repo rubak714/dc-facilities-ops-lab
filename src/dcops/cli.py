@@ -166,3 +166,34 @@ def cmd_simulate(args: argparse.Namespace, s: Style) -> int:
     for fault in scenario.truth:
         print(f"  injected {s(fault.code, 'amber')} on {fault.asset}, {fault.window}")
     return 0
+
+
+def cmd_alarms(args: argparse.Namespace, s: Style) -> int:
+    scenario = _scenario(args)
+    events = alarms.evaluate(scenario.rows)
+    result = alarms.score(events, scenario.truth)
+    if args.json:
+        print(json.dumps({"events": [e.to_dict() for e in events], "score": result.to_dict()}))
+        return 0
+    _banner(s, scenario)
+    _heading(s, "Alarm log")
+    if not events:
+        print(s("  No alarms all day. Quiet days are good days.", "dim"))
+    for e in events:
+        arrow = s("▲ RAISE", "bold", "red") if e.event == "RAISE" else s("▽ clear", "teal")
+        print(f"  {e.clock}  {arrow}  {s.severity(e.severity, 8)} {e.alarm}")
+        if args.advice and e.advice:
+            print(s(f"                 {e.advice}", "dim"))
+    if args.check:
+        print()
+        _heading(s, "Score against what the simulator really broke")
+        print(
+            f"  precision {result.precision:.0%}, recall {result.recall:.0%} "
+            f"({result.detected}/{result.expected} expected alarms, {result.raised} raised)"
+        )
+        for name in result.missed:
+            print(f"  {s('missed', 'red')} {name}")
+        for name in result.false_alarms:
+            print(f"  {s('false alarm', 'amber')} {name}")
+        return 0 if result.perfect else 1
+    return 0
