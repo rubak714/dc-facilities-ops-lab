@@ -12,3 +12,13 @@
 | Roles | Performer (authorised technician), Verifier (second technician), Approver (shift lead) |
 | Duration | About 60 minutes |
 | Safety checklist | `dcops safety generator-run` |
+
+## Risk assessment
+
+| Hazard | Control |
+|---|---|
+| Rotating parts, hot exhaust | Guards in place, stay out of marked zones while it runs |
+| Noise | Hearing protection in the generator room |
+| Fuel leak or fire | Check for leaks before start, extinguisher present, no hot work nearby |
+| Grid fails during the test | The ATS stays in AUTO, so it can still transfer. Follow EOP-001. |
+| Generator left out of AUTO after the test | Hold point at the end: the Verifier confirms AUTO |
