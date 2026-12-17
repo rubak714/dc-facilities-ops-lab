@@ -99,3 +99,30 @@ def _facts(code: str, rows: list[dict], events: list[AlarmEvent], site) -> list[
             f"{max(r['inlet_temp_c'] for r in window):.1f} C, so the room itself was fine.",
         ]
     return facts
+
+
+def build_incidents(
+    scenario: Scenario, events: list[AlarmEvent], pm_statuses: list[PmStatus] | None = None
+) -> list[Incident]:
+    """One incident per injected fault, with the alarms that belong to it."""
+    day = scenario.start.strftime("%Y%m%d")
+    incidents = []
+    for n, injected in enumerate(sorted(scenario.truth, key=lambda f: f.start_minute), 1):
+        fault = faults.get(injected.code)
+        lo = injected.start_minute
+        hi = injected.end_minute + AFTERMATH_MINUTES
+        expected = alarm_engine.EXPECTED_ALARMS.get(injected.code, set())
+        mine = [e for e in events if e.alarm in expected and lo <= _minute(e.timestamp) <= hi]
+        rows = [dict(r, _in_window=lo <= i <= hi) for i, r in enumerate(scenario.rows)]
+        overdue = overdue_for(pm_statuses or [], fault.pm_link) if fault.pm_link else []
+        incidents.append(
+            Incident(
+                incident_id=f"INC-{day}-{n:02d}",
+                fault=fault,
+                injected=injected,
+                events=mine,
+                facts=_facts(injected.code, rows, mine, scenario.site),
+                overdue_pm=overdue,
+            )
+        )
+    return incidents
