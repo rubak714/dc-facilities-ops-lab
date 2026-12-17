@@ -81,3 +81,13 @@ def gaps(matrix: list[dict], today: date, expiring_days: int = EXPIRING_DAYS) ->
     order = {"EXPIRED": 0, "EXPIRING": 1, "MISSING": 2}
     out.sort(key=lambda g: (order[g.status], g.expires or date.max, g.technician))
     return out
+
+
+def shift_coverage(matrix: list[dict], today: date) -> dict[str, dict[str, int]]:
+    """For each shift, how many people hold each shift-critical competence today."""
+    cover: dict[str, dict[str, int]] = {}
+    for row in matrix:
+        shift = cover.setdefault(row["shift"], {c: 0 for c in SHIFT_CRITICAL})
+        for comp in SHIFT_CRITICAL:
+            shift[comp] += int(valid(row, comp, today))
+    return cover
