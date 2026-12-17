@@ -87,3 +87,8 @@ def test_low_tank_says_call_the_tanker_now():
     plan = generator.fuel_plan(24, 60, 200, 20, lead_time_h=4)
     assert not plan.tanker_in_time
     assert any("now" in w for w in plan.warnings)
+
+
+def test_negative_lead_time_is_rejected():
+    with pytest.raises(ValueError):
+        generator.fuel_plan(24, 60, 200, 80, lead_time_h=-1)
