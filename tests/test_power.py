@@ -80,3 +80,8 @@ def test_equal_loading_is_reported_as_equal():
     assert power.ups_path_check(36, 0.9, ups_kva=40, ups_kw=36).limiting_rating.startswith(
         "kW and kVA"
     )
+
+
+def test_ups_ratings_must_be_positive():
+    with pytest.raises(ValueError):
+        power.ups_path_check(10, 0.9, ups_kva=0, ups_kw=36)
