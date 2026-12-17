@@ -1,11 +1,12 @@
-# Job map: three job posts, one lab
+# Role map: one lab, every responsibility
 
-I built this lab around three Data Center Engineering Operations (DCEO) Technician posts
-in Frankfurt. Two of them (FRA88 and FRA89, level L3) share almost the same text. The
-third (FRA18, level L4) asks for more: daily log taking, SLA troubleshooting, leading
-RCAs, supervising contractors, training other technicians, and low voltage cabling.
+I built this lab around the work of a Data Center Engineering Operations (DCEO)
+Technician. The core of the role is the same everywhere: safety, uptime, monitoring and
+maintenance of the power and cooling plant. A more senior version of the role asks for
+more: daily log taking, SLA troubleshooting, leading RCAs, supervising contractors,
+training other technicians, and low voltage cabling.
 
-So I went through every line of all three and asked one question: **where in this repo
+So I went through every typical responsibility and asked one question: **where in this repo
 can someone see that I understand this?** This page is the answer.
 
 > [!NOTE]
@@ -14,9 +15,9 @@ can someone see that I understand this?** This page is the answer.
 > not pretend it does. My real practice is logged separately in the
 > [hands-on lab log](hands-on-lab/README.md).
 
-## Responsibilities in all three posts
+## Core responsibilities
 
-| The job post says | Where it lives here |
+| The role asks for | Where it lives here |
 |---|---|
 | Highest standards for safety, world-class safety culture | [`safety.py`](../src/dcops/safety.py) (five safety rules, enforced in order), [safety culture](safety-culture.md), `dcops safety` |
 | Continuous improvement through standard procedures, performance against agreed metrics | [Procedures](procedures/README.md) in one format, [`summary.py`](../src/dcops/summary.py) metrics, PM compliance in [`pm.py`](../src/dcops/pm.py) |
@@ -29,9 +30,9 @@ can someone see that I understand this?** This page is the answer.
 | Method statements, SOPs, emergency procedures, PM programmes, technical documentation | [MOPs, SOPs and EOPs](procedures/README.md), the [knowledge pages](knowledge/README.md) |
 | M&E plant: generators, switchgear, UPS, PDU, AHU, fire detection, building automation | All of them are assets in the [register](../src/dcops/data/assets.csv) and readings in the [round](../src/dcops/data/walkthrough_round.csv) |
 
-## What FRA18 adds
+## What the senior side adds
 
-| FRA18 says | Where it lives here |
+| The senior role asks for | Where it lives here |
 |---|---|
 | Own safety initiatives, remediate safety risks with other teams | Contractor permit checks in [`contractors.py`](../src/dcops/contractors.py), stop-work authority on every checklist |
 | UPS, switchgear, breakers, ATS, generators, chillers, HVAC, exhaust fans, VFDs, transformers | ATS sequence in the simulator; chiller, VFD, exhaust fan and transformer readings in the round; fan affinity laws in [`cooling.py`](../src/dcops/cooling.py) |
@@ -45,10 +46,10 @@ can someone see that I understand this?** This page is the answer.
 
 ## Qualifications
 
-| The posts ask for | My honest answer |
+| The role asks for | My honest answer |
 |---|---|
 | Knowledge of key electrical competencies and theory | B.Sc. in Electrical, Electronic and Communication Engineering. The [electrical basics](knowledge/electrical-basics.md) page is me refreshing it. |
-| Bachelor's degree in Electrical or Mechanical Engineering (FRA89, FRA18 preferred) | Yes (EEE), plus an M.Sc. in Communication Systems and Networks |
+| Bachelor's degree in Electrical or Mechanical Engineering (often preferred) | Yes (EEE), plus an M.Sc. in Communication Systems and Networks |
 | Knowledge of mechanical systems, HVAC, controls | Learning: [cooling and HVAC](knowledge/cooling-and-hvac.md), VFDs, chillers, alarm control logic |
 | Experience in data center engineering | Not yet. This lab is how I prepare, and I say so openly. |
-| Experience in relevant work (FRA18 basic) | Not in a data center yet. I am honest about it in [How this was built](how-this-was-built.md). |
+| Basic experience in relevant work | Not in a data center yet. I am honest about it in [How this was built](how-this-was-built.md). |
