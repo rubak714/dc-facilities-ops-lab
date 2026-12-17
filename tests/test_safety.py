@@ -56,3 +56,8 @@ def test_rules_cannot_be_skipped():
 def test_rules_only_apply_to_isolation_tasks():
     with pytest.raises(SafetyGateError):
         SafetyGate.for_task("sensor-check").apply_rule(1)
+
+
+def test_two_person_tasks_say_so():
+    gate = SafetyGate.for_task("ups-battery-inspection")
+    assert any("second person" in i.text for i in gate.items)
