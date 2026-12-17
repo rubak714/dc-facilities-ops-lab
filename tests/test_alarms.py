@@ -3,3 +3,26 @@
 import pytest
 
 from dcops import alarms, simulate
+
+
+def row(**over):
+    base = {
+        "timestamp": "2026-12-01T00:00:00",
+        "it_load_kw": 24.0,
+        "ups_a_load_kw": 12.0,
+        "ups_b_load_kw": 12.0,
+        "utility_a_ok": 1,
+        "gen_a_running": 0,
+        "ats_a_on_gen": 0,
+        "ups_a_on_battery": 0,
+        "ups_a_battery_pct": 100.0,
+        "ups_a_output_ok": 1,
+        "crah_running": 4,
+        "crah_fan_pct": 50.0,
+        "inlet_temp_c": 22.5,
+        "supply_air_sensor_c": 18.5,
+        "humidity_pct": 45.0,
+        "gen_a_fuel_pct": 92.0,
+    }
+    base.update(over)
+    return base
