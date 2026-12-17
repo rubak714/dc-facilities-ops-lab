@@ -60,3 +60,10 @@ def test_permit_that_ends_before_it_starts():
     assert any(
         "Ends before" in i.problem for i in contractors.check_permits([permit(start=10, end=9)])
     )
+
+
+def test_bundled_permits():
+    permits = contractors.load_permits()
+    issues = contractors.check_permits(permits)
+    assert contractors.ready_to_start(permits, issues) == ["PTW-0102"]
+    assert all("fictional" in p.contractor for p in permits)
