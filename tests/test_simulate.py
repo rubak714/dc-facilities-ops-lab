@@ -68,3 +68,7 @@ def test_generator_sequence(full_day):
     assert r[862]["utility_a_ok"] == 1 and r[862]["ats_a_on_gen"] == 1  # waits for a stable grid
     assert r[866]["ats_a_on_gen"] == 0 and r[866]["gen_a_running"] == 1  # cooling down
     assert r[871]["gen_a_running"] == 0
+
+
+def test_generator_burns_fuel(full_day):
+    assert full_day.rows[-1]["gen_a_fuel_pct"] < full_day.rows[0]["gen_a_fuel_pct"]
