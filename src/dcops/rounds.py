@@ -44,3 +44,8 @@ class Finding:
 
     def to_dict(self) -> dict:
         return asdict(self)
+
+
+def asset_class(asset_id: str) -> str:
+    """UPS-A becomes UPS, SWG-LV-A becomes SWG."""
+    return asset_id.split("-")[0]
