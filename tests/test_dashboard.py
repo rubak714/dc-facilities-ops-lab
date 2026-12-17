@@ -26,3 +26,9 @@ def test_has_every_section():
     html = render()
     for part in ("Mimic panel", "Trends", "Alarm log", "Recommended actions", 'id="gen-a"'):
         assert part in html
+
+
+def test_status_is_more_than_colour():
+    html = render()
+    assert "✕ OVERDUE" in html
+    assert "✕ CRITICAL" in html
