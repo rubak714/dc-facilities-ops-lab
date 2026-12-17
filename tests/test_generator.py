@@ -48,3 +48,11 @@ def test_runtime_keeps_the_reserve_back():
 
 def test_runtime_is_zero_at_the_reserve_level():
     assert generator.runtime_hours(200, 10, 24, 48) == 0
+
+
+def test_runtime_is_zero_below_the_reserve_level():
+    assert generator.runtime_hours(200, 5, 24, 48) == 0
+
+
+@pytest.mark.parametrize(
+    ("tank", "fuel", "reserve"), [(0, 50, 10), (200, 101, 10), (200, -1, 10), (200, 50, 100)]
