@@ -262,3 +262,21 @@ class Score:
         d = asdict(self)
         d.update(precision=self.precision, recall=self.recall)
         return d
+
+
+def score(events: list[AlarmEvent], truth: list) -> Score:
+    """Compare raised alarms with what the simulator really broke."""
+    expected: set[str] = set()
+    for fault in truth:
+        expected |= EXPECTED_ALARMS.get(fault.code, set())
+    up = raised(events)
+    names = {e.alarm for e in up}
+    false_alarms = sorted(e.alarm for e in up if e.alarm not in expected)
+    missed = sorted(expected - names)
+    return Score(
+        expected=len(expected),
+        detected=len(expected & names),
+        raised=len(up),
+        false_alarms=false_alarms,
+        missed=missed,
+    )
