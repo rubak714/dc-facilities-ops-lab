@@ -27,3 +27,24 @@ flowchart LR
     classDef check fill:#2B2410,color:#E8F1F2,stroke:#FFB000
     classDef out fill:#1FC8B5,color:#0B1F26,stroke:#0B1F26
 ```
+
+## A utility loss, minute by minute
+
+```mermaid
+sequenceDiagram
+    participant G as Grid (path A)
+    participant U as UPS-A
+    participant Gen as GEN-A
+    participant ATS as ATS-A
+    participant B as BMS alarms
+    G->>U: 14:00 supply lost
+    U->>B: UPS_A_ON_BATTERY (CRITICAL)
+    G->>B: UTILITY_A_LOST (CRITICAL)
+    Gen->>ATS: 14:00 engine starts
+    ATS->>U: 14:01 path A moves to the generator
+    ATS->>B: GEN_A_ON_LOAD (MAJOR)
+    G->>ATS: 14:20 grid is back
+    Note over ATS: waits 5 min for a stable grid
+    ATS->>U: 14:25 back to the grid
+    Note over Gen: runs 5 min unloaded to cool down, then stops
+```
