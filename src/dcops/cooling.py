@@ -18,3 +18,8 @@ M3S_TO_CFM = 2118.88
 # ASHRAE TC 9.9 recommended server inlet range (classes A1 to A4)
 INLET_MIN_C = 18.0
 INLET_MAX_C = 27.0
+
+
+def heat_load_kw(it_kw: float, other_losses_kw: float = 0.0) -> float:
+    """Heat in the room: IT power plus other losses (lights, UPS losses, people)."""
+    return it_kw + other_losses_kw
