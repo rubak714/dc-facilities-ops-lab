@@ -31,3 +31,16 @@ COMPETENCES: dict[str, str] = {
 # every shift needs at least one valid person for these
 SHIFT_CRITICAL = ("lv_switching", "generator_ops", "ups_ops", "first_aid")
 EXPIRING_DAYS = 30
+
+
+@dataclass(frozen=True)
+class Gap:
+    technician: str
+    shift: str
+    competence: str
+    status: str  # MISSING, EXPIRED or EXPIRING
+    expires: date | None
+
+    @property
+    def label(self) -> str:
+        return COMPETENCES[self.competence]
