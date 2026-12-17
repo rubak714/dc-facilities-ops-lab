@@ -39,3 +39,10 @@ def three_phase_current(kva: float, line_voltage: float = LINE_VOLTAGE_V) -> flo
     if line_voltage <= 0:
         raise ValueError("line voltage must be positive")
     return kva * 1000 / (SQRT3 * line_voltage)
+
+
+def single_phase_current(kva: float, voltage: float = PHASE_VOLTAGE_V) -> float:
+    """Current in amps on one phase: I = S / V."""
+    if voltage <= 0:
+        raise ValueError("voltage must be positive")
+    return kva * 1000 / voltage
