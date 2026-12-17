@@ -45,3 +45,42 @@ path B. I built it on purpose, because that moment is exactly what this job exis
 > only after it happened.
 
 ---
+
+## 🚀 Quick start (60 seconds)
+
+Python 3.10 or newer. Nothing else. No Docker, no cloud, no internet.
+
+```bash
+git clone https://github.com/rubak714/dc-facilities-ops-lab.git
+cd dc-facilities-ops-lab
+pip install -e .
+
+dcops brief        # the shift briefing: what needs me today?
+```
+
+<p align="center"><img src="docs/assets/demo-brief.png" alt="dcops brief: a cooling trip, a utility loss and a sensor drift on one day, four overdue PM tasks, four round findings, three contractor permits on hold and a training gap on shift B" width="820"></p>
+
+One busy simulated day: a cooling unit trips at 06:00, the grid drops on path A at 14:00,
+and a sensor starts lying at 18:00. Behind each one, a maintenance task that was late.
+(Spoiler: the calendar is the real villain of this story.)
+
+Then try the rest:
+
+```bash
+dcops alarms --scenario gen-fail --check   # the alarm engine vs. what really broke
+dcops tickets --scenario gen-fail --at 14:15  # the SLA queue, mid-emergency
+dcops power --load 34 --pf 0.8             # can ONE UPS path carry it? (no)
+dcops cooling --vfd-hz 40                  # N+1 check, airflow, fan affinity laws
+dcops capacity --cooling-units 5           # build-out: how many racks still fit?
+dcops pm                                   # what maintenance is late?
+dcops round                                # check this morning's walkthrough readings
+dcops permits                              # contractor permits: GO or HOLD?
+dcops training                             # who is allowed to do what, on which shift
+dcops safety breaker-isolation             # the checklist BEFORE anyone touches anything
+dcops incident -o out/incidents            # incident reports, straight from the data
+dcops rca -o out/rca                       # RCA meeting packs with SMEs and owners
+dcops summary -o out/trend_summary.md      # the one page a manager reads
+dcops dashboard -o out/site.html           # the control room screen, works offline
+```
+
+---
