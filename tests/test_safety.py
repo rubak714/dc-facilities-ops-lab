@@ -20,3 +20,9 @@ def test_every_task_uses_known_hazards():
     for task in safety.TASKS.values():
         assert set(task.hazards) <= set(safety.HAZARDS)
         assert task.ppe
+
+
+def test_new_gate_is_blocked():
+    gate = SafetyGate.for_task("generator-run")
+    with pytest.raises(SafetyGateError, match="checklist item"):
+        gate.require_cleared()
