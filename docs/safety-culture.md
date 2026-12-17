@@ -69,3 +69,10 @@ And one rule above all: **never work on path A and path B at the same time.**
 A near miss is an accident that did not happen, this time. Reporting it costs five minutes
 and might save someone's hand next month. A good safety culture thanks the person who
 reports it. A bad one makes them regret it.
+
+## Hierarchy of controls
+
+From best to weakest: **eliminate** the hazard (do the work de-energised), **substitute**
+(a safer method), **engineering controls** (guards, interlocks, barriers),
+**administrative controls** (permits, MOPs, training), and last of all **PPE**. PPE is the
+last line, never the first.
