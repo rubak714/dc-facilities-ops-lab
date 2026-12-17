@@ -37,3 +37,21 @@ def copper_ok(permanent_link_m: float, patch_cords_m: float) -> tuple[bool, str]
     if total > COPPER_CHANNEL_MAX_M:
         return False, f"channel {total:g} m is over 100 m"
     return True, f"channel {total:g} m"
+
+
+def fibre_loss_budget(
+    length_m: float,
+    fibre: str = "OM4@850",
+    connector_pairs: int = 2,
+    splices: int = 0,
+) -> float:
+    """Worst-case insertion loss in dB for a fibre link."""
+    if fibre not in FIBRE_LOSS_DB_PER_KM:
+        raise KeyError(f"unknown fibre {fibre!r}, try one of: {', '.join(FIBRE_LOSS_DB_PER_KM)}")
+    if length_m < 0 or connector_pairs < 0 or splices < 0:
+        raise ValueError("lengths and counts cannot be negative")
+    return (
+        FIBRE_LOSS_DB_PER_KM[fibre] * length_m / 1000
+        + connector_pairs * CONNECTOR_PAIR_LOSS_DB
+        + splices * SPLICE_LOSS_DB
+    )
