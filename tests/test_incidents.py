@@ -26,3 +26,9 @@ def test_incident_only_keeps_its_own_alarms(full_day):
     crah = incs[0]
     assert {e.alarm for e in crah.events} == {"COOLING_REDUNDANCY_LOST", "INLET_TEMP_HIGH"}
     assert crah.first_alarm.alarm == "COOLING_REDUNDANCY_LOST"
+
+
+def test_crah_facts_come_from_the_data(full_day):
+    facts = " ".join(full_day[1][0].facts)
+    assert "from 4 to 3" in facts
+    assert "70 minutes before the temperature alarm" in facts
