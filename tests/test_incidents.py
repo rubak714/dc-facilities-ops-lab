@@ -32,3 +32,7 @@ def test_crah_facts_come_from_the_data(full_day):
     facts = " ".join(full_day[1][0].facts)
     assert "from 4 to 3" in facts
     assert "70 minutes before the temperature alarm" in facts
+
+
+def test_overdue_pm_is_linked(full_day):
+    assert [s.task.asset_id for s in full_day[1][0].overdue_pm] == ["CRAH-2"]
