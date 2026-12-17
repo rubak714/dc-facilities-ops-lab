@@ -55,3 +55,16 @@ _REPLAY_FIELDS = (
 
 def _x(minute: int) -> float:
     return PAD + (CHART_W - 2 * PAD) * minute / 1439
+
+
+def _polyline(
+    values: list[float], lo: float, hi: float, colour: str, width: float = 1.6, dash: str = ""
+) -> str:
+    def y(v: float) -> float:
+        return CHART_H - PAD + (v - lo) / (hi - lo) * -(CHART_H - 2 * PAD)
+
+    pts = " ".join(f"{_x(i):.1f},{y(v):.1f}" for i, v in enumerate(values))
+    dashed = f' stroke-dasharray="{dash}"' if dash else ""
+    return (
+        f'<polyline fill="none" stroke="{colour}" stroke-width="{width}"{dashed} points="{pts}"/>'
+    )
