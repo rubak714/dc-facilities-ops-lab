@@ -109,3 +109,10 @@ def test_2n_doubles_everything():
     assert r.modules_installed == 2
     assert r.installed_kw == 80
     assert r.after_one_failure_kw == 40
+
+
+def test_unknown_redundancy_scheme_is_rejected():
+    with pytest.raises(ValueError):
+        power.redundancy(10, 3, "N+2N")
+    with pytest.raises(ValueError):
+        power.redundancy(10, 0, "N")
