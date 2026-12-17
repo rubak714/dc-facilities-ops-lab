@@ -51,3 +51,8 @@ def test_rules_cannot_be_skipped():
     gate.apply_rule(1)
     with pytest.raises(SafetyGateError, match="before rule 2"):
         gate.apply_rule(4)
+
+
+def test_rules_only_apply_to_isolation_tasks():
+    with pytest.raises(SafetyGateError):
+        SafetyGate.for_task("sensor-check").apply_rule(1)
