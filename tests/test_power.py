@@ -102,3 +102,10 @@ def test_n_plus_1_keeps_full_capacity_after_one_failure():
     assert r.modules_installed == 4
     assert r.after_one_failure_kw == 30
     assert r.survives_one_failure(30)
+
+
+def test_2n_doubles_everything():
+    r = power.redundancy(40, 1, "2n")
+    assert r.modules_installed == 2
+    assert r.installed_kw == 80
+    assert r.after_one_failure_kw == 40
