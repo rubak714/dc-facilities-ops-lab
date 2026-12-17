@@ -1,0 +1,36 @@
+# What I watched and learned
+
+Videos are how I refresh the parts of my degree I have forgotten and meet the parts I never
+studied. This page is my study list for the topics in this lab.
+
+> [!IMPORTANT]
+> **Watching is study, not experience.** A video can show me how an ATS transfers or what a
+> load bank test looks like. It cannot give me the feel of doing it on a live site. I list
+> these so you can see how I learn, not to claim that I have done any of it.
+
+How to read the table:
+
+- **Lab topic** links to the part of this repo the video supports.
+- **Watched** stays "not yet" until I have watched it and taken notes.
+- **What I took from it** is one line in my own words, added after watching.
+
+Every link was checked on 17 December 2026 and opened to the named video.
+
+## Power: from the grid to the rack
+
+| Video | Channel | Lab topic | Watched | What I took from it |
+|---|---|---|---|---|
+| [How Three Phase Electricity works - The basics explained](https://www.youtube.com/watch?v=4oRT7PoXSS0) | The Engineering Mindset | [Electrical basics](../knowledge/electrical-basics.md) | not yet | |
+| [How 3 Phase Power works: why 3 phases?](https://www.youtube.com/watch?v=c9gm_NL7KyE) | The Engineering Mindset | [Electrical basics](../knowledge/electrical-basics.md) | not yet | |
+| [The Most Confusing Part of the Power Grid](https://www.youtube.com/watch?v=ZwkNTwWJP5k) (power factor and reactive power) | Practical Engineering | [kW, kVA and the power factor](03-kw-kva-power-factor.md) | not yet | |
+| [How Does the Power Grid Work?](https://www.youtube.com/watch?v=v1BMWczn7JM) | Practical Engineering | [The power chain](../knowledge/power-chain.md) | not yet | |
+| [What Is A Black Start Of The Power Grid?](https://www.youtube.com/watch?v=uOSnQM1Zu4w) | Practical Engineering | [When the generator does not start](05-generator-fails.md) | not yet | |
+| [What is a UPS? (Uninterruptible Power Supply)](https://www.youtube.com/watch?v=bj5KpFR_LPU) | RealPars | [The power chain](../knowledge/power-chain.md) | not yet | |
+| [What is a UPS and how does it work?](https://www.youtube.com/watch?v=ZhGQAaen59E) | Eaton | [kW, kVA and the power factor](03-kw-kva-power-factor.md) | not yet | |
+| [How Data Center UPS Systems Work](https://www.youtube.com/watch?v=uz6unYab6G0) | MEP Academy | [The power chain](../knowledge/power-chain.md) | not yet | |
+| [Data Center Redundancy Explained: N, N+1, and 2N Systems](https://www.youtube.com/watch?v=FWpWU9tiKs4) | MEP Academy | [N+1 and 2N](04-redundancy.md) | not yet | |
+| [Automatic Transfer Switch](https://www.youtube.com/watch?v=nBDcd092-JE) | MEP Academy | [When the generator does not start](05-generator-fails.md) | not yet | |
+| [How an Automatic Transfer Switch (ATS) Works with a Generator](https://www.youtube.com/watch?v=jwBI-rd3-I4) | ThePowerSite Ltd | [When the generator does not start](05-generator-fails.md) | not yet | |
+| [Generator Load Bank Testing: The Basics](https://www.youtube.com/watch?v=dODMeFTm2eY) | Woodstock Power Company | [Maintenance and rounds](08-maintenance-and-rounds.md) | not yet | |
+| [Generator Load Bank Testing: The Steps](https://www.youtube.com/watch?v=NkDu0mVauj8) | Woodstock Power Company | [Maintenance and rounds](08-maintenance-and-rounds.md) | not yet | |
+| [Load Bank Basics! Generator Support Tools](https://www.youtube.com/watch?v=mNofP46MqdQ) | Parker Systems | [Maintenance and monitoring](../knowledge/maintenance-and-monitoring.md) | not yet | |
