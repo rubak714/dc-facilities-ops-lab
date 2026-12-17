@@ -6,3 +6,29 @@
   between two phases.
 - **Current (A)** is the flow. It is what heats cables and trips breakers.
 - **Power (W)** is the work done. In a simple DC circuit, P = V × I.
+
+## Real, apparent and reactive power
+
+With AC, current and voltage are not always in step. That gives three kinds of power:
+
+| Name | Symbol | Unit | What it means |
+|---|---|---|---|
+| Real power | P | kW | What actually does work (and turns into heat in a data hall) |
+| Apparent power | S | kVA | What the cables and the UPS must carry |
+| Reactive power | Q | kvar | Goes back and forth, does no work, still loads the system |
+
+They form a right-angled triangle: S² = P² + Q². The **power factor** is PF = P / S.
+
+```mermaid
+flowchart LR
+    P["P = 24 kW<br/>real"] --- S["S = 26.7 kVA<br/>apparent"]
+    S --- Q["Q = 11.6 kvar<br/>reactive"]
+```
+
+That is why a UPS has **two ratings**. A 40 kVA / 36 kW UPS can carry 34 kW at PF 0.9
+(37.8 kVA) but not at PF 0.8 (42.5 kVA). Same kW, different answer. Try it:
+
+```bash
+dcops power --load 34 --pf 0.9   # fits
+dcops power --load 34 --pf 0.8   # kVA is the limit
+```
