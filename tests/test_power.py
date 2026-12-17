@@ -20,3 +20,7 @@ def test_power_triangle_closes():
     q = power.kvar(24, 0.8)
     assert math.hypot(24, q) == pytest.approx(s)
     assert q == pytest.approx(18.0)
+
+
+def test_unity_power_factor_has_no_reactive_power():
+    assert power.kvar(10, 1.0) == pytest.approx(0.0)
