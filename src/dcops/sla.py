@@ -116,3 +116,13 @@ def queue(tickets: list[Ticket], now: datetime) -> list[Ticket]:
         still_open,
         key=lambda t: (t.priority.name, order[t.state(now)], t.time_left(now)),
     )
+
+
+def humanize(delta: timedelta) -> str:
+    """2 h 05 min, or -15 min when the clock has run out."""
+    minutes = int(delta.total_seconds() // 60)
+    sign = "-" if minutes < 0 else ""
+    minutes = abs(minutes)
+    if minutes >= 60:
+        return f"{sign}{minutes // 60} h {minutes % 60:02d} min"
+    return f"{sign}{minutes} min"
