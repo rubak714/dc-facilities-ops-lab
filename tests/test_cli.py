@@ -90,3 +90,8 @@ def test_safety(capsys):
     assert "generator-run" in run(capsys, "safety")[1]
     out = run(capsys, "safety", "breaker-isolation")[1]
     assert "Freischalten" in out
+
+
+def test_explain(capsys):
+    assert "Do now" in run(capsys, "explain", "crah_trip")[1]
+    assert main(["explain", "nope"]) == 2
