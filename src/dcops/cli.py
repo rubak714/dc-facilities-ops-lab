@@ -100,3 +100,35 @@ def cmd_power(args: argparse.Namespace, s: Style) -> int:
     )
     print(s(f"  Rough battery runtime per path at half load: {runtime:.0f} min", "dim"))
     return 0 if ok else 1
+
+
+def cmd_cooling(args: argparse.Namespace, s: Style) -> int:
+    heat = cooling.heat_load_kw(args.it, args.other)
+    check = cooling.n_plus_1_check(heat, args.unit_kw, args.units)
+    flow = cooling.required_airflow_m3s(heat, args.delta_t)
+    if args.json:
+        print(json.dumps({"heat_kw": heat, "airflow_m3s": flow, "n_plus_1": check.to_dict()}))
+        return 0
+    _heading(s, "Cooling: does the room survive one unit failing?")
+    print(f"  Heat load    {heat:g} kW = {cooling.kw_to_btu_h(heat):,.0f} BTU/h")
+    print(f"               = {cooling.kw_to_tons(heat):.1f} tons of refrigeration")
+    print(
+        f"  Airflow      {flow:.2f} m³/s ({cooling.m3s_to_cfm(flow):,.0f} CFM) "
+        f"at ΔT {args.delta_t:g} K"
+    )
+    n = cooling.units_needed(heat, args.unit_kw)
+    print(f"  Units        {args.units} installed, {n} needed (N), spare {args.units - n}")
+    print(
+        f"  After one failure  {check.capacity_after_one_failure_kw:g} kW, "
+        f"headroom {check.headroom_after_failure_kw:+g} kW"
+    )
+    ok = check.survives_one_unit_failure
+    print(f"  Survives one unit failing?  {s.yes_no(ok, 'YES', 'NO')}")
+    if args.vfd_hz is not None:
+        ratio = cooling.vfd_speed_ratio(args.vfd_hz)
+        law = cooling.fan_affinity(ratio)
+        print(
+            f"  Fan at {args.vfd_hz:g} Hz  {ratio:.0%} speed → {law['flow']:.0%} air "
+            f"for {law['power']:.0%} power (affinity laws)"
+        )
+    return 0 if ok else 1
