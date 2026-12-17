@@ -24,3 +24,9 @@ Air needed: **Q = P / (ρ × c_p × ΔT)**. With ρ = 1.2 kg/m³ and c_p = 1.005
 | **AHU** | Air handling unit, a larger air handler for halls or offices |
 | **VFD** (variable frequency drive) | Changes the motor speed by changing the frequency |
 | **Exhaust fan** | Removes air, for example hydrogen from a battery room |
+
+## Hot aisle, cold aisle
+
+Server fronts face each other across a **cold aisle**. Their backs face the **hot aisles**.
+Blanking panels and closed doors stop hot air from sneaking back to the fronts. A missing
+blanking panel is a tiny thing that causes real hot spots.
