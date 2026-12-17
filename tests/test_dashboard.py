@@ -39,3 +39,8 @@ def test_data_is_escaped():
     html = render(findings=[evil])
     assert "<script>alert(1)</script>" not in html
     assert "&lt;script&gt;" in html
+
+
+def test_replay_slider_starts_at_the_first_fault():
+    assert 'value="360"' in render("crah-trip")
+    assert 'value="840"' in render("gen-fail")
