@@ -35,3 +35,9 @@ what I learned. Nothing goes in here that did not happen.
 | 10 | Crimp an RJ45 cable and test it, including a deliberate split pair | Wiremap, split pairs | `cabling.py` |
 | 11 | Complete a certified first aid course (Erste-Hilfe-Kurs) | Real safety skills | `training.py` |
 | 12 | Write a five whys for something that broke at home | Root cause thinking | `rca.py` |
+
+## Progress
+
+| Date | Exercise | Entry |
+|---|---|---|
+| | *My first entry goes here* | |
