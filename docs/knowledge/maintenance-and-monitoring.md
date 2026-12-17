@@ -51,3 +51,10 @@ possible:
 
 Too many alarms is not "extra safe". It is **alarm fatigue**, and it is how a real alarm
 gets ignored.
+
+## Self-check
+
+1. What is the difference between preventive and predictive maintenance?
+2. Why walk a round if the BMS already watches the plant?
+3. An alarm flaps on and off 40 times an hour. What two settings would you look at?
+4. How would you explain PM compliance of 81 % to a manager in one sentence?
