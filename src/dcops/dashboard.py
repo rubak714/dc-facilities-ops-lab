@@ -193,3 +193,213 @@ _SEV_ICON = {"CRITICAL": "✕", "MAJOR": "!", "MINOR": "i", "INFO": "·"}
 
 def _sev(sev: str) -> str:
     return f'<span class="sev {sev.lower()}">{_SEV_ICON.get(sev, "·")} {escape(sev)}</span>'
+
+
+def render(
+    scenario: Scenario,
+    events: list[AlarmEvent],
+    pm_statuses: list[PmStatus],
+    findings: list[Finding],
+    m: Metrics,
+    actions: list[str],
+) -> str:
+    rows = scenario.rows
+    c = PALETTE
+    sev = m.alarms_by_severity
+    tiles = [
+        ("IT availability", f"{m.it_availability_pct:.3f} %", "ok"),
+        (
+            "Alarms raised",
+            f"{sev['CRITICAL']} / {sev['MAJOR']} / {sev['MINOR']}",
+            "bad" if sev["CRITICAL"] else ("warn" if sev["MAJOR"] else "ok"),
+        ),
+        ("Cooling at N", f"{m.redundancy_lost_min} min", "warn" if m.redundancy_lost_min else "ok"),
+        (
+            "Path A on generator",
+            f"{m.on_generator_min} min",
+            "warn" if m.on_generator_min else "ok",
+        ),
+        (
+            "UPS-A output lost",
+            f"{m.ups_a_output_lost_min} min",
+            "bad" if m.ups_a_output_lost_min else "ok",
+        ),
+        ("PM compliance", f"{m.pm_compliance_pct} %", "warn" if m.pm_overdue else "ok"),
+    ]
+    tile_html = "".join(
+        f'<div class="tile {cls}"><div class="tl">{escape(t)}</div><div class="tv">{escape(v)}</div></div>'
+        for t, v, cls in tiles
+    )
+
+    crah_spans = [(a, b, c["amber"]) for a, b in _spans(rows, lambda r: r["crah_running"] < 4)]
+    gen_spans = [(a, b, c["amber"]) for a, b in _spans(rows, lambda r: r["ats_a_on_gen"] == 1)]
+    lost_spans = [(a, b, c["red"]) for a, b in _spans(rows, lambda r: r["ups_a_output_ok"] == 0)]
+    charts = "".join(
+        [
+            _chart(
+                "Server inlet and supply air temperature (°C)",
+                [
+                    ("inlet", [r["inlet_temp_c"] for r in rows], c["amber"]),
+                    ("supply air sensor", [r["supply_air_sensor_c"] for r in rows], c["blue"]),
+                ],
+                14,
+                32,
+                "°C",
+                limit=INLET_HIGH_C,
+                spans=crah_spans,
+            ),
+            _chart(
+                "UPS load per path (kW)",
+                [
+                    ("UPS-A", [r["ups_a_load_kw"] for r in rows], c["teal"]),
+                    ("UPS-B", [r["ups_b_load_kw"] for r in rows], c["blue"]),
+                ],
+                0,
+                scenario.site.ups_kw,
+                "kW",
+                limit=scenario.site.ups_kw * 0.9,
+                spans=gen_spans + lost_spans,
+            ),
+            _chart(
+                "UPS-A battery charge (%)",
+                [("battery", [r["ups_a_battery_pct"] for r in rows], c["teal"])],
+                0,
+                100,
+                "%",
+                limit=25,
+            ),
+        ]
+    )
+
+    alarm_rows = [
+        [
+            f'<span data-min="{int(e.timestamp[11:13]) * 60 + int(e.timestamp[14:16])}">{e.clock}</span>',
+            "▲ raise" if e.event == "RAISE" else "▽ clear",
+            f"<code>{escape(e.alarm)}</code>",
+            _sev(e.severity),
+            escape(e.advice),
+        ]
+        for e in events
+    ]
+    status_icon = {"OVERDUE": "✕ OVERDUE", "DUE_SOON": "! DUE SOON", "OK": "✓ OK"}
+    pm_rows = [
+        [
+            f'<span class="st {s.status.lower()}">{status_icon[s.status]}</span>',
+            escape(s.task.asset_id),
+            escape(s.task.pm_task),
+            f'<span class="nw">{s.due_date.isoformat()}</span>',
+            f'<span class="nw">{s.days_left:+d} d</span>',
+        ]
+        for s in pm_statuses
+        if s.status != "OK"
+    ]
+    round_rows = [
+        [escape(f.asset_id), escape(f.reading), f"<b>{escape(f.value)}</b>", escape(f.limit)]
+        for f in findings
+    ]
+    replay = json.dumps([[r[k] for k in _REPLAY_FIELDS] for r in rows], separators=(",", ":"))
+    fields = json.dumps(list(_REPLAY_FIELDS))
+    start_minute = next(
+        (i for i, r in enumerate(rows) if r["utility_a_ok"] == 0 or r["crah_running"] < 4), 0
+    )
+
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DC Facilities Ops Lab · {escape(scenario.name)}</title>
+<style>
+:root {{ --ink:{c["ink"]}; --panel:{c["panel"]}; --line:{c["line"]}; --teal:{c["teal"]}; --amber:{c["amber"]}; --red:{c["red"]}; --blue:{c["blue"]}; --text:{c["text"]}; --muted:{c["muted"]}; }}
+* {{ box-sizing:border-box; }}
+body {{ margin:0; background:var(--ink); color:var(--text); font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }}
+header {{ padding:18px 26px 10px; border-bottom:3px solid var(--amber); background:repeating-linear-gradient(135deg,#0E2830 0 14px,#0B1F26 14px 28px); }}
+h1 {{ margin:0; font-size:22px; letter-spacing:.5px; }} h1 b {{ color:var(--teal); }}
+.sub {{ color:var(--muted); margin-top:2px; }}
+main {{ padding:18px 26px 40px; display:grid; gap:18px; }}
+section {{ background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }}
+h2 {{ margin:0 0 10px; font-size:13px; text-transform:uppercase; letter-spacing:1.5px; color:var(--teal); }}
+.tiles {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }}
+.tile {{ background:var(--panel); border:1px solid var(--line); border-left:6px solid var(--teal); border-radius:8px; padding:10px 12px; }}
+.tile.warn {{ border-left-color:var(--amber); }} .tile.bad {{ border-left-color:var(--red); }}
+.tl {{ color:var(--muted); font-size:12px; }} .tv {{ font-size:22px; font-weight:700; font-variant-numeric:tabular-nums; }}
+.mimic {{ width:100%; height:auto; }}
+.node rect {{ fill:#0E2830; stroke:var(--teal); stroke-width:2; }}
+.node.warn rect {{ stroke:var(--amber); fill:#2B2410; }} .node.bad rect {{ stroke:var(--red); fill:#2E1512; }} .node.off rect {{ stroke:#4B6A70; fill:#10262D; stroke-dasharray:5 4; }}
+.nlabel {{ fill:var(--text); font-size:13px; font-weight:700; text-anchor:middle; }}
+.nstate {{ fill:var(--muted); font-size:11px; text-anchor:middle; }}
+.wire {{ stroke:var(--teal); stroke-width:4; }} .wire.dead {{ stroke:#4B6A70; stroke-dasharray:6 6; }} .wire.gen {{ stroke:var(--amber); }}
+.replay {{ display:flex; align-items:center; gap:12px; margin-top:8px; }}
+.replay input {{ flex:1; accent-color:var(--amber); }}
+.replay output {{ font:700 18px ui-monospace,monospace; color:var(--amber); min-width:56px; }}
+figure {{ margin:0 0 6px; }} figcaption {{ color:var(--muted); font-size:12px; }}
+.chart {{ width:100%; height:auto; }} .grid {{ stroke:var(--line); }} .tick {{ fill:var(--muted); font-size:10px; }}
+.cursor {{ stroke:var(--amber); stroke-width:1.5; }}
+table {{ width:100%; border-collapse:collapse; }} th,td {{ text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }}
+th {{ color:var(--muted); font-weight:600; font-size:12px; }}
+tr.future {{ opacity:.35; }}
+code {{ color:var(--text); background:#0B1F26; padding:1px 5px; border-radius:4px; }}
+.sev,.st {{ font-weight:700; white-space:nowrap; }}
+.sev.critical,.st.overdue {{ color:var(--red); }} .sev.major,.st.due_soon {{ color:var(--amber); }} .sev.minor {{ color:var(--blue); }} .st.ok {{ color:var(--teal); }}
+.two {{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }} @media (max-width:900px) {{ .two {{ grid-template-columns:1fr; }} }}
+.nw {{ white-space:nowrap; }} ol li {{ margin-bottom:6px; }} .muted {{ color:var(--muted); }}
+footer {{ color:var(--muted); padding:0 26px 30px; font-size:12px; }}
+</style>
+</head>
+<body>
+<header>
+<h1>⚡ <b>DC Facilities Ops Lab</b> · site view</h1>
+<div class="sub">{escape(scenario.site.name)} · scenario <b>{escape(scenario.name)}</b> (seed {scenario.seed}) · {scenario.start:%Y-%m-%d} · simulated data, training only</div>
+</header>
+<main>
+<div class="tiles">{tile_html}</div>
+<section>
+<h2>Mimic panel · replay the day</h2>
+{_mimic()}
+<div class="replay"><label for="t">Time</label><input id="t" type="range" min="0" max="{len(rows) - 1}" value="{start_minute}"><output id="tv">00:00</output></div>
+</section>
+<section><h2>Trends</h2>{charts}</section>
+<section><h2>Alarm log</h2>{_table(["Time", "Event", "Alarm", "Severity", "What to do"], alarm_rows, "No alarms all day.")}</section>
+<div class="two">
+<section><h2>Maintenance that needs attention</h2>{_table(["Status", "Asset", "Task", "Due", "Days"], pm_rows, "Every PM task is on time.")}</section>
+<section><h2>Walkthrough round findings</h2>{_table(["Asset", "Reading", "Value", "Limit"], round_rows, "Every reading inside its limits.")}</section>
+</div>
+<section><h2>Recommended actions</h2><ol>{"".join(f"<li>{escape(a)}</li>" for a in actions) or "<li>Nothing to do. Enjoy the coffee.</li>"}</ol></section>
+</main>
+<footer>Made with dcops {__version__}. Status is shown with an icon and a word as well as a colour.</footer>
+<script>
+const F = {fields}, D = {replay};
+const $ = id => document.getElementById(id);
+function set(id, cls, text) {{ const g = $(id); if (!g) return; g.setAttribute("class", "node " + cls); g.querySelector(".nstate").textContent = text; }}
+function wire(id, cls) {{ const w = $(id); if (w) w.setAttribute("class", "wire " + cls); }}
+function show(i) {{
+  const r = Object.fromEntries(F.map((k, j) => [k, D[i][j]]));
+  const hh = String(Math.floor(i / 60)).padStart(2, "0"), mm = String(i % 60).padStart(2, "0");
+  $("tv").textContent = hh + ":" + mm;
+  set("clock", "", hh + ":" + mm);
+  set("util-a", r.utility_a_ok ? "" : "bad", r.utility_a_ok ? "✓ supply OK" : "✕ supply lost");
+  wire("w-util-a", r.utility_a_ok ? "" : "dead");
+  set("gen-a", r.ats_a_on_gen ? "warn" : (r.gen_a_running ? "warn" : "off"), r.ats_a_on_gen ? "! on load, fuel " + r.gen_a_fuel_pct.toFixed(0) + "%" : (r.gen_a_running ? "! running" : (r.utility_a_ok ? "· standby" : "✕ not running")));
+  wire("w-gen-a", r.ats_a_on_gen ? "gen" : "dead");
+  set("ats-a", r.ats_a_on_gen ? "warn" : (r.utility_a_ok ? "" : "bad"), r.ats_a_on_gen ? "! on generator" : (r.utility_a_ok ? "✓ normal" : "✕ no source"));
+  const upsCls = !r.ups_a_output_ok ? "bad" : (r.ups_a_on_battery ? "warn" : "");
+  set("ups-a", upsCls, !r.ups_a_output_ok ? "✕ output lost" : (r.ups_a_on_battery ? "! battery " + r.ups_a_battery_pct.toFixed(0) + "%" : "✓ " + r.ups_a_load_kw.toFixed(1) + " kW"));
+  wire("w-ats-a", r.utility_a_ok || r.ats_a_on_gen ? (r.ats_a_on_gen ? "gen" : "") : "dead");
+  wire("w-ups-a", r.ups_a_output_ok ? "" : "dead"); wire("w-pdu-a", r.ups_a_output_ok ? "" : "dead");
+  set("pdu-a", r.ups_a_output_ok ? "" : "off", r.ups_a_output_ok ? "✓ energised" : "· no supply");
+  set("util-b", "", "✓ supply OK"); set("ats-b", "", "✓ normal"); set("pdu-b", "", "✓ energised");
+  const bPct = 100 * r.ups_b_load_kw / {scenario.site.ups_kw};
+  set("ups-b", bPct > 90 ? "bad" : (bPct > 50 ? "warn" : ""), (bPct > 50 ? "! " : "✓ ") + r.ups_b_load_kw.toFixed(1) + " kW");
+  set("it", r.ups_a_output_ok ? "" : "warn", r.ups_a_output_ok ? "✓ fed by A + B" : "! fed by B only");
+  for (let n = 1; n <= 4; n++) {{ const tripped = n === 2 && r.crah_running < 4; set("crah-" + n, tripped ? "bad" : "", tripped ? "✕ tripped" : "✓ running"); }}
+  const t = r.inlet_temp_c; set("inlet", t > {INLET_HIGH_C} ? "bad" : (t > 25 ? "warn" : ""), (t > {INLET_HIGH_C} ? "✕ " : "✓ ") + t.toFixed(1) + " °C");
+  const x = {PAD} + ({CHART_W} - 2 * {PAD}) * i / 1439;
+  document.querySelectorAll(".cursor").forEach(l => {{ l.setAttribute("x1", x); l.setAttribute("x2", x); }});
+  document.querySelectorAll("[data-min]").forEach(s => s.closest("tr").classList.toggle("future", +s.dataset.min > i));
+}}
+$("t").addEventListener("input", e => show(+e.target.value));
+show(+$("t").value);
+</script>
+</body>
+</html>
+"""
