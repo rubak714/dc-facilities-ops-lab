@@ -13,3 +13,14 @@ Handy conversions: 1 kW = 3 412 BTU/h, and 1 ton of refrigeration = 3.517 kW.
 
 Air needed: **Q = P / (ρ × c_p × ΔT)**. With ρ = 1.2 kg/m³ and c_p = 1.005 kJ/(kg K):
 26 kW at a 12 K temperature rise needs about 1.8 m³/s. A smaller ΔT needs much more air.
+
+## The plant
+
+| Part | What it does |
+|---|---|
+| **Chiller** | Makes chilled water (about 10 C out, 16 C back in the lab) |
+| **CRAH** (computer room air handler) | Blows hall air over a chilled water coil |
+| **CRAC** | Like a CRAH, but with its own compressor instead of chilled water |
+| **AHU** | Air handling unit, a larger air handler for halls or offices |
+| **VFD** (variable frequency drive) | Changes the motor speed by changing the frequency |
+| **Exhaust fan** | Removes air, for example hydrogen from a battery room |
