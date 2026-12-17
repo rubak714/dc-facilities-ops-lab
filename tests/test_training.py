@@ -21,3 +21,8 @@ def test_expired_expiring_and_missing():
     assert ("generator_ops", "EXPIRING") in status
     assert ("first_aid", "MISSING") in status
     assert not any(c == "ups_ops" for c, _ in status)
+
+
+def test_missing_only_counts_for_shift_critical_skills():
+    gaps = training.gaps([tech()], TODAY)
+    assert {g.competence for g in gaps} == set(training.SHIFT_CRITICAL)
