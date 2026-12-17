@@ -35,3 +35,8 @@ def test_power_fails_when_one_path_cannot_carry_it(capsys):
     code, out = run(capsys, "power", "--load", "34", "--pf", "0.8")
     assert code == 1
     assert "kVA" in out
+
+
+def test_power_json(capsys):
+    code, out = run(capsys, "power", "--json")
+    assert json.loads(out)["ups"]["survives_single_path_failure"] is True
