@@ -52,3 +52,8 @@ anything above 10 %.
 
 The public grid in Europe may vary by about ±10 % (EN 50160). Equipment specifications are
 often tighter, so the lab's walkthrough limit for UPS output is 400 V ± 5 %.
+
+## PUE
+
+Power Usage Effectiveness = total facility power / IT power. 1.0 would mean every watt goes
+to IT. Cooling, UPS losses and lights push it up.
