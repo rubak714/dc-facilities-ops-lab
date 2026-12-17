@@ -57,3 +57,10 @@ class Style:
 
     def yes_no(self, ok: bool, yes: str = "yes", no: str = "NO") -> str:
         return self(yes, "bold", "teal") if ok else self(no, "bold", "red")
+
+
+def gauge(fraction: float, width: int = 20) -> str:
+    """A loading gauge like the ones on a UPS front panel: ▰▰▰▰▱▱▱."""
+    fraction = min(max(fraction, 0.0), 1.0)
+    filled = round(fraction * width)
+    return "▰" * filled + "▱" * (width - filled)
