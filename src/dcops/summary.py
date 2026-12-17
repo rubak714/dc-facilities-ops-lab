@@ -109,3 +109,44 @@ def recommended_actions(
     for f in findings:
         actions.append(f"Round finding: {f.asset_id} {f.reading} = {f.value} (limit {f.limit}). {f.why}.")
     return actions
+
+
+def to_markdown(
+    scenario: Scenario,
+    m: Metrics,
+    actions: list[str],
+    events: list[AlarmEvent],
+) -> str:
+    sev = m.alarms_by_severity
+    lines = [
+        "# Facilities trend summary",
+        "",
+        f"**Period:** {scenario.start:%Y-%m-%d} (24 h simulated, scenario `{scenario.name}`, "
+        f"seed {scenario.seed})  ",
+        f"**Site:** {scenario.site.name}, training data only",
+        "",
+        "## Key numbers",
+        "",
+        "| Metric | Value |",
+        "|---|---|",
+        f"| IT power availability | {m.it_availability_pct:.3f} % |",
+        f"| Average / peak IT load | {m.avg_it_kw:.1f} kW / {m.peak_it_kw:.1f} kW |",
+        f"| Alarms raised (critical / major / minor) | {sev['CRITICAL']} / {sev['MAJOR']} / {sev['MINOR']} |",
+        f"| Minutes with cooling redundancy lost | {m.redundancy_lost_min} |",
+        f"| Minutes with inlet above 27 C | {m.inlet_high_min} |",
+        f"| Minutes UPS-A on battery | {m.on_battery_min} |",
+        f"| Minutes path A on generator | {m.on_generator_min} |",
+        f"| Minutes UPS-A output lost | {m.ups_a_output_lost_min} |",
+        f"| PM compliance (tasks not overdue) | {m.pm_compliance_pct} % |",
+        f"| PM overdue / due in 14 days | {m.pm_overdue} / {m.pm_due_soon} |",
+        f"| Walkthrough findings | {m.round_findings} |",
+        "",
+        "## Recommended actions",
+        "",
+    ]
+    lines += [f"{i}. {a}" for i, a in enumerate(actions, 1)] or ["Nothing to do. Enjoy the coffee."]
+    lines += ["", "## Alarm log", "", "| Time | Event | Alarm | Severity |", "|---|---|---|---|"]
+    lines += [f"| {e.clock} | {e.event} | `{e.alarm}` | {e.severity} |" for e in events]
+    if not events:
+        lines.append("| | | *no alarms all day* | |")
+    return "\n".join(lines) + "\n"
