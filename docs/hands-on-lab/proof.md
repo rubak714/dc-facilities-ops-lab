@@ -28,3 +28,11 @@ empty on purpose. A row only gets filled in after I have really done the exercis
 | 10 | Crimp and test an RJ45 cable | *not done yet* | | |
 | 11 | Certified first aid course | *not done yet* | | |
 | 12 | Five whys for something at home | *not done yet* | | |
+
+## How to add a screenshot
+
+1. Save the image in `docs/hands-on-lab/photos/`, named like `2026-12-20-energy-meter.jpg`.
+2. In the table, replace *not done yet* with the date and add
+   `![energy meter on my kettle](photos/2026-12-20-energy-meter.jpg)` in the proof column.
+3. Link the full entry from `entries/`.
+4. Commit it myself: `git commit -m "Lab 01: energy meter on three devices"`.
