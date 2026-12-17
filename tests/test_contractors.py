@@ -67,3 +67,13 @@ def test_bundled_permits():
     issues = contractors.check_permits(permits)
     assert contractors.ready_to_start(permits, issues) == ["PTW-0102"]
     assert all("fictional" in p.contractor for p in permits)
+
+
+def test_load_from_file(tmp_path):
+    f = tmp_path / "p.csv"
+    f.write_text(
+        "permit_id,contractor,task,asset_id,path,start,end,mop_approved,rams_received,"
+        "induction_done,escort\nX,Y,Z,GEN-A,a,2026-12-01T08:00,2026-12-01T09:00,Yes,y,1,Me\n"
+    )
+    (p,) = contractors.load_permits(f)
+    assert p.path == "A" and p.critical and p.mop_approved
