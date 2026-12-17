@@ -28,3 +28,14 @@ def test_metrics(full_day):
     assert m.redundancy_lost_min == 90
     assert m.on_generator_min == 24
     assert m.alarms_by_severity == {"CRITICAL": 2, "MAJOR": 3, "MINOR": 1}
+
+
+def test_actions_cover_every_problem(full_day):
+    s, ev, st, f, m = full_day
+    actions = summary.recommended_actions(m, ev, st, f)
+    text = " ".join(actions)
+    assert "Cooling ran at N" in text
+    assert "generator" in text
+    assert "sensor" in text
+    assert "CRAH-2" in text
+    assert "SWG-LV-A" in text
