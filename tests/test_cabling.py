@@ -38,3 +38,12 @@ def test_unknown_fibre():
         cabling.fibre_loss_budget(100, "OM9@999")
     with pytest.raises(ValueError):
         cabling.fibre_loss_budget(-5)
+
+
+def test_bundled_results():
+    results = {r.cable_id: r.verdict for r in cabling.check_tests(cabling.load_tests())}
+    assert results["CU-BMS-001"] == "PASS"
+    assert results["CU-CCTV-014"] == "FAIL"
+    assert results["CU-EPMS-007"] == "FAIL"  # split pair
+    assert results["FO-HALL1-A02"] == "FAIL"
+    assert results["FO-CAMPUS-01"] == "PASS"
