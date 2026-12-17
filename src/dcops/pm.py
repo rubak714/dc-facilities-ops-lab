@@ -75,3 +75,26 @@ def load_register(path: str | Path | None = None) -> list[PmTask]:
         with Path(path).open(newline="") as f:
             rows = list(csv.DictReader(f))
     return [_task(r) for r in rows]
+
+
+def pm_status(tasks: list[PmTask], today: date, due_soon_days: int = DUE_SOON_DAYS) -> list[PmStatus]:
+    """Status of every task, worst first: overdue, then due soon, then OK."""
+    result = []
+    for t in tasks:
+        due = t.due_date()
+        days_left = (due - today).days
+        if days_left < 0:
+            status = "OVERDUE"
+        elif days_left <= due_soon_days:
+            status = "DUE_SOON"
+        else:
+            status = "OK"
+        result.append(PmStatus(t, due, days_left, status))
+    result.sort(
+        key=lambda s: (
+            STATUS_ORDER[s.status],
+            CRITICALITY_ORDER.get(s.task.criticality, 9),
+            s.days_left,
+        )
+    )
+    return result
