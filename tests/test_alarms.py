@@ -71,3 +71,10 @@ def test_generator_fail_to_start_needs_two_readings():
     two = alarms.evaluate([row(utility_a_ok=0), row(utility_a_ok=0)])
     assert "GEN_A_FAIL_TO_START" not in names(one)
     assert "GEN_A_FAIL_TO_START" in names(two)
+
+
+def test_battery_low_clears_only_above_30_percent():
+    readings = [row(ups_a_battery_pct=p) for p in (20, 27, 29, 31)]
+    ev = alarms.evaluate(readings)
+    assert names(ev) == ["UPS_A_BATTERY_LOW"]
+    assert len(names(ev, "CLEAR")) == 1
