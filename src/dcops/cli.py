@@ -291,3 +291,11 @@ def cmd_training(args: argparse.Namespace, s: Style) -> int:
             s(f"  Shift {shift} has nobody valid for {training.COMPETENCES[comp]}", "bold", "red")
         )
     return 1 if holes else 0
+
+
+def cmd_cabling(args: argparse.Namespace, s: Style) -> int:
+    results = cabling.check_tests(cabling.load_tests(args.file))
+    _heading(s, "Cable certification results")
+    for r in results:
+        print(f"  {s.status(r.verdict, 4)} {r.cable_id.ljust(13)} {r.media.ljust(6)} {r.detail}")
+    return 1 if any(r.verdict == "FAIL" for r in results) else 0
