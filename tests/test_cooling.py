@@ -39,3 +39,7 @@ def test_four_units_survive_one_failure():
     r = cooling.n_plus_1_check(26, 10, 4)
     assert r.survives_one_unit_failure
     assert r.headroom_after_failure_kw == pytest.approx(4)
+
+
+def test_three_units_do_not():
+    assert not cooling.n_plus_1_check(26, 10, 3).survives_one_unit_failure
