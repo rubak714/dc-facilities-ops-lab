@@ -95,3 +95,8 @@ def dew_point_c(temp_c: float, rh_pct: float) -> float:
     a, b = 17.62, 243.12
     gamma = math.log(rh_pct / 100) + a * temp_c / (b + temp_c)
     return b * gamma / (a - gamma)
+
+
+def chilled_water_delta_t(entering_c: float, leaving_c: float) -> float:
+    """How much the chilled water warms up across the load. Low delta T wastes pumping."""
+    return entering_c - leaving_c
