@@ -30,3 +30,8 @@ def test_every_injected_fault_is_in_the_catalogue():
 
 def test_get_is_case_insensitive():
     assert faults.get("crah_trip").asset == "CRAH-2"
+
+
+def test_get_unknown():
+    with pytest.raises(KeyError):
+        faults.get("GREMLINS")
