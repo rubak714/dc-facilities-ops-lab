@@ -109,3 +109,53 @@ short version. The [full job map](docs/job-map.md) goes line by line.
 <p align="center"><img src="docs/assets/power-chain.svg" alt="The simulated site: two independent power paths, each with utility, transformer, ATS with a diesel generator, UPS with battery and PDU, meeting at the IT load" width="100%"></p>
 
 ---
+
+## 🛠️ How this was built (honestly)
+
+> [!IMPORTANT]
+> **Would you sign a permit to work for someone who hides things?** Me neither. So here
+> it is: **Claude, an AI assistant, wrote most of the code, tests and docs in this repo.**
+
+```text
+┌──────────────────────────────────────────────────────────────────┐
+│  PERMIT TO WORK  PTW-HONESTY                 ⚡ STATUS: APPROVED │
+├──────────────────────────────────────────────────────────────────┤
+│  Task        : build a DCEO lab for three Frankfurt job posts    │
+│  Performer   : Claude (most of the code, tests and docs)         │
+│  Approver    : Rubaiya (goal, scope, rules, tone, every claim)   │
+│  Hazard      : "Did she really build all this alone?"            │
+│  Control     : say it first, in writing, right here              │
+│  Hold point  : nothing claims experience I do not have           │
+│  Back-out    : none needed. The truth does not need a rollback.  │
+└──────────────────────────────────────────────────────────────────┘
+```
+
+### 🧾 Who did what
+
+| Job | 🤖 Claude | 🙋 Me |
+|---|:---:|:---:|
+| Picked the three job posts and the goal | | ✅ |
+| Decided it must cover every line, including the L4 extras | | ✅ |
+| Set the rules, the tone and the look | | ✅ |
+| Made the big rule: **nothing here claims what I have not done** | | ✅ |
+| Wrote most of the code, tests, diagrams and docs | ✅ | |
+| Explained HVAC and controls topics that were new to me | ✅ | |
+| Brought the electrical engineering degree | | ✅ |
+| Asked "but why?" until it made sense | | ✅ |
+| Owns this repository and every claim in it | | ✅ |
+| Hands-on practice | | 🔧 in progress, [see proof](docs/hands-on-lab/proof.md) |
+| Held the coffee ☕ | ❌ *(no hands)* | ✅ |
+
+> [!NOTE]
+> **What is mine today is the hunger, and the degree.** The electrical theory is a refresh
+> of what I studied. The facilities side I am learning file by file, and I write it down in
+> my [learning journey](docs/learning-journey/README.md). My [proof page](docs/hands-on-lab/proof.md)
+> only shows dated photos from my own practice, and it stays empty until I earn each row.
+
+> [!TIP]
+> **I have not run a generator test yet.** But I will read the MOP twice, wait for the hold
+> point, ask why, and own the result. **Give me the plant room, and I will learn it.** ⚡
+
+<sub>The full story is in [How this was built](docs/how-this-was-built.md).</sub>
+
+---
