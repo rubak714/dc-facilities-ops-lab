@@ -31,3 +31,25 @@ class PmTask:
 
     def due_date(self) -> date:
         return self.last_done + timedelta(days=self.interval_days)
+
+
+@dataclass(frozen=True)
+class PmStatus:
+    task: PmTask
+    due_date: date
+    days_left: int
+    status: str
+
+    @property
+    def days_overdue(self) -> int:
+        return max(0, -self.days_left)
+
+    def to_dict(self) -> dict:
+        d = asdict(self.task)
+        d.update(
+            last_done=self.task.last_done.isoformat(),
+            due_date=self.due_date.isoformat(),
+            days_left=self.days_left,
+            status=self.status,
+        )
+        return d
