@@ -95,3 +95,10 @@ def test_n_has_no_spare():
     r = power.redundancy(10, 3, "N")
     assert r.modules_installed == 3
     assert not r.survives_one_failure(30)
+
+
+def test_n_plus_1_keeps_full_capacity_after_one_failure():
+    r = power.redundancy(10, 3, "N+1")
+    assert r.modules_installed == 4
+    assert r.after_one_failure_kw == 30
+    assert r.survives_one_failure(30)
