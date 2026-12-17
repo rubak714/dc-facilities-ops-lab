@@ -30,3 +30,13 @@ diagrams and the first drafts of every page.
   operations teams use runbooks, monitoring and change control.
 - Shift work at an Amazon logistics site, so early starts, late finishes and site safety
   rules are already part of my week.
+
+## What I am doing next (and will tick here when done)
+
+- [ ] Work through the [hands-on exercises](hands-on-lab/README.md) and add dated
+      [proof](hands-on-lab/proof.md)
+- [ ] Complete a certified first aid course
+- [ ] Explain every module out loud without notes
+- [ ] Add one feature to the lab myself, written and committed by me
+- [ ] Look into a recognised electrical safety training in Germany (for example to become
+      an *elektrotechnisch unterwiesene Person*)
