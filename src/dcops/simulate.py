@@ -102,3 +102,16 @@ class InjectedFault:
     @property
     def window(self) -> str:
         return f"{self.clock(self.start_minute)} to {self.clock(self.end_minute)}"
+
+
+@dataclass
+class Scenario:
+    name: str
+    seed: int
+    rows: list[dict]
+    truth: list[InjectedFault] = field(default_factory=list)
+    site: Site = DEFAULT_SITE
+
+    @property
+    def start(self) -> datetime:
+        return datetime.fromisoformat(self.rows[0]["timestamp"])
