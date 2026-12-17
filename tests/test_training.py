@@ -40,3 +40,7 @@ def test_shift_coverage_and_holes():
     holes = training.uncovered(matrix, TODAY)
     assert ("Y", "lv_switching") in holes
     assert not any(shift == "X" for shift, _ in holes)
+
+
+def test_bundled_matrix_shows_shift_b_gap():
+    assert ("B", "lv_switching") in training.uncovered(training.load_matrix(), TODAY)
