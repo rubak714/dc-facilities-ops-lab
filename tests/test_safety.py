@@ -61,3 +61,10 @@ def test_rules_only_apply_to_isolation_tasks():
 def test_two_person_tasks_say_so():
     gate = SafetyGate.for_task("ups-battery-inspection")
     assert any("second person" in i.text for i in gate.items)
+
+
+def test_one_open_item_is_enough_to_block():
+    gate = SafetyGate.for_task("sensor-check")
+    gate.tick_all()
+    gate.items[-1].done = False
+    assert not gate.cleared
