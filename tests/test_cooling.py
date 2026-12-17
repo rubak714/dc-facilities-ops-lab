@@ -61,3 +61,11 @@ def test_units_needed():
 @pytest.mark.parametrize(("temp", "status"), [(17.9, "LOW"), (18, "OK"), (27, "OK"), (27.1, "HIGH")])
 def test_inlet_status(temp, status):
     assert cooling.inlet_status(temp) == status
+
+
+def test_dew_point():
+    # 22 C at 45 % RH has a dew point close to 9.5 C
+    assert cooling.dew_point_c(22, 45) == pytest.approx(9.5, abs=0.3)
+    assert cooling.dew_point_c(20, 100) == pytest.approx(20, abs=0.01)
+    with pytest.raises(ValueError):
+        cooling.dew_point_c(20, 0)
