@@ -111,3 +111,14 @@ def compliance_pct(statuses: list[PmStatus]) -> float:
 def overdue_for(statuses: list[PmStatus], asset_id: str) -> list[PmStatus]:
     """Overdue tasks for one asset. Handy when that asset just failed."""
     return [s for s in statuses if s.task.asset_id == asset_id and s.status == "OVERDUE"]
+
+
+def write_schedule(statuses: list[PmStatus], path: str | Path) -> Path:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fields = ["status", "asset_id", "type", "pm_task", "criticality", "last_done", "due_date", "days_left"]
+    with path.open("w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(s.to_dict() for s in statuses)
+    return path
