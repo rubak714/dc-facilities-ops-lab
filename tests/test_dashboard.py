@@ -4,3 +4,12 @@ from datetime import date
 
 from dcops import alarms, dashboard, pm, rounds, simulate, summary
 from dcops.rounds import Finding
+
+
+def render(name="full-day", findings=None):
+    s = simulate.build_scenario(name)
+    ev = alarms.evaluate(s.rows)
+    st = pm.pm_status(pm.load_register(), date(2026, 12, 1))
+    f = rounds.check_round(rounds.load_round()) if findings is None else findings
+    m = summary.metrics(s, ev, st, pm.compliance_pct(st), f)
+    return dashboard.render(s, ev, st, f, m, summary.recommended_actions(m, ev, st, f))
