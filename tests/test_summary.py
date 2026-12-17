@@ -39,3 +39,9 @@ def test_actions_cover_every_problem(full_day):
     assert "sensor" in text
     assert "CRAH-2" in text
     assert "SWG-LV-A" in text
+
+
+def test_generator_failure_comes_first():
+    s, ev, st, f, m = build("gen-fail")
+    actions = summary.recommended_actions(m, ev, st, f)
+    assert actions[0].startswith("UPS-A dropped its output")
