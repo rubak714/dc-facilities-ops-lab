@@ -65,3 +65,8 @@ def test_low_power_factor_makes_kva_the_limit():
     r = power.ups_path_check(34, 0.8, ups_kva=40, ups_kw=36)
     assert r.limiting_rating == "kVA"
     assert not r.survives_single_path_failure
+
+
+def test_same_load_fits_at_a_better_power_factor():
+    r = power.ups_path_check(34, 0.9, ups_kva=40, ups_kw=36)
+    assert r.survives_single_path_failure
