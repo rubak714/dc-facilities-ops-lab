@@ -15,3 +15,8 @@ CRAH-3,CRAH,Data hall 1,Quarterly filter change and belt check,90,2026-10-20,Med
 CRAH-4,CRAH,Data hall 1,Quarterly filter change and belt check,90,2026-10-21,Medium
 FD-1,Fire detection panel,Security room,Quarterly detector and panel test,90,2026-09-30,High
 BMS-1,Building management system,Control room,Semi-annual sensor calibration check,180,2026-05-05,Medium
+GEN-B,Diesel generator,Generator yard,Monthly no-load run and visual inspection,30,2026-11-05,High
+ATS-B,Automatic transfer switch,LV room B,Annual transfer test (with MOP),365,2026-03-02,High
+CH-1,Chiller,Roof plant,Quarterly chiller service and refrigerant leak check,90,2026-10-12,High
+VFD-AHU-1,Variable frequency drive,Plant room,Semi-annual fan and heatsink cleaning,180,2026-06-20,Medium
+EF-1,Exhaust fan,Battery room A,Semi-annual belt and vibration check,180,2026-07-01,Medium
