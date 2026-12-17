@@ -45,3 +45,12 @@ SIM_DAY = date(2026, 12, 1)  # the simulated day; PM and training are judged on 
 
 def _scenario(args: argparse.Namespace) -> simulate.Scenario:
     return simulate.build_scenario(args.scenario, seed=args.seed)
+
+
+def _banner(s: Style, scenario: simulate.Scenario | None = None) -> None:
+    parts = [s(f"dcops {__version__}", "bold", "teal"), DEFAULT_SITE.name]
+    if scenario is not None:
+        parts.append(f"scenario {s(scenario.name, 'amber')} (seed {scenario.seed})")
+        parts.append(f"{scenario.start:%Y-%m-%d}")
+    print(f" {s('·', 'dim')} ".join(parts))
+    print()
