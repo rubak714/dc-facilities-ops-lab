@@ -59,3 +59,8 @@ def test_alarms_check_is_perfect(capsys, scenario):
     code, out = run(capsys, "alarms", "--scenario", scenario, "--check", "--advice")
     assert code == 0
     assert "precision 100%, recall 100%" in out
+
+
+def test_alarms_json(capsys):
+    data = json.loads(run(capsys, "alarms", "--json", "--scenario", "crah-trip")[1])
+    assert data["score"]["recall"] == 1.0
