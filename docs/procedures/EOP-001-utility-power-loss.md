@@ -27,3 +27,9 @@
 
 - Check fuel and generator alarms every 15 minutes.
 - Track runtime and fuel used.
+
+## When the grid returns
+
+- The ATS waits for a stable grid (5 minutes in the lab) before transferring back.
+- The generator runs unloaded to cool down, then stops and returns to AUTO.
+- Check the UPS battery recharge.
