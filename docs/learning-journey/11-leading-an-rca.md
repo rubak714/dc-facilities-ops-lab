@@ -6,7 +6,7 @@ How do you find the real reason, without blaming a person?
 
 ## What I understand now
 
-The FRA18 post says *lead* the RCA and run the meetings with SMEs. Leading is mostly
+The senior role says *lead* the RCA and run the meetings with SMEs. Leading is mostly
 preparation: bring the facts, the timeline and a first five whys, so the hour with the
 experts is spent on decisions, not on finding data.
 
