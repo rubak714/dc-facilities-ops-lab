@@ -355,3 +355,14 @@ I add a row only after I have done the exercise myself, with a dated photo or sc
 Each page ends with self-check questions. No peeking.
 
 ---
+
+## 💡 What I care about
+
+<!-- DRAFT for rubaiya: rewrite these in your own words before you share the repo. -->
+
+- **Safety before speed.** A fast fix that hurts someone is a failure, full stop.
+- **Honesty over hype.** If I have not done something yet, I say "not yet", and then I go
+  and do it.
+- **Calm in the loud moments.** Read the alarm twice, check the other path, then act.
+- **Write it down.** A good procedure or report helps the next person on shift at 3am.
+- **Ask why.** Until the answer is something we can actually fix.
