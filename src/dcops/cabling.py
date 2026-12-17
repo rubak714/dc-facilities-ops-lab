@@ -25,3 +25,15 @@ COPPER_PERMANENT_LINK_MAX_M = 90.0
 FIBRE_LOSS_DB_PER_KM = {"OM3@850": 3.5, "OM4@850": 3.5, "OS2@1310": 1.0, "OS2@1550": 1.0}
 CONNECTOR_PAIR_LOSS_DB = 0.75
 SPLICE_LOSS_DB = 0.3
+
+
+def copper_ok(permanent_link_m: float, patch_cords_m: float) -> tuple[bool, str]:
+    """Is a copper channel inside the length rules? Returns (ok, reason)."""
+    if permanent_link_m < 0 or patch_cords_m < 0:
+        raise ValueError("lengths cannot be negative")
+    total = permanent_link_m + patch_cords_m
+    if permanent_link_m > COPPER_PERMANENT_LINK_MAX_M:
+        return False, f"permanent link {permanent_link_m:g} m is over 90 m"
+    if total > COPPER_CHANNEL_MAX_M:
+        return False, f"channel {total:g} m is over 100 m"
+    return True, f"channel {total:g} m"
