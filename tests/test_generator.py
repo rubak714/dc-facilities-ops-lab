@@ -21,3 +21,10 @@ def test_full_load_burn_is_about_13_litres():
 
 def test_no_load_still_burns_fuel():
     assert generator.fuel_burn_l_per_h(0, 48) == pytest.approx(2.88)
+
+
+def test_half_load_burns_more_than_half_of_full_load():
+    half = generator.fuel_burn_l_per_h(24, 48)
+    full = generator.fuel_burn_l_per_h(48, 48)
+    assert half == pytest.approx(7.92)
+    assert half > full / 2
