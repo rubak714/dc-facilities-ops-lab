@@ -49,3 +49,10 @@ class Finding:
 def asset_class(asset_id: str) -> str:
     """UPS-A becomes UPS, SWG-LV-A becomes SWG."""
     return asset_id.split("-")[0]
+
+
+def load_round(path: str | Path | None = None) -> list[dict]:
+    if path is None:
+        return read_bundled("walkthrough_round.csv")
+    with Path(path).open(newline="") as f:
+        return list(csv.DictReader(f))
