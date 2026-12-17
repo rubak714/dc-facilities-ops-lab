@@ -195,3 +195,10 @@ CATALOG: dict[str, Fault] = {
         ),
     )
 }
+
+
+def get(code: str) -> Fault:
+    try:
+        return CATALOG[code.upper()]
+    except KeyError:
+        raise KeyError(f"unknown fault {code!r}, try one of: {', '.join(CATALOG)}") from None
