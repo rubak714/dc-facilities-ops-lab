@@ -403,3 +403,13 @@ Please be kind, we follow a [Code of Conduct](CODE_OF_CONDUCT.md).
   Ishikawa. Still the best tools I know to turn a bad night into a better process.
 - Every technician who ever wrote a clear MOP and waited at the hold point. You are why the
   lights stay on.
+
+## 📄 License
+
+[MIT](LICENSE). Use it, learn from it, break it on purpose. That is what a lab is for.
+
+<div align="center">
+<br>
+<sub>Made with curiosity, a lot of tea ☕ and big respect for everyone who keeps the plant running.<br>
+If this taught you something or made you smile, a ⭐ would make my day.</sub>
+</div>
