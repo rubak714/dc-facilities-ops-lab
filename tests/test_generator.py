@@ -44,3 +44,7 @@ def test_burn_rejects_zero_rating():
 def test_runtime_keeps_the_reserve_back():
     # 200 l at 80 %, 10 % reserve: 140 l usable, at 7.92 l/h
     assert generator.runtime_hours(200, 80, 24, 48) == pytest.approx(140 / 7.92)
+
+
+def test_runtime_is_zero_at_the_reserve_level():
+    assert generator.runtime_hours(200, 10, 24, 48) == 0
