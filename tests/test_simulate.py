@@ -51,3 +51,7 @@ def test_full_day_ground_truth(full_day):
 def test_crah_trip_takes_one_unit_away(full_day):
     assert full_day.rows[6 * 60 + 10]["crah_running"] == 3
     assert full_day.rows[5 * 60]["crah_running"] == 4
+
+
+def test_inlet_gets_hot_during_the_trip(full_day):
+    assert max(r["inlet_temp_c"] for r in full_day.rows[360:450]) > 27
