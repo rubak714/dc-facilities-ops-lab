@@ -53,3 +53,27 @@ class PermitIssue:
 
 def _yes(value: str) -> bool:
     return value.strip().lower() in {"yes", "y", "true", "1"}
+
+
+def load_permits(path: str | Path | None = None) -> list[Permit]:
+    if path is None:
+        rows = read_bundled("permits.csv")
+    else:
+        with Path(path).open(newline="") as f:
+            rows = list(csv.DictReader(f))
+    return [
+        Permit(
+            permit_id=r["permit_id"],
+            contractor=r["contractor"],
+            task=r["task"],
+            asset_id=r["asset_id"],
+            path=r["path"].strip().upper(),
+            start=datetime.fromisoformat(r["start"]),
+            end=datetime.fromisoformat(r["end"]),
+            mop_approved=_yes(r["mop_approved"]),
+            rams_received=_yes(r["rams_received"]),
+            induction_done=_yes(r["induction_done"]),
+            escort=r["escort"].strip(),
+        )
+        for r in rows
+    ]
