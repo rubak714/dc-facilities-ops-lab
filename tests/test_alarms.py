@@ -84,3 +84,7 @@ def test_capacity_warning_needs_five_readings():
     hot = [row(ups_a_load_kw=17, ups_b_load_kw=17)] * 5
     assert "2N_CAPACITY_EXCEEDED" in names(alarms.evaluate(hot))
     assert "2N_CAPACITY_EXCEEDED" not in names(alarms.evaluate(hot[:4]))
+
+
+def test_humidity_out_of_range():
+    assert "HUMIDITY_OUT_OF_RANGE" in names(alarms.evaluate([row(humidity_pct=80)] * 5))
