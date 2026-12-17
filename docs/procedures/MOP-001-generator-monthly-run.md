@@ -29,3 +29,16 @@
 - [ ] Path B healthy, no active critical alarms on site
 - [ ] No other work on path A, and none on path B either
 - [ ] Fuel at least 75 %, starter battery voltage normal
+
+## Steps
+
+| # | Action | Performer | Verifier |
+|---|---|---|---|
+| 1 | Record pre-start readings: fuel, oil, coolant, heater temperature, battery voltage | ☐ | ☐ |
+| 2 | Look for leaks, loose parts, a blocked air intake | ☐ | ☐ |
+| 3 | Start the generator from the controller, following the manufacturer procedure (no load) | ☐ | ☐ |
+| 4 | **Hold point:** stable voltage and frequency (about 400 V, 50 Hz) | ☐ | ☐ |
+| 5 | Run for the time in the manufacturer schedule; record oil pressure, coolant temperature, voltage and frequency every 10 minutes | ☐ | ☐ |
+| 6 | Stop the generator, let it cool down as the manual says | ☐ | ☐ |
+| 7 | **Hold point:** controller back in AUTO, no alarms | ☐ | ☐ |
+| 8 | Record post-run readings and update `last_done` in the PM register | ☐ | ☐ |
