@@ -94,3 +94,10 @@ def test_it_load_is_always_carried():
             assert r["ups_a_load_kw"] + r["ups_b_load_kw"] == pytest.approx(
                 r["it_load_kw"], abs=0.02
             )
+
+
+def test_sensor_drift_only_moves_the_sensor():
+    rows = simulate.build_scenario("sensor-drift").rows
+    late = rows[-1]
+    assert late["supply_air_sensor_c"] - (late["inlet_temp_c"] - 4) > 5
+    assert late["inlet_temp_c"] < 24
