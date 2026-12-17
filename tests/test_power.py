@@ -38,3 +38,14 @@ def test_three_phase_current_at_400_v():
 
 def test_single_phase_current_at_230_v():
     assert power.single_phase_current(2.3, 230) == pytest.approx(10.0)
+
+
+def test_current_needs_a_positive_voltage():
+    with pytest.raises(ValueError):
+        power.three_phase_current(10, 0)
+    with pytest.raises(ValueError):
+        power.single_phase_current(10, -230)
+
+
+@pytest.mark.parametrize(
+    ("measured", "ok"), [(400, True), (360, True), (440, True), (359, False), (441, False)]
