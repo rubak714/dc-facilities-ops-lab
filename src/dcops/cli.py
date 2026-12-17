@@ -245,3 +245,18 @@ def cmd_pm(args: argparse.Namespace, s: Style) -> int:
         f"{pm.compliance_pct(statuses)} %"
     )
     return 0
+
+
+def cmd_round(args: argparse.Namespace, s: Style) -> int:
+    rows = rounds.load_round(args.file)
+    findings = rounds.check_round(rows)
+    if args.json:
+        print(json.dumps([f.to_dict() for f in findings], indent=2))
+        return 0
+    _heading(s, f"Walkthrough round: {len(rows)} readings, {len(findings)} finding(s)")
+    for f in findings:
+        print(
+            f"  {s('!', 'bold', 'amber')} {f.asset_id.ljust(10)} {f.reading}: {s(f.value, 'bold')}"
+        )
+        print(s(f"      limit {f.limit}. {f.why}", "dim"))
+    return 1 if findings else 0
