@@ -33,3 +33,8 @@
 - The ATS waits for a stable grid (5 minutes in the lab) before transferring back.
 - The generator runs unloaded to cool down, then stops and returns to AUTO.
 - Check the UPS battery recharge.
+
+## After
+
+- Incident report: `dcops incident --scenario utility-loss`.
+- Ask the grid operator for the fault cause. Plan refuelling.
