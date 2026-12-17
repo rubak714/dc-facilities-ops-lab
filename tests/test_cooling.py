@@ -43,3 +43,8 @@ def test_four_units_survive_one_failure():
 
 def test_three_units_do_not():
     assert not cooling.n_plus_1_check(26, 10, 3).survives_one_unit_failure
+
+
+def test_n_plus_1_needs_units():
+    with pytest.raises(ValueError):
+        cooling.n_plus_1_check(26, 10, 0)
