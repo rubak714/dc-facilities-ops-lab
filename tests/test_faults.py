@@ -19,3 +19,10 @@ def test_every_fault_is_complete(fault):
     assert fault.severity in alarms.SEVERITY_RANK
     assert fault.safety_task in safety.TASKS
     assert fault.procedure.endswith(".md")
+
+
+def test_every_injected_fault_is_in_the_catalogue():
+    for name in simulate.SCENARIOS:
+        for injected in simulate.build_scenario(name).truth:
+            assert injected.code in faults.CATALOG
+            assert injected.code in alarms.EXPECTED_ALARMS
