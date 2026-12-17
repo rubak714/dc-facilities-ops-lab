@@ -127,3 +127,60 @@ class SafetyGateError(RuntimeError):
 class ChecklistItem:
     text: str
     done: bool = False
+
+
+@dataclass
+class SafetyGate:
+    task: Task
+    items: list[ChecklistItem] = field(default_factory=list)
+    rules_done: int = 0  # how many of the five safety rules are complete, in order
+
+    @classmethod
+    def for_task(cls, key: str) -> SafetyGate:
+        try:
+            task = TASKS[key]
+        except KeyError:
+            raise KeyError(f"unknown task {key!r}, try one of: {', '.join(TASKS)}") from None
+        items = [ChecklistItem(text) for text in ALWAYS]
+        items += [ChecklistItem(f"{HAZARDS[h]} Control: {CONTROLS[h]}") for h in task.hazards]
+        items += [ChecklistItem(f"PPE: {p}") for p in task.ppe]
+        if task.two_person:
+            items.append(ChecklistItem("A second person is present for the whole task"))
+        return cls(task=task, items=items)
+
+    def tick(self, index: int) -> None:
+        self.items[index].done = True
+
+    def tick_all(self) -> None:
+        for item in self.items:
+            item.done = True
+
+    def apply_rule(self, number: int) -> None:
+        """Mark safety rule `number` (1 to 5) as done. Order is not optional."""
+        if not self.task.needs_isolation:
+            raise SafetyGateError(f"{self.task.key} does not need isolation")
+        if number != self.rules_done + 1:
+            expected = self.rules_done + 1
+            raise SafetyGateError(
+                f"Safety rule {number} cannot come before rule {expected} "
+                f"({FIVE_SAFETY_RULES[expected - 1][0]})."
+            )
+        self.rules_done = number
+
+    @property
+    def open_items(self) -> list[ChecklistItem]:
+        return [i for i in self.items if not i.done]
+
+    @property
+    def cleared(self) -> bool:
+        rules_ok = not self.task.needs_isolation or self.rules_done == len(FIVE_SAFETY_RULES)
+        return not self.open_items and rules_ok
+
+    def require_cleared(self) -> None:
+        problems = []
+        if self.open_items:
+            problems.append(f"{len(self.open_items)} checklist item(s) still open")
+        if self.task.needs_isolation and self.rules_done < len(FIVE_SAFETY_RULES):
+            problems.append(f"only {self.rules_done} of 5 safety rules done")
+        if problems:
+            raise SafetyGateError(f"Work on {self.task.key} is blocked: " + "; ".join(problems) + ".")
