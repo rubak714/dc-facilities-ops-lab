@@ -37,3 +37,8 @@ def test_states_over_time():
     assert t.state(T0 + timedelta(hours=1)) == "on-track"
     assert t.state(T0 + timedelta(hours=3, minutes=30)) == "at-risk"
     assert t.state(T0 + timedelta(hours=5)) == "breached"
+
+
+def test_late_resolution_is_a_breach():
+    (t,) = sla.open_tickets([ev(0, "RAISE", "X"), ev(300, "CLEAR", "X")])
+    assert t.state(T0 + timedelta(hours=6)) == "breached"
