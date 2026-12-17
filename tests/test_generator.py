@@ -71,3 +71,8 @@ def test_fuel_plan_for_the_lab_site():
     assert plan.call_tanker_within_h == pytest.approx(13.68, abs=0.01)
     assert plan.tanker_in_time
     assert plan.warnings == ()
+
+
+def test_light_load_warns_about_wet_stacking():
+    plan = generator.fuel_plan(10, 60, 200, 80, lead_time_h=4)
+    assert any("wet stacking" in w for w in plan.warnings)
