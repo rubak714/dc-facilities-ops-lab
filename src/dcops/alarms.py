@@ -38,3 +38,19 @@ class Rule:
     check: Check
     advice: str
     clear: Check | None = None  # hysteresis: the alarm only clears when this is true
+
+
+@dataclass(frozen=True)
+class AlarmEvent:
+    timestamp: str
+    event: str  # RAISE or CLEAR
+    alarm: str
+    severity: str
+    advice: str = ""
+
+    @property
+    def clock(self) -> str:
+        return self.timestamp[11:16]
+
+    def to_dict(self) -> dict:
+        return asdict(self)
