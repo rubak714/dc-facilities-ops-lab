@@ -3,3 +3,19 @@
 import pytest
 
 from dcops import alarms, faults, safety, simulate
+
+
+@pytest.mark.parametrize("fault", list(faults.CATALOG.values()), ids=lambda f: f.code)
+def test_every_fault_is_complete(fault):
+    assert fault.title and fault.story
+    for part in (
+        fault.symptoms,
+        fault.possible_causes,
+        fault.missing_evidence,
+        fault.immediate_actions,
+        fault.prevention,
+    ):
+        assert len(part) >= 2
+    assert fault.severity in alarms.SEVERITY_RANK
+    assert fault.safety_task in safety.TASKS
+    assert fault.procedure.endswith(".md")
