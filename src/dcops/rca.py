@@ -169,3 +169,14 @@ def to_markdown(incident: Incident) -> str:
     lines += [f"| {a} | {o} | | ☐ |" for a, o in kit.mitigations]
     lines.append("")
     return "\n".join(lines)
+
+
+def write_all(incidents: list[Incident], out_dir: str | Path) -> list[Path]:
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for inc in incidents:
+        path = out / f"RCA-{inc.incident_id}.md"
+        path.write_text(to_markdown(inc), encoding="utf-8")
+        paths.append(path)
+    return paths
