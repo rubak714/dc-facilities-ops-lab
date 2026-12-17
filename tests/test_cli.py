@@ -24,3 +24,8 @@ def test_brief(capsys):
     assert code == 0
     assert "What happened on this shift" in out
     assert "Shift B has nobody valid" in out
+
+
+def test_scenarios_and_faults(capsys):
+    assert "gen-fail" in run(capsys, "scenarios")[1]
+    assert "SENSOR_DRIFT" in run(capsys, "faults")[1]
