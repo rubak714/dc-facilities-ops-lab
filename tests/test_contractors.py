@@ -43,3 +43,9 @@ def test_low_risk_without_escort_is_only_a_note():
     p = [permit(asset="CRAH-1", escort="")]
     issues = contractors.check_permits(p)
     assert issues and not any(i.blocking for i in issues)
+
+
+def test_never_a_and_b_at_the_same_time():
+    p = [permit("PA", "UPS-A", "A", 8, 12), permit("PB", "UPS-B", "B", 11, 13)]
+    issues = contractors.check_permits(p)
+    assert any("never A and B" in i.problem for i in issues)
