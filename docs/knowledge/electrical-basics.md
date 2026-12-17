@@ -57,3 +57,10 @@ often tighter, so the lab's walkthrough limit for UPS output is 400 V ± 5 %.
 
 Power Usage Effectiveness = total facility power / IT power. 1.0 would mean every watt goes
 to IT. Cooling, UPS losses and lights push it up.
+
+## Self-check
+
+1. A load is 30 kW at PF 0.8. What is S? What is Q?
+2. Why can a UPS fail on kVA while it still has kW to spare?
+3. Three phases read 100, 100 and 130 A. What is the imbalance, and is it a finding?
+4. Why do we care about current more than power when choosing a cable?
