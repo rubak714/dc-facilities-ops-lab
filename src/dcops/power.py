@@ -26,3 +26,9 @@ def kw_from_kva(kva: float, power_factor: float) -> float:
     """Real power P (kW) from apparent power S (kVA): P = S x PF."""
     _check_pf(power_factor)
     return kva * power_factor
+
+
+def kvar(kw: float, power_factor: float) -> float:
+    """Reactive power Q (kvar). The third side of the power triangle."""
+    s = kva_from_kw(kw, power_factor)
+    return math.sqrt(max(s * s - kw * kw, 0.0))
