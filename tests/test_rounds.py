@@ -36,3 +36,7 @@ def test_fire_panel_fault_is_always_a_finding():
 def test_balanced_phases_are_fine():
     rows = [reading("SWG-LV-B", f"Phase current L{i}", 100, "A") for i in (1, 2, 3)]
     assert rounds.check_round(rows) == []
+
+
+def test_unknown_readings_are_ignored():
+    assert rounds.check_round([reading("LIFT-1", "Mood", 3)]) == []
