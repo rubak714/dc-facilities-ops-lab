@@ -37,3 +37,8 @@ def test_round_covers_mechanical_plant():
     assert ("VFD-AHU-1", "Heatsink temperature") in found
     assert ("GEN-B", "Starter battery voltage") in found
     assert ("CH-1", "Leaving chilled water temperature") not in found
+
+
+def test_ats_left_on_generator_is_a_finding():
+    row = {"asset_id": "ATS-B", "reading": "Position (1 = normal source)", "value": "2", "unit": ""}
+    assert rounds.check_round([row])
