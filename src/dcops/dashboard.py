@@ -189,3 +189,7 @@ def _table(headers: list[str], rows: list[list[str]], empty: str) -> str:
 
 
 _SEV_ICON = {"CRITICAL": "✕", "MAJOR": "!", "MINOR": "i", "INFO": "·"}
+
+
+def _sev(sev: str) -> str:
+    return f'<span class="sev {sev.lower()}">{_SEV_ICON.get(sev, "·")} {escape(sev)}</span>'
