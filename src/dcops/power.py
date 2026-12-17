@@ -20,3 +20,9 @@ def kva_from_kw(kw: float, power_factor: float) -> float:
     """Apparent power S (kVA) from real power P (kW): S = P / PF."""
     _check_pf(power_factor)
     return kw / power_factor
+
+
+def kw_from_kva(kva: float, power_factor: float) -> float:
+    """Real power P (kW) from apparent power S (kVA): P = S x PF."""
+    _check_pf(power_factor)
+    return kva * power_factor
