@@ -78,3 +78,9 @@ def test_battery_low_clears_only_above_30_percent():
     ev = alarms.evaluate(readings)
     assert names(ev) == ["UPS_A_BATTERY_LOW"]
     assert len(names(ev, "CLEAR")) == 1
+
+
+def test_capacity_warning_needs_five_readings():
+    hot = [row(ups_a_load_kw=17, ups_b_load_kw=17)] * 5
+    assert "2N_CAPACITY_EXCEEDED" in names(alarms.evaluate(hot))
+    assert "2N_CAPACITY_EXCEEDED" not in names(alarms.evaluate(hot[:4]))
