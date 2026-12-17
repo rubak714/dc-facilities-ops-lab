@@ -58,3 +58,10 @@ def test_ups_survives_a_path_loss_at_normal_load():
     r = power.ups_path_check(24, 0.9, ups_kva=40, ups_kw=36)
     assert r.survives_single_path_failure
     assert r.kw_loading_pct == pytest.approx(66.7)
+
+
+def test_low_power_factor_makes_kva_the_limit():
+    # 34 kW at PF 0.8 is 42.5 kVA, more than the 40 kVA rating
+    r = power.ups_path_check(34, 0.8, ups_kva=40, ups_kw=36)
+    assert r.limiting_rating == "kVA"
+    assert not r.survives_single_path_failure
