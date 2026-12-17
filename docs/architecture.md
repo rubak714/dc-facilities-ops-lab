@@ -63,3 +63,28 @@ stateDiagram-v2
     Raised --> Raised: 26 to 27 C (hysteresis band)
     Raised --> Normal: reading below 26 C
 ```
+
+## Modules
+
+```text
+src/dcops/
+├── site.py          # the simulated site: 2N power, N+1 cooling, nine racks
+├── power.py         # kW, kVA, current, UPS path check, redundancy, battery runtime
+├── cooling.py       # heat load, airflow, N+1, dew point, chillers, fan affinity laws
+├── capacity.py      # build-out: which limit is reached first?
+├── simulate.py      # one day of BMS telemetry, six scenarios, ground truth
+├── alarms.py        # rules with persistence and hysteresis, plus honest scoring
+├── sla.py           # tickets, respond and resolve clocks
+├── pm.py            # preventive maintenance and PM compliance
+├── rounds.py        # walkthrough readings against limits
+├── faults.py        # what each fault means for the shift
+├── incidents.py     # incident reports straight from the data
+├── rca.py           # five whys, fishbone, SMEs, mitigations
+├── summary.py       # the trend summary for management
+├── safety.py        # five safety rules, hazards, the safety gate
+├── contractors.py   # permits to work, never A and B at once
+├── training.py      # training matrix and shift coverage
+├── cabling.py       # copper length and fibre loss budget
+├── dashboard.py     # the offline control room screen
+└── cli.py           # the dcops command
+```
