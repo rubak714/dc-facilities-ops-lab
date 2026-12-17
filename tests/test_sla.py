@@ -30,3 +30,10 @@ def test_response_clock():
     assert t.response_met() is True
     (slow,) = sla.open_tickets([ev(0, "RAISE", "X")], response_minutes=9)
     assert slow.response_met() is False
+
+
+def test_states_over_time():
+    (t,) = sla.open_tickets([ev(0, "RAISE", "X")])  # P1, 4 h to resolve
+    assert t.state(T0 + timedelta(hours=1)) == "on-track"
+    assert t.state(T0 + timedelta(hours=3, minutes=30)) == "at-risk"
+    assert t.state(T0 + timedelta(hours=5)) == "breached"
