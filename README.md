@@ -281,3 +281,28 @@ links the overdue maintenance automatically, and draws its own timeline. Have a 
 <p align="center"><img src="docs/assets/shift-loop.svg" alt="The shift loop: watch, alarm, respond, report, RCA, fix the process, trend to management, and back to watch" width="100%"></p>
 
 ---
+
+## 🏗️ How it is built
+
+```text
+src/dcops/
+├── power.py · cooling.py · capacity.py      # the engineering maths
+├── simulate.py · alarms.py · sla.py         # the BMS, the alarms, the clocks
+├── pm.py · rounds.py                        # maintenance and log taking
+├── incidents.py · rca.py · summary.py       # the paperwork that makes the plant better
+├── safety.py · contractors.py · training.py # people and permits
+├── cabling.py                               # copper and fibre
+├── dashboard.py · cli.py                    # the control room and the dcops command
+└── data/                                    # example register, round, permits, matrix
+```
+
+Three choices I made on purpose:
+
+1. **Zero runtime dependencies.** It runs on any laptop, even one on a plant room trolley.
+2. **The alarm engine cannot cheat.** It sees readings only, never the ground truth.
+3. **Every threshold has a name** (`INLET_HIGH_C`, `BATTERY_LOW_PCT`...) at the top of its
+   module, so it is easy to find and easy to argue about.
+
+The full tour, with diagrams, is in [docs/architecture.md](docs/architecture.md).
+
+---
