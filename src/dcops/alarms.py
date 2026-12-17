@@ -186,3 +186,7 @@ def evaluate(rows: list[dict], rules: list[Rule] | None = None) -> list[AlarmEve
             active[rule.name] = False
             events.append(AlarmEvent(row["timestamp"], "CLEAR", rule.name, rule.severity))
     return events
+
+
+def raised(events: list[AlarmEvent]) -> list[AlarmEvent]:
+    return [e for e in events if e.event == "RAISE"]
