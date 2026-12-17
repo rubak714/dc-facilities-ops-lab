@@ -11,3 +11,12 @@
 | Roles | Performer (mechanical technician or contractor), Verifier, Approver (shift lead) |
 | Duration | About 45 minutes |
 | Safety checklist | `dcops safety crah-filter-change` |
+
+## Risk assessment
+
+| Hazard | Control |
+|---|---|
+| Hall at N with no spare cooling | Check the other three units first; do it at low load; watch inlet temperatures |
+| Rotating fan and belt | Isolate at the local isolator, lock off, wait for a full stop |
+| Electric shock | Isolation by an authorised person, five safety rules |
+| Dust | Gloves, glasses, dust mask, bag the old filters |
