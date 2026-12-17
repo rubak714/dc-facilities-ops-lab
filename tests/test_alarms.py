@@ -100,3 +100,11 @@ def test_every_rule_has_advice_and_a_known_severity():
 def test_rule_names_are_unique():
     rule_names = [r.name for r in alarms.default_rules()]
     assert len(rule_names) == len(set(rule_names))
+
+
+def test_still_active_and_minutes_active():
+    ev = alarms.evaluate(
+        [row(crah_running=3, timestamp=f"2026-12-01T00:0{i}:00") for i in range(5)]
+    )
+    assert alarms.still_active(ev) == ["COOLING_REDUNDANCY_LOST"]
+    assert alarms.minutes_active(ev, "2026-12-01T00:04:00") == {"COOLING_REDUNDANCY_LOST": 5}
