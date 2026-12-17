@@ -49,3 +49,7 @@ class PermitIssue:
     permit_id: str
     problem: str
     blocking: bool
+
+
+def _yes(value: str) -> bool:
+    return value.strip().lower() in {"yes", "y", "true", "1"}
