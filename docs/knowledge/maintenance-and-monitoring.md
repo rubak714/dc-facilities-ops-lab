@@ -26,3 +26,9 @@ dcops pm
 
 A CMMS (computerised maintenance management system) holds the asset register, the PM
 schedule, the work orders and their history. The lab's `assets.csv` is a tiny CMMS.
+
+## Rounds and log taking
+
+Once a shift, a technician walks every critical room and writes down readings. Why do it by
+hand when there is a BMS? Because a BMS only sees what has a sensor. Your eyes, ears and
+nose find the oil drip, the new noise from a bearing, the warm smell from a panel.
