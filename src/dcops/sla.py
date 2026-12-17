@@ -44,3 +44,38 @@ PRIORITIES: dict[str, Priority] = {
     ),
 }
 SEVERITY_TO_PRIORITY = {"CRITICAL": "P1", "MAJOR": "P2", "MINOR": "P3", "INFO": "P3"}
+
+
+@dataclass
+class Ticket:
+    ticket_id: str
+    alarm: str
+    priority: Priority
+    opened: datetime
+    responded: datetime | None = None
+    resolved: datetime | None = None
+
+    @property
+    def respond_by(self) -> datetime:
+        return self.opened + self.priority.respond
+
+    @property
+    def resolve_by(self) -> datetime:
+        return self.opened + self.priority.resolve
+
+    def state(self, now: datetime) -> str:
+        """on-track, at-risk, breached or met, judged on the resolve clock."""
+        if self.resolved is not None:
+            return "met" if self.resolved <= self.resolve_by else "breached"
+        if now > self.resolve_by:
+            return "breached"
+        left = (self.resolve_by - now) / self.priority.resolve
+        return "at-risk" if left < AT_RISK_FRACTION else "on-track"
+
+    def response_met(self) -> bool | None:
+        if self.responded is None:
+            return None
+        return self.responded <= self.respond_by
+
+    def time_left(self, now: datetime) -> timedelta:
+        return self.resolve_by - now
