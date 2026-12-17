@@ -68,3 +68,59 @@ def _polyline(
     return (
         f'<polyline fill="none" stroke="{colour}" stroke-width="{width}"{dashed} points="{pts}"/>'
     )
+
+
+def _chart(
+    title: str,
+    series: list[tuple[str, list[float], str]],
+    lo: float,
+    hi: float,
+    unit: str,
+    limit: float | None = None,
+    spans: list[tuple[int, int, str]] | None = None,
+) -> str:
+    """A small SVG line chart over the 24 h day."""
+
+    def y(v: float) -> float:
+        return CHART_H - PAD + (v - lo) / (hi - lo) * -(CHART_H - 2 * PAD)
+
+    parts = [
+        f'<svg viewBox="0 0 {CHART_W} {CHART_H}" role="img" aria-label="{escape(title)}" '
+        'class="chart">'
+    ]
+    for start, end, colour in spans or []:
+        parts.append(
+            f'<rect x="{_x(start):.1f}" y="{PAD - 8}" width="{max(_x(end) - _x(start), 2):.1f}" '
+            f'height="{CHART_H - 2 * PAD + 8}" fill="{colour}" opacity="0.16"/>'
+        )
+    for hour in range(0, 25, 3):
+        x = _x(min(hour * 60, 1439))
+        parts.append(
+            f'<line x1="{x:.1f}" y1="{PAD - 8}" x2="{x:.1f}" y2="{CHART_H - PAD}" class="grid"/>'
+        )
+        parts.append(f'<text x="{x:.1f}" y="{CHART_H - 12}" class="tick">{hour:02d}:00</text>')
+    for v in (lo, (lo + hi) / 2, hi):
+        parts.append(f'<text x="4" y="{y(v) + 4:.1f}" class="tick">{v:g}</text>')
+    if limit is not None:
+        parts.append(
+            f'<line x1="{PAD}" y1="{y(limit):.1f}" x2="{CHART_W - PAD}" y2="{y(limit):.1f}" '
+            f'stroke="{PALETTE["red"]}" stroke-dasharray="6 4"/>'
+            f'<text x="{CHART_W - PAD - 4}" y="{y(limit) - 5:.1f}" class="tick" '
+            f'text-anchor="end" fill="{PALETTE["red"]}">limit {limit:g} {unit}</text>'
+        )
+    for n, (_, values, colour) in enumerate(series):
+        # the second line is dashed so two equal lines (A and B sharing load) both show
+        parts.append(_polyline(values, lo, hi, colour, dash="7 5" if n else ""))
+    legend_x = PAD + 6
+    for name, _, colour in series:
+        parts.append(
+            f'<rect x="{legend_x}" y="6" width="12" height="4" fill="{colour}"/>'
+            f'<text x="{legend_x + 16}" y="12" class="tick">{escape(name)}</text>'
+        )
+        legend_x += 26 + 7 * len(name)
+    parts.append(
+        f'<line class="cursor" x1="{_x(0):.1f}" y1="{PAD - 8}" x2="{_x(0):.1f}" '
+        f'y2="{CHART_H - PAD}"/>'
+    )
+    parts.append("</svg>")
+    return f"<figure><figcaption>{escape(title)}</figcaption>{''.join(parts)}</figure>"
