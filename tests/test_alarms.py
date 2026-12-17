@@ -26,3 +26,7 @@ def row(**over):
     }
     base.update(over)
     return base
+
+
+def series(temps):
+    return [row(timestamp=f"2026-12-01T00:{i:02d}:00", inlet_temp_c=t) for i, t in enumerate(temps)]
