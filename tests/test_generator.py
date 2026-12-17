@@ -12,3 +12,8 @@ def test_rated_kw_uses_power_factor_0_8():
 def test_rated_kw_rejects_zero():
     with pytest.raises(ValueError):
         generator.rated_kw(0)
+
+
+def test_full_load_burn_is_about_13_litres():
+    # 0.06 x 48 + 0.21 x 48 = 2.88 + 10.08 = 12.96
+    assert generator.fuel_burn_l_per_h(48, 48) == pytest.approx(12.96)
