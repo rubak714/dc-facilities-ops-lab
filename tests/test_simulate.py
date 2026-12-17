@@ -59,3 +59,12 @@ def test_inlet_gets_hot_during_the_trip(full_day):
 
 def test_fans_speed_up_when_it_gets_warm(full_day):
     assert full_day.rows[7 * 60 + 20]["crah_fan_pct"] > full_day.rows[5 * 60]["crah_fan_pct"]
+
+
+def test_generator_sequence(full_day):
+    r = full_day.rows
+    assert r[840]["utility_a_ok"] == 0 and r[840]["ups_a_on_battery"] == 1
+    assert r[841]["ats_a_on_gen"] == 1 and r[841]["ups_a_on_battery"] == 0
+    assert r[862]["utility_a_ok"] == 1 and r[862]["ats_a_on_gen"] == 1  # waits for a stable grid
+    assert r[866]["ats_a_on_gen"] == 0 and r[866]["gen_a_running"] == 1  # cooling down
+    assert r[871]["gen_a_running"] == 0
