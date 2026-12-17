@@ -40,3 +40,10 @@ diagrams and the first drafts of every page.
 - [ ] Add one feature to the lab myself, written and committed by me
 - [ ] Look into a recognised electrical safety training in Germany (for example to become
       an *elektrotechnisch unterwiesene Person*)
+
+## Why I am telling you this
+
+Using AI is a normal part of building things now. What I want to show is not that I typed
+every line. It is that I know what good looks like, I can direct the work towards it, I
+check the results, I learn fast, and I will not claim something I have not done. In a job
+where a wrong word on a switching log can hurt someone, that last part matters most.
