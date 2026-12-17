@@ -176,3 +176,8 @@ def current_imbalance_pct(currents: list[float]) -> float:
     if avg == 0:
         return 0.0
     return 100 * max(abs(c - avg) for c in currents) / avg
+
+
+def _check_pf(power_factor: float) -> None:
+    if not 0 < power_factor <= 1:
+        raise ValueError("power factor must be between 0 (exclusive) and 1")
