@@ -72,6 +72,7 @@ dcops tickets --scenario gen-fail --at 14:15  # the SLA queue, mid-emergency
 dcops power --load 34 --pf 0.8             # can ONE UPS path carry it? (no)
 dcops cooling --vfd-hz 40                  # N+1 check, airflow, fan affinity laws
 dcops capacity --cooling-units 5           # build-out: how many racks still fit?
+dcops generator --fuel 40                  # diesel runtime: when must the tanker come?
 dcops pm                                   # what maintenance is late?
 dcops round                                # check this morning's walkthrough readings
 dcops permits                              # contractor permits: GO or HOLD?
