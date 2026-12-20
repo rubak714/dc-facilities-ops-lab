@@ -1,5 +1,7 @@
 """Guard-rail tests: a fault without actions is just a complaint."""
 
+# Rubaiya's note: If a new fault has no safety task, the build fails. I like a strict build.
+
 import pytest
 
 from dcops import alarms, faults, safety, simulate
