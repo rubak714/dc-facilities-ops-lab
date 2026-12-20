@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Tests for the walkthrough round checker."""
 
 # Rubaiya's note: You can check this 17.1 % phase imbalance with a pencil. I recommend it.
