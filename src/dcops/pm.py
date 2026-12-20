@@ -5,6 +5,8 @@ it was last done) and works out what is overdue, what is due soon, and the PM
 compliance percentage that a facilities manager reports every month.
 """
 
+# Rubaiya's note: 81 % PM compliance. My plants at home would score lower.
+
 from __future__ import annotations
 
 import csv
