@@ -46,6 +46,10 @@ path B. I built it on purpose, because that moment is exactly what this job exis
 > maths, the alarm logic, the procedures and the safety rules are real. I plan to build the
 > hands-on side next, and it goes in a [separate log](docs/hands-on-lab/README.md), only
 > after it happened.
+>
+> **I have not done hardware troubleshooting recently, and I am looking for an opportunity
+> to learn it on a real site.** If you run a data hall and need someone curious, careful
+> and keen to start, I would love to hear from you.
 
 ---
 
