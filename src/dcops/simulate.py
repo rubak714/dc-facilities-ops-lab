@@ -17,6 +17,9 @@ reading per minute the battery period looks like one minute; on a real site
 the generator usually takes the load within seconds.
 """
 
+# Rubaiya's note: My first data hall. It lives in a laptop and it has never once complained about
+# the noise.
+
 from __future__ import annotations
 
 import csv
