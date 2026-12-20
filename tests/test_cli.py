@@ -135,3 +135,10 @@ def test_generator_json(capsys):
     assert code == 0
     assert data["loading_pct"] == pytest.approx(93.75)
     assert any("headroom" in w for w in data["warnings"])
+
+
+def test_benchmark_prints_the_noise_cut(capsys):
+    code, out = run(capsys, "benchmark", "--seeds", "2")
+    assert code == 0
+    assert "full-day" in out
+    assert "44 % less fan power" in out
