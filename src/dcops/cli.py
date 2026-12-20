@@ -379,8 +379,9 @@ def cmd_benchmark(args: argparse.Namespace, s: Style) -> int:
         )
     fans = cooling.spread_fan_power(DEFAULT_SITE.crah_needed, DEFAULT_SITE.crah_installed)
     print(
-        f"  Running all {DEFAULT_SITE.crah_installed} CRAHs at {fans['speed'] * 100:.0f} % speed instead "
-        f"of {DEFAULT_SITE.crah_needed} at full: {fans['saving_pct']:.0f} % less fan power."
+        f"  Running all {DEFAULT_SITE.crah_installed} CRAHs at {fans['speed'] * 100:.0f} % speed "
+        f"instead of {DEFAULT_SITE.crah_needed} at full: "
+        f"{fans['saving_pct']:.0f} % less fan power."
     )
     return 0
 
