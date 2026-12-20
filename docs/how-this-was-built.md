@@ -47,3 +47,5 @@ Using AI is a normal part of building things now. What I want to show is not tha
 every line. It is that I know what good looks like, I can direct the work towards it, I
 check the results, I learn fast, and I will not claim something I have not done. In a job
 where a wrong word on a switching log can hurt someone, that last part matters most.
+
+> 💬 **Rubaiya's note:** Honest is easier to remember than clever. So here is the honest version.
