@@ -21,3 +21,5 @@ The `crah-trip` scenario, `cooling.n_plus_1_check()` and `cooling.fan_affinity()
 
 How chillers and free cooling work together over a year, and how a real BMS controls
 fan speed (PID loops, not only the simple proportional rule in the lab).
+
+> 💬 **Rubaiya's note:** Hot aisle, cold aisle. Keep them apart, like cats and cucumbers.
