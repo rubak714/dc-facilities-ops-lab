@@ -11,6 +11,9 @@ icon and a word as well as a colour, so it still works for people who
 cannot tell red from green, and in a black and white printout.
 """
 
+# Rubaiya's note: I wanted it to feel like a control room at 3 am. Calm colours, loud when it
+# matters.
+
 from __future__ import annotations
 
 import json
