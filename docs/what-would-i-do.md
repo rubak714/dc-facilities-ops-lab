@@ -49,3 +49,11 @@ procedure. A tripped breaker tripped for a reason, and resetting it can feed str
 the fault again. I would ask what happened, check the load and the alarms, and get the
 authorised person and the right procedure. Being helpful does not mean being fast. It
 means being right.
+
+## 6. You made a mistake. What was it, and what did you do?
+
+The honest one from this project: at first I nodded along to code I did not fully
+understand. Then I stopped, said so, and asked for every part to be explained in plain
+words. Lesson learned: "I do not follow" said early saves everyone time. On a real site,
+if I make a mistake, I say it straight away. A mistake told early is a fix. A mistake
+hidden is an incident.
