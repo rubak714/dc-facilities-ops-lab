@@ -1,5 +1,7 @@
 """Allow `python -m dcops`."""
 
+# Rubaiya's note: The smallest file in the repo. I respect it deeply.
+
 import sys
 
 from dcops.cli import main
