@@ -5,6 +5,9 @@ change in one place. The numbers are small on purpose (a lab, not a campus),
 which keeps the maths easy to check by hand.
 """
 
+# Rubaiya's note: One small hall, numbers I can check by hand. A real site will be bigger, and I
+# am ready to learn it.
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field
