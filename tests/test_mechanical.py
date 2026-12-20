@@ -42,3 +42,20 @@ def test_round_covers_mechanical_plant():
 def test_ats_left_on_generator_is_a_finding():
     row = {"asset_id": "ATS-B", "reading": "Position (1 = normal source)", "value": "2", "unit": ""}
     assert rounds.check_round([row])
+
+
+def test_four_fans_at_75_percent_use_44_percent_less_power():
+    r = cooling.spread_fan_power(3, 4)
+    assert r["speed"] == pytest.approx(0.75)
+    assert r["power_ratio"] == pytest.approx(0.5625)
+    assert r["saving_pct"] == pytest.approx(43.75)
+
+
+def test_no_spare_fan_means_no_saving():
+    assert cooling.spread_fan_power(3, 3)["saving_pct"] == pytest.approx(0)
+
+
+@pytest.mark.parametrize(("needed", "running"), [(0, 4), (3, 2)])
+def test_spread_fan_power_rejects_impossible_counts(needed, running):
+    with pytest.raises(ValueError):
+        cooling.spread_fan_power(needed, running)
