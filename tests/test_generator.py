@@ -1,5 +1,7 @@
 """Tests for generator fuel. Every expected number can be checked by hand."""
 
+# Rubaiya's note: Half the load is not half the fuel. This file made me believe it.
+
 import pytest
 
 from dcops import generator
