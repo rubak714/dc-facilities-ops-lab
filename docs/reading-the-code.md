@@ -3,7 +3,7 @@
 A DCEO technician is not hired to write software. The job is power, cooling, safety and
 maintenance. Some sites like a technician who can read a script or tidy a spreadsheet, but
 nobody expects you to build tools like this one. **Claude (AI) wrote the code in this repo.**
-I chose what it should do, checked the numbers and asked "why?" a lot.
+I chose what it should do and asked "why?" a lot.
 
 So this page is how I read it, and how you can too.
 
@@ -35,5 +35,5 @@ The fastest way to understand a file is to run its command and look at the answe
 Then check one number by hand with the [knowledge pages](knowledge/README.md). If the
 calculator and the tool agree, you understand the file well enough for an interview.
 
-> 💬 **Rubaiya's note:** I can explain what every file does and why. I cannot write it all
-> from scratch yet, and I am fine saying so.
+> 💬 **Rubaiya's note:** My goal is to explain what every file does and why. I cannot
+> write it from scratch, and I am fine saying so.
