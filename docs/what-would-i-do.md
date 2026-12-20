@@ -17,3 +17,11 @@ saw: alarms on the panel, fuel level, battery voltage, any sound. Then I call th
 lead and the generator vendor, and I raise a ticket, because a generator that fails a test
 is a generator that would fail a real outage. Honestly, I would rather find this on a
 Tuesday test than at 3 am in a storm. Try it: `dcops explain GEN_FAIL_TO_START`.
+
+## 2. You find water under the raised floor
+
+Water and electricity, the worst duo since cats and Christmas trees. I do not lift tiles
+or step in it. I check where it is and where the power is, report it straight away to the
+shift lead and the BMS, and keep people out of the area. Then we find the source: a CRAH
+drain, a chilled water pipe, condensation. Once it is safe, I log it with photos. A small
+leak today is a big incident next week if nobody writes it down.
