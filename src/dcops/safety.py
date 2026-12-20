@@ -14,6 +14,9 @@ people, under an approved method statement. This module does not teach how
 to switch. It teaches that nobody starts before every box is ticked.
 """
 
+# Rubaiya's note: The five safety rules, in order, every time. Here the code checks me; on site I
+# check myself.
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field
