@@ -11,3 +11,5 @@ Each page ends with self-check questions. No peeking.
 | [Cooling and HVAC](cooling-and-hvac.md) | Heat load, CRAH, chillers, airflow, ASHRAE, VFDs, affinity laws | `cooling.py` |
 | [Maintenance and monitoring](maintenance-and-monitoring.md) | PM, CM, rounds, BMS, EPMS, alarm design | `pm.py`, `rounds.py`, `alarms.py` |
 | [Low voltage cabling](cabling.md) | Copper channel rules, fibre types, loss budgets | `cabling.py` |
+
+> 💬 **Rubaiya's note:** My notes, written so that my future self on a night shift can follow them.
