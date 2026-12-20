@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Benchmark: measure the alarm engine instead of just saying it is good.
 
 The question is simple. Persistence (a reading must stay bad for a few minutes) and
@@ -35,6 +36,8 @@ def naive_rules() -> list[Rule]:
 
 @dataclass(frozen=True)
 class ScenarioResult:
+    """The totals for one scenario over many simulated days, for both rule sets."""
+
     scenario: str
     days: int
     expected: int
@@ -53,6 +56,7 @@ class ScenarioResult:
         return 100 * (self.naive_raised - self.engine_raised) / self.naive_raised
 
     def to_dict(self) -> dict:
+        """Turn this into a plain dictionary, ready for JSON."""
         data = asdict(self)
         data["noise_cut_pct"] = round(self.noise_cut_pct, 1)
         return data
@@ -91,6 +95,7 @@ def run_scenario(name: str, seeds: int = DEFAULT_SEEDS) -> ScenarioResult:
 
 
 def run_all(seeds: int = DEFAULT_SEEDS) -> list[ScenarioResult]:
+    """Run the benchmark for every scenario."""
     return [run_scenario(name, seeds) for name in simulate.SCENARIOS]
 
 
