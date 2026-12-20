@@ -9,3 +9,10 @@ def test_naive_rules_have_no_persistence_and_no_hysteresis():
     rules = benchmark.naive_rules()
     assert len(rules) == len(alarms.default_rules())
     assert all(r.persist == 1 and r.clear is None for r in rules)
+
+
+def test_engine_misses_nothing_on_the_full_day():
+    r = benchmark.run_scenario("full-day", seeds=5)
+    assert r.engine_missed == 0
+    assert r.engine_false == 0
+    assert r.engine_raised == r.expected
