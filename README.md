@@ -59,7 +59,7 @@ They are lab numbers on a simulated hall, not site results.
 | Drifting temperature sensor, 200 days | Caught by cross-checking two sensors after **108 to 126 min** | `dcops benchmark` |
 | Run the spare CRAH too: 4 fans at 75 % instead of 3 at 100 % | **44 % less fan power** for the same air (fan laws, before real losses) | `dcops benchmark` |
 | Generator at half load, 200 l tank at 80 % | **17.7 h** of fuel, call the tanker within **13.7 h** | `dcops generator` |
-| Generator fails to start, path A battery runs flat | **IT stays up**: path B carries the hall alone | `dcops summary` |
+| Generator fails to start, path A battery runs flat | **IT stays up**: path B carries the hall alone | `dcops summary --scenario gen-fail` |
 | Code quality | **270 tests, 99 % coverage**, CI on Python 3.10 to 3.13 | `pytest` |
 
 > [!NOTE]
