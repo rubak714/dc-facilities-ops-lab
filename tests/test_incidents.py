@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Tests for the incident writer."""
 
 # Rubaiya's note: There is a test just for "1 minute" vs "1 minutes". Details matter in reports.
