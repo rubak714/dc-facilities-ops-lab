@@ -17,6 +17,7 @@ reports a manager actually reads.
 
 [Quick start](#-quick-start-60-seconds) ·
 [Results](#-results-in-numbers) ·
+[Why I built this](#-why-i-built-this) ·
 [Role map](docs/role-map.md) ·
 [Control room](#%EF%B8%8F-the-control-room) ·
 [Pick your day](#-pick-your-day) ·
@@ -67,6 +68,18 @@ They are lab numbers on a simulated hall, not site results.
 > for the same lab, so that only shows they agree. The **noise cut** is the honest result:
 > the same faults, found with far fewer alarms for the night shift to chase. The full
 > table and what it does and does not show is in [results](docs/results.md).
+
+---
+
+## 🌉 Why I built this
+
+I have administered cloud infrastructure from the software side, where a server is a line
+of Terraform and a click in a portal. My B.Sc. in Electrical, Electronic and Communication
+Engineering taught me what sits underneath: machines, power systems, and why a transformer
+runs warm. That is why power and cooling make sense to me, and this lab is my step down to
+the physical layer that keeps the cloud up. My sibling project
+[RackPulse](https://github.com/rubak714/rackpulse) covers the IT and server side of the
+same data hall.
 
 ---
 
