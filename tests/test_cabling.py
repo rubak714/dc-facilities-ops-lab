@@ -1,5 +1,7 @@
 """Tests for copper and fibre checks."""
 
+# Rubaiya's note: A failing cable test here costs nothing. On site it costs an afternoon.
+
 import pytest
 
 from dcops import cabling
