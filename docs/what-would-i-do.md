@@ -79,3 +79,11 @@ Easy one, and still worth saying out loud: the P1 first, every time. Cooling los
 down a hall in minutes. The corridor light can wait, and I log it so it does not get
 forgotten. Priority is not about which alarm is loudest. It is about what happens if I
 wait.
+
+## 10. Why do you want a facilities job when you have done IT and cloud?
+
+Because I have seen the cloud from the software side, and I want to see what keeps it up.
+My degree is in electrical engineering, so power and cooling are where my head already
+goes. I currently work on a busy logistics floor, so shifts, safety briefings and
+physical work are normal for me. I want to learn the plant properly, from people who have
+done it for years.
