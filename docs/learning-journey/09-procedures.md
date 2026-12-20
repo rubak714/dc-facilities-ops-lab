@@ -17,3 +17,5 @@ procedure is a promise that the job is done the same safe way every time, by any
 ## Where it lives in the repo
 
 [docs/procedures](../procedures/README.md), all in one format.
+
+> 💬 **Rubaiya's note:** A good MOP is boring to read and calm to follow. Boring is the goal.
