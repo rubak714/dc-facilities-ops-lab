@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Generator fuel: how long can path A run on diesel, and when must the tanker be called?
 
 When the grid drops, the UPS battery buys minutes and the generator buys hours. The
@@ -71,6 +72,8 @@ def runtime_hours(
 
 @dataclass(frozen=True)
 class FuelPlan:
+    """The generator answer: burn rate, hours left and when to call the tanker."""
+
     load_kw: float
     rated_kw: float
     loading_pct: float
@@ -87,6 +90,7 @@ class FuelPlan:
         return self.call_tanker_within_h > 0
 
     def to_dict(self) -> dict:
+        """Turn this into a plain dictionary, ready for JSON."""
         data = asdict(self)
         data["warnings"] = list(self.warnings)
         data["tanker_in_time"] = self.tanker_in_time
