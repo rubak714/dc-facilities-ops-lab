@@ -26,3 +26,5 @@
 
 The redundancy alarm comes about 70 minutes before the temperature alarm. Act on the
 first one, and the second one may never come.
+
+> 💬 **Rubaiya's note:** The temperature rises slowly, then suddenly. This EOP is for the slowly part.
