@@ -1,5 +1,7 @@
 """Tests for the cooling maths."""
 
+# Rubaiya's note: Every expected number here, I can work out on paper. That was the rule.
+
 import pytest
 
 from dcops import cooling
