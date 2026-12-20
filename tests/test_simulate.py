@@ -1,5 +1,7 @@
 """Tests for the telemetry simulator."""
 
+# Rubaiya's note: Same seed, same day. Repeatable faults are the kindest faults.
+
 import pytest
 
 from dcops import simulate
