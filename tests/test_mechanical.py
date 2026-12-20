@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Tests for the mechanical side: chillers, VFDs and the fan affinity laws."""
 
 # Rubaiya's note: Chillers and VFDs are the part I most want to see in real life.
