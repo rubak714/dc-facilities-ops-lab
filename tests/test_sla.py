@@ -1,5 +1,7 @@
 """Tests for facility tickets and SLA clocks."""
 
+# Rubaiya's note: Respond and resolve are two clocks. Easy to mix up, so each gets its own tests.
+
 from datetime import datetime, timedelta
 
 from dcops import alarms, simulate, sla
