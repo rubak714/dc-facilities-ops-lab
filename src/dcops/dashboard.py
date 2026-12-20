@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """The site dashboard: one HTML file that looks like a BMS control room screen.
 
 * A **mimic panel** of both power paths and the cooling plant, the way a
@@ -57,13 +58,17 @@ _REPLAY_FIELDS = (
 
 
 def _x(minute: int) -> float:
+    """Turn a minute of the day into a position across the chart."""
     return PAD + (CHART_W - 2 * PAD) * minute / 1439
 
 
 def _polyline(
     values: list[float], lo: float, hi: float, colour: str, width: float = 1.6, dash: str = ""
 ) -> str:
+    """Draw one line on a chart from a list of readings."""
+
     def y(v: float) -> float:
+        """Turn a reading into a height on the chart."""
         return CHART_H - PAD + (v - lo) / (hi - lo) * -(CHART_H - 2 * PAD)
 
     pts = " ".join(f"{_x(i):.1f},{y(v):.1f}" for i, v in enumerate(values))
@@ -85,6 +90,7 @@ def _chart(
     """A small SVG line chart over the 24 h day."""
 
     def y(v: float) -> float:
+        """Turn a reading into a height on the chart."""
         return CHART_H - PAD + (v - lo) / (hi - lo) * -(CHART_H - 2 * PAD)
 
     parts = [
@@ -130,6 +136,7 @@ def _chart(
 
 
 def _spans(rows: list[dict], test) -> list[tuple[int, int]]:
+    """Find the time windows where a condition was true, to shade them."""
     spans, start = [], None
     for i, r in enumerate(rows):
         if test(r) and start is None:
@@ -146,6 +153,7 @@ def _mimic() -> str:
     """The one-line diagram. Each box has an id the replay script updates."""
 
     def box(id_: str, x: int, y: int, label: str, w: int = 112) -> str:
+        """Draw one box (a piece of plant) on the power diagram."""
         return (
             f'<g id="{id_}" class="node"><rect x="{x}" y="{y}" width="{w}" height="46" rx="6"/>'
             f'<text x="{x + w / 2}" y="{y + 19}" class="nlabel">{label}</text>'
@@ -153,6 +161,7 @@ def _mimic() -> str:
         )
 
     def wire(id_: str, x1: int, y1: int, x2: int, y2: int) -> str:
+        """Draw one wire between two boxes on the power diagram."""
         return f'<line id="{id_}" class="wire" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}"/>'
 
     parts = [
@@ -184,6 +193,7 @@ def _mimic() -> str:
 
 
 def _table(headers: list[str], rows: list[list[str]], empty: str) -> str:
+    """Build a small HTML table."""
     if not rows:
         return f'<p class="muted">{escape(empty)}</p>'
     head = "".join(f"<th>{escape(h)}</th>" for h in headers)
@@ -195,6 +205,7 @@ _SEV_ICON = {"CRITICAL": "✕", "MAJOR": "!", "MINOR": "i", "INFO": "·"}
 
 
 def _sev(sev: str) -> str:
+    """Pick the colour class for an alarm severity."""
     return f'<span class="sev {sev.lower()}">{_SEV_ICON.get(sev, "·")} {escape(sev)}</span>'
 
 
@@ -206,6 +217,7 @@ def render(
     m: Metrics,
     actions: list[str],
 ) -> str:
+    """Build the whole dashboard page as one HTML string."""
     rows = scenario.rows
     c = PALETTE
     sev = m.alarms_by_severity
