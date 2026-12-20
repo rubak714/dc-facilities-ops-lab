@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Tests for the alarm engine, including the honest score against ground truth."""
 
 # Rubaiya's note: These tests switch hysteresis off on purpose, just to watch the alarm flap.
