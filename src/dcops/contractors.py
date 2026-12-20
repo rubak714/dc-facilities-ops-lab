@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Supervising contractors: check every permit to work before the work starts.
 
 Most hands-on maintenance on a site is done by specialist contractors. The
@@ -27,6 +28,8 @@ CRITICAL_PREFIXES = ("UPS", "GEN", "ATS", "SWG", "TX", "PDU", "BAT")
 
 @dataclass(frozen=True)
 class Permit:
+    """One permit to work for a contractor, as read from the CSV file."""
+
     permit_id: str
     contractor: str
     task: str
@@ -41,24 +44,30 @@ class Permit:
 
     @property
     def critical(self) -> bool:
+        """True when the work touches critical plant, so it needs extra care."""
         return self.asset_id.split("-")[0] in CRITICAL_PREFIXES
 
     def overlaps(self, other: Permit) -> bool:
+        """True when two permits are open at the same time."""
         return self.start < other.end and other.start < self.end
 
 
 @dataclass(frozen=True)
 class PermitIssue:
+    """One problem found on a permit, and whether it blocks the work."""
+
     permit_id: str
     problem: str
     blocking: bool
 
 
 def _yes(value: str) -> bool:
+    """Read yes or no from the CSV file as True or False."""
     return value.strip().lower() in {"yes", "y", "true", "1"}
 
 
 def load_permits(path: str | Path | None = None) -> list[Permit]:
+    """Read the permits from a CSV file (or the bundled example)."""
     if path is None:
         rows = read_bundled("permits.csv")
     else:
