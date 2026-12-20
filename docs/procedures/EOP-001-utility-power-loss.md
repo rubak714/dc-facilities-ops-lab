@@ -40,4 +40,4 @@
 - Incident report: `dcops incident --scenario utility-loss`.
 - Ask the grid operator for the fault cause. Plan refuelling.
 
-> 💬 **Rubaiya's note:** I wrote this calmly so that whoever follows it can stay calm too.
+> 💬 **Rubaiya's note:** Whoever follows this should be able to stay calm. That is the whole idea.
