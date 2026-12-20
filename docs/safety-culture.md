@@ -76,3 +76,5 @@ From best to weakest: **eliminate** the hazard (do the work de-energised), **sub
 (a safer method), **engineering controls** (guards, interlocks, barriers),
 **administrative controls** (permits, MOPs, training), and last of all **PPE**. PPE is the
 last line, never the first.
+
+> 💬 **Rubaiya's note:** I would rather be the person who asks one question too many than one too few.
