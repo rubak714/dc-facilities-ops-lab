@@ -13,7 +13,7 @@ can someone see that I understand this?** This page is the answer.
 > Everything here runs on a **simulated** data hall. It shows that I understand the
 > work and can think it through. It does not replace hands-on site experience, and I do
 > not pretend it does. My real practice is logged separately in the
-> [hands-on lab log](hands-on-lab/README.md).
+> [planned hands-on practice](hands-on-lab/README.md).
 
 ## Core responsibilities
 

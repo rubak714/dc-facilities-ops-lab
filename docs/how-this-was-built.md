@@ -33,8 +33,8 @@ diagrams and the first drafts of every page.
 
 ## What I am doing next (and will tick here when done)
 
-- [ ] Work through the [hands-on exercises](hands-on-lab/README.md) and add dated
-      [proof](hands-on-lab/proof.md)
+- [ ] Work through the [hands-on exercises](hands-on-lab/README.md) and add a date to
+      each row of the [practice plan](hands-on-lab/proof.md)
 - [ ] Complete a certified first aid course
 - [ ] Explain every module out loud without notes
 - [ ] Add one feature to the lab myself, written and committed by me
