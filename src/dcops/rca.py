@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Root cause analysis, led like a meeting and not like a blame game.
 
 For each fault there are five whys, a fishbone (Ishikawa) diagram, the subject
@@ -19,6 +20,8 @@ from dcops.incidents import Incident
 
 @dataclass(frozen=True)
 class RcaKit:
+    """Everything an RCA meeting needs for one fault: whys, fishbone, experts, actions."""
+
     five_whys: tuple[str, ...]
     fishbone: dict[str, tuple[str, ...]]  # category -> causes
     smes: tuple[str, ...]
@@ -112,10 +115,12 @@ KITS: dict[str, RcaKit] = {
 
 
 def kit_for(code: str) -> RcaKit:
+    """Find the RCA kit for a fault code."""
     return KITS[faults.get(code).code]
 
 
 def fishbone_mermaid(head: str, kit: RcaKit) -> str:
+    """Draw the fishbone (cause and effect) diagram as Mermaid text."""
     lines = ["```mermaid", "flowchart LR", f'    HEAD(["{head}"])']
     for i, (category, causes) in enumerate(kit.fishbone.items()):
         lines.append(f'    B{i}["{category}"]:::bone --> HEAD')
@@ -131,6 +136,7 @@ def fishbone_mermaid(head: str, kit: RcaKit) -> str:
 
 
 def to_markdown(incident: Incident) -> str:
+    """Write the RCA meeting pack as Markdown."""
     kit = kit_for(incident.fault.code)
     f = incident.fault
     lines = [
@@ -174,6 +180,7 @@ def to_markdown(incident: Incident) -> str:
 
 
 def write_all(incidents: list[Incident], out_dir: str | Path) -> list[Path]:
+    """Write one RCA pack for every fault of the day into a folder."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     paths = []
