@@ -22,3 +22,9 @@ def test_engine_is_quieter_than_naive_on_the_full_day():
     r = benchmark.run_scenario("full-day", seeds=5)
     assert r.naive_raised > r.engine_raised
     assert r.noise_cut_pct > 30
+
+
+def test_calm_day_has_no_alarms_and_no_noise_cut():
+    r = benchmark.run_scenario("calm-day", seeds=2)
+    assert r.naive_raised == 0
+    assert r.noise_cut_pct == 0
