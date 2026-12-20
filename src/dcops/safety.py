@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Safety first, and enforced in code.
 
 Electrical work in Germany follows the five safety rules (die fuenf
@@ -67,6 +68,8 @@ ALWAYS: tuple[str, ...] = (
 
 @dataclass(frozen=True)
 class Task:
+    """One kind of work, and whether it needs isolation and which PPE."""
+
     key: str
     title: str
     hazards: tuple[str, ...]
@@ -128,18 +131,23 @@ class SafetyGateError(RuntimeError):
 
 @dataclass
 class ChecklistItem:
+    """One line on the safety checklist, ticked or not."""
+
     text: str
     done: bool = False
 
 
 @dataclass
 class SafetyGate:
+    """The checklist that must be finished before the task may start."""
+
     task: Task
     items: list[ChecklistItem] = field(default_factory=list)
     rules_done: int = 0  # how many of the five safety rules are complete, in order
 
     @classmethod
     def for_task(cls, key: str) -> SafetyGate:
+        """Build the checklist for one kind of task."""
         try:
             task = TASKS[key]
         except KeyError:
@@ -152,9 +160,11 @@ class SafetyGate:
         return cls(task=task, items=items)
 
     def tick(self, index: int) -> None:
+        """Tick one item, but only in the right order for the five safety rules."""
         self.items[index].done = True
 
     def tick_all(self) -> None:
+        """Tick every item in order."""
         for item in self.items:
             item.done = True
 
@@ -172,14 +182,17 @@ class SafetyGate:
 
     @property
     def open_items(self) -> list[ChecklistItem]:
+        """The items not ticked yet."""
         return [i for i in self.items if not i.done]
 
     @property
     def cleared(self) -> bool:
+        """True when every item is ticked."""
         rules_ok = not self.task.needs_isolation or self.rules_done == len(FIVE_SAFETY_RULES)
         return not self.open_items and rules_ok
 
     def require_cleared(self) -> None:
+        """Stop with an error if anything on the checklist is still open."""
         problems = []
         if self.open_items:
             problems.append(f"{len(self.open_items)} checklist item(s) still open")
