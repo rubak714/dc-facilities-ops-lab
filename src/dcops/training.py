@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """The training matrix: who is allowed to do what, and until when.
 
 A shift is only as safe as the people on it. Each competence (for example
@@ -38,6 +39,8 @@ EXPIRING_DAYS = 30
 
 @dataclass(frozen=True)
 class Gap:
+    """One gap in the training matrix: who, which skill, and why."""
+
     technician: str
     shift: str
     competence: str
@@ -46,10 +49,12 @@ class Gap:
 
     @property
     def label(self) -> str:
+        """A short text for the gap, for printing."""
         return COMPETENCES[self.competence]
 
 
 def load_matrix(path: str | Path | None = None) -> list[dict]:
+    """Read the training matrix from a CSV file (or the bundled example)."""
     if path is None:
         return read_bundled("training_matrix.csv")
     with Path(path).open(newline="") as f:
@@ -57,11 +62,13 @@ def load_matrix(path: str | Path | None = None) -> list[dict]:
 
 
 def _expiry(value: str) -> date | None:
+    """The date a training record runs out."""
     value = (value or "").strip()
     return date.fromisoformat(value) if value else None
 
 
 def valid(row: dict, competence: str, today: date) -> bool:
+    """True when the person may still do this task on this date."""
     expires = _expiry(row.get(competence, ""))
     return expires is not None and expires >= today
 
