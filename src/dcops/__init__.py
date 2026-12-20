@@ -6,4 +6,6 @@ power and cooling maths, alarms from building telemetry, preventive maintenance,
 walkthrough rounds, incident reports and safe switching.
 """
 
+# Rubaiya's note: Version 0.1.0, and already more versions of me than I expected.
+
 __version__ = "0.1.0"
