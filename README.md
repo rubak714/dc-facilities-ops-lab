@@ -46,6 +46,29 @@ path B. I built it on purpose, because that moment is exactly what this job exis
 
 ---
 
+## 📊 Results in numbers
+
+Every number here comes from running the code, and every row says how to get it again.
+They are lab numbers on a simulated hall, not site results.
+
+| What I measured | Result | Run it |
+|---|---|---|
+| Alarm noise: my engine vs. plain threshold alarms, 200 simulated full days | **41.5 % fewer alarms** (1,200 vs. 2,050), **0 faults missed** | `dcops benchmark` |
+| Cooling unit trip, 200 days | **48.3 % fewer alarms**, both real alarms still raised | `dcops benchmark` |
+| Drifting temperature sensor, 200 days | Caught by cross-checking two sensors after **108 to 126 min** | `dcops benchmark` |
+| Run the spare CRAH too: 4 fans at 75 % instead of 3 at 100 % | **44 % less fan power** for the same air (fan laws, before real losses) | `dcops benchmark` |
+| Generator at half load, 200 l tank at 80 % | **17.7 h** of fuel, call the tanker within **13.7 h** | `dcops generator` |
+| Generator fails to start, path A battery runs flat | **IT stays up**: path B carries the hall alone | `dcops summary` |
+| Code quality | **270 tests, 99 % coverage**, CI on Python 3.10 to 3.13 | `pytest` |
+
+> [!NOTE]
+> Why not just say "100 % detection"? Because the simulator and the rules were written
+> for the same lab, so that only shows they agree. The **noise cut** is the honest result:
+> the same faults, found with far fewer alarms for the night shift to chase. The full
+> table and what it does and does not show is in [results](docs/results.md).
+
+---
+
 ## 🚀 Quick start (60 seconds)
 
 Python 3.10 or newer. Nothing else. No Docker, no cloud, no internet.
