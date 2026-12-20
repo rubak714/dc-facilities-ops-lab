@@ -18,6 +18,7 @@ from pathlib import Path
 from dcops import (
     __version__,
     alarms,
+    benchmark,
     cabling,
     capacity,
     contractors,
@@ -351,6 +352,39 @@ def cmd_generator(args: argparse.Namespace, s: Style) -> int:
     return 0 if plan.tanker_in_time else 1
 
 
+def cmd_benchmark(args: argparse.Namespace, s: Style) -> int:
+    results = benchmark.run_all(args.seeds)
+    drift = benchmark.drift_detection_minutes(args.seeds)
+    if args.json:
+        data = {"results": [r.to_dict() for r in results], "drift_minutes": drift}
+        print(json.dumps(data, indent=2))
+        return 0
+    if args.output:
+        path = Path(args.output)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(benchmark.to_markdown(results, drift), encoding="utf-8")
+        print(f"Wrote {path}")
+        return 0
+    _heading(s, f"Alarm engine vs. naive thresholds, {args.seeds} simulated days each")
+    print(s("  scenario        faults  engine   naive  noise cut  missed", "dim"))
+    for r in results:
+        print(
+            f"  {r.scenario.ljust(14)} {r.expected:7d} {r.engine_raised:7d} {r.naive_raised:7d}"
+            f"  {r.noise_cut_pct:8.1f} %  {r.engine_missed:6d}"
+        )
+    if drift:
+        print(
+            f"  Sensor drift found after {min(drift)} to {max(drift)} min, "
+            f"{sum(drift) / len(drift):.0f} on average."
+        )
+    fans = cooling.spread_fan_power(DEFAULT_SITE.crah_needed, DEFAULT_SITE.crah_installed)
+    print(
+        f"  Running all {DEFAULT_SITE.crah_installed} CRAHs at {fans['speed'] * 100:.0f} % speed instead "
+        f"of {DEFAULT_SITE.crah_needed} at full: {fans['saving_pct']:.0f} % less fan power."
+    )
+    return 0
+
+
 def cmd_explain(args: argparse.Namespace, s: Style) -> int:
     f = faults.get(args.fault)
     print(s(f"{f.code}: {f.title}", "bold", "teal"), s(f"[{f.severity}, {f.asset}]", "dim"))
@@ -533,6 +567,12 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--ups-kw", type=float, default=DEFAULT_SITE.ups_kw)
     sp.add_argument("--json", action="store_true")
     sp.set_defaults(func=cmd_power)
+
+    sp = sub.add_parser("benchmark", help="measure the alarm engine against naive thresholds")
+    sp.add_argument("--seeds", type=int, default=benchmark.DEFAULT_SEEDS, help="days per scenario")
+    sp.add_argument("-o", "--output", help="write the results as Markdown")
+    sp.add_argument("--json", action="store_true")
+    sp.set_defaults(func=cmd_benchmark)
 
     sp = sub.add_parser("generator", help="diesel burn, runtime and when to call the tanker")
     sp.add_argument("--load", type=float, default=24.0, help="load on the generator in kW")
