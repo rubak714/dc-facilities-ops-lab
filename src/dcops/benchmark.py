@@ -53,3 +53,35 @@ class ScenarioResult:
         data = asdict(self)
         data["noise_cut_pct"] = round(self.noise_cut_pct, 1)
         return data
+
+
+def run_scenario(name: str, seeds: int = DEFAULT_SEEDS) -> ScenarioResult:
+    """Run one scenario over seeds 1 to ``seeds`` with both rule sets."""
+    if seeds < 1:
+        raise ValueError("need at least one seed")
+    naive = naive_rules()
+    totals = dict.fromkeys(("expected", "er", "em", "ef", "nr", "nm", "nf"), 0)
+    for seed in range(1, seeds + 1):
+        scenario = simulate.build_scenario(name, seed=seed)
+        engine_events = alarms.evaluate(scenario.rows)
+        naive_events = alarms.evaluate(scenario.rows, naive)
+        e = alarms.score(engine_events, scenario.truth)
+        n = alarms.score(naive_events, scenario.truth)
+        totals["expected"] += e.expected
+        totals["er"] += e.raised
+        totals["em"] += len(e.missed)
+        totals["ef"] += len(e.false_alarms)
+        totals["nr"] += n.raised
+        totals["nm"] += len(n.missed)
+        totals["nf"] += len(n.false_alarms)
+    return ScenarioResult(
+        scenario=name,
+        days=seeds,
+        expected=totals["expected"],
+        engine_raised=totals["er"],
+        engine_missed=totals["em"],
+        engine_false=totals["ef"],
+        naive_raised=totals["nr"],
+        naive_missed=totals["nm"],
+        naive_false=totals["nf"],
+    )
