@@ -6,6 +6,8 @@ an owner. The output is a Markdown pack the lead technician brings to the
 RCA meeting, so the hour is spent on decisions and not on finding the data.
 """
 
+# Rubaiya's note: Five whys sounds easy until the third why. Then it gets honest.
+
 from __future__ import annotations
 
 from dataclasses import dataclass
