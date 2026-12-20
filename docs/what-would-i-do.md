@@ -72,3 +72,10 @@ I say: "I do not know that yet. Here is how I would find out: the site procedure
 equipment manual, and the senior technician." Then I tell them what I do know that is
 close to it. Guessing about electrical plant is how people get hurt. Saying "I do not
 know" is free.
+
+## 9. Two alarms at the same time: a P1 cooling alarm and a P3 light out in the corridor
+
+Easy one, and still worth saying out loud: the P1 first, every time. Cooling loss can take
+down a hall in minutes. The corridor light can wait, and I log it so it does not get
+forgotten. Priority is not about which alarm is loudest. It is about what happens if I
+wait.
