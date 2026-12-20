@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Tests for the cooling maths."""
 
 # Rubaiya's note: Every expected number here, I can work out on paper. That was the rule.
