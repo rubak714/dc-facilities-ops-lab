@@ -64,3 +64,5 @@ to IT. Cooling, UPS losses and lights push it up.
 2. Why can a UPS fail on kVA while it still has kW to spare?
 3. Three phases read 100, 100 and 130 A. What is the imbalance, and is it a finding?
 4. Why do we care about current more than power when choosing a cable?
+
+> 💬 **Rubaiya's note:** A refresh of my degree, minus the exam stress.
