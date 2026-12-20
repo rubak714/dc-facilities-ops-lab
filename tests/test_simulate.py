@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Tests for the telemetry simulator."""
 
 # Rubaiya's note: Same seed, same day. Repeatable faults are the kindest faults.
