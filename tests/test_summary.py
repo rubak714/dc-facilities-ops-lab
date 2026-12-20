@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Tests for the trend summary."""
 
 # Rubaiya's note: The summary must not invent anything. These tests check that it does not.
