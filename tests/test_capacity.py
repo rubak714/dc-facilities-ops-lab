@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Tests for build-out planning."""
 
 # Rubaiya's note: At PF 0.85 the kVA limit bites before kW. That one deserved its own test.
