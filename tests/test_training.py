@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Tests for the training matrix."""
 
 # Rubaiya's note: Expired training counts as no training. Harsh, but fair.
