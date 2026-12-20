@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Tests for facility tickets and SLA clocks."""
 
 # Rubaiya's note: Respond and resolve are two clocks. Easy to mix up, so each gets its own tests.
