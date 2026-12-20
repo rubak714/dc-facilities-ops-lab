@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """The alarm engine: turn one reading per minute into alarms a human can trust.
 
 Two tricks keep alarms honest, and both come from real BMS practice:
@@ -35,6 +36,8 @@ Check = Callable[[dict], bool]
 
 @dataclass(frozen=True)
 class Rule:
+    """One alarm rule: what to check, how long it must last, and what to do about it."""
+
     name: str
     severity: str
     persist: int
@@ -45,6 +48,8 @@ class Rule:
 
 @dataclass(frozen=True)
 class AlarmEvent:
+    """One line in the alarm log: an alarm was raised or cleared at this time."""
+
     timestamp: str
     event: str  # RAISE or CLEAR
     alarm: str
@@ -53,9 +58,11 @@ class AlarmEvent:
 
     @property
     def clock(self) -> str:
+        """The time of day as HH:MM, for printing."""
         return self.timestamp[11:16]
 
     def to_dict(self) -> dict:
+        """Turn this into a plain dictionary, ready for JSON."""
         return asdict(self)
 
 
@@ -195,6 +202,7 @@ def evaluate(rows: list[dict], rules: list[Rule] | None = None) -> list[AlarmEve
 
 
 def raised(events: list[AlarmEvent]) -> list[AlarmEvent]:
+    """Keep only the RAISE lines from an alarm log."""
     return [e for e in events if e.event == "RAISE"]
 
 
@@ -244,6 +252,8 @@ EXPECTED_ALARMS: dict[str, set[str]] = {
 
 @dataclass(frozen=True)
 class Score:
+    """How the alarms compare with what really broke: found, missed and false alarms."""
+
     expected: int
     detected: int
     raised: int
@@ -252,19 +262,23 @@ class Score:
 
     @property
     def recall(self) -> float:
+        """Share of the faults that raised their alarm (1.0 means none were missed)."""
         return 1.0 if self.expected == 0 else self.detected / self.expected
 
     @property
     def precision(self) -> float:
+        """Share of raised alarms that belonged to a real fault (1.0 means no false alarms)."""
         if self.raised == 0:
             return 1.0
         return (self.raised - len(self.false_alarms)) / self.raised
 
     @property
     def perfect(self) -> bool:
+        """True when nothing was missed and nothing was false."""
         return not self.false_alarms and not self.missed
 
     def to_dict(self) -> dict:
+        """Turn this into a plain dictionary, ready for JSON."""
         d = asdict(self)
         d.update(precision=self.precision, recall=self.recall)
         return d
