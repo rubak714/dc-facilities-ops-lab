@@ -5,6 +5,9 @@ standard low voltage in Germany. This is a learning tool, not a design tool:
 real sites use the manufacturer data and a qualified electrical engineer.
 """
 
+# Rubaiya's note: My B.Sc. finally gets to do something useful again. Hello, three-phase power,
+# old friend.
+
 from __future__ import annotations
 
 import math
