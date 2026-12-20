@@ -1,5 +1,7 @@
 """Tests for the safety gate. Nobody starts work until every box is ticked."""
 
+# Rubaiya's note: Rule 2 before rule 1 must fail. The order is the whole point.
+
 import pytest
 
 from dcops import safety
