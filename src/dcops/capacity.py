@@ -9,6 +9,8 @@ Three limits are checked, and the one that runs out first wins:
 A planning margin (10 % by default) is kept spare on every limit.
 """
 
+# Rubaiya's note: First time I saw kVA run out before kW, I laughed. Power factor wins again.
+
 from __future__ import annotations
 
 import math
