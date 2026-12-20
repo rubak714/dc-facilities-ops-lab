@@ -1,5 +1,7 @@
 """Tests for the training matrix."""
 
+# Rubaiya's note: Expired training counts as no training. Harsh, but fair.
+
 from datetime import date
 
 from dcops import training
