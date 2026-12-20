@@ -1,5 +1,7 @@
 """End-to-end tests for the dcops command line."""
 
+# Rubaiya's note: I run the whole tool from here, so nobody has to trust my screenshots.
+
 import json
 
 import pytest
