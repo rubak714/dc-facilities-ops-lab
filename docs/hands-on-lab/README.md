@@ -41,3 +41,5 @@ what I learned. Nothing goes in here that did not happen.
 | Date | Exercise | Entry |
 |---|---|---|
 | | *My first entry goes here* | |
+
+> 💬 **Rubaiya's note:** This is the part I am most excited about: real practice, logged only after I really do it.
