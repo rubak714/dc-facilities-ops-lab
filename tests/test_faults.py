@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Guard-rail tests: a fault without actions is just a complaint."""
 
 # Rubaiya's note: If a new fault has no safety task, the build fails. I like a strict build.
