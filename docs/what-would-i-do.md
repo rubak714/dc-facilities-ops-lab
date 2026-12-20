@@ -87,3 +87,12 @@ My degree is in electrical engineering, so power and cooling are where my head a
 goes. I currently work on a busy logistics floor, so shifts, safety briefings and
 physical work are normal for me. I want to learn the plant properly, from people who have
 done it for years.
+
+## How I would end any of these answers
+
+Safety first, follow the procedure, tell the right person early, and write it down. If I
+remember those four, I can handle a lot, even on a night when the coffee machine is the
+only thing in the building that is not alarming.
+
+> 💬 **Rubaiya's note:** These are my answers today, before any real site. I expect them to
+> get better, and I hope someone on a real night shift corrects me.
