@@ -30,6 +30,10 @@ reports a manager actually reads.
 
 ## 👋 Hi, I am Rubaiya
 
+**Right now I work as a sortation associate on a logistics floor.** As a woman in tech, I am
+really into IT and cloud, and I would gladly start in a data center role such as DCEO
+technician, because it would teach me a lot.
+
 I studied electrical engineering, and I want to work where electrical engineering keeps the
 cloud alive: the power and cooling plant of a data centre. So I took the responsibilities of a
 DCEO Technician, from the core work to the more senior duties, went through them line by
