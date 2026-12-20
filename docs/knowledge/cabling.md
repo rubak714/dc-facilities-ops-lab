@@ -45,3 +45,5 @@ dcops cabling
 2. What is a split pair, and why does a cheap continuity tester miss it?
 3. Work out the loss budget for 300 m of OM4 with two connector pairs and one splice.
 4. What is the first thing you do when a fibre link fails its loss test?
+
+> 💬 **Rubaiya's note:** I have never crimped an RJ45 for real yet. It is on my list, with a tester.
