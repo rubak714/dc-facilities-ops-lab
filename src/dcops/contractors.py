@@ -10,6 +10,9 @@ The rule that matters most: **never work on path A and path B at the same
 time.** The whole point of 2N is that one path always stays untouched.
 """
 
+# Rubaiya's note: Never A and B at the same time. If I remember one rule from this repo, it is
+# this one.
+
 from __future__ import annotations
 
 import csv
