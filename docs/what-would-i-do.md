@@ -33,3 +33,11 @@ firmly. No valid isolation, no work, whoever is asking. I check the permit, call
 lead or the authorised person, and wait. I would rather be the annoying person for five
 minutes than the one writing an incident report for five months. `dcops permits` says HOLD
 for a reason.
+
+## 4. UPS-A goes on battery at 3 am and you are alone on shift
+
+I read the alarm before I react. UPS on battery means the input is gone: is it the grid,
+the ATS, or the UPS itself? I check whether the generator started and took the load. If
+yes, I watch fuel, battery and alarms and call it in. If no, the clock is running: battery
+minutes, not hours. I follow the EOP, call the on-call engineer immediately, and make sure
+path B is healthy, because path B is now carrying the dream. Coffee comes after.
