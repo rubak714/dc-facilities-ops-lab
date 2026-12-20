@@ -1,5 +1,8 @@
 """Tests for contractor permit checks."""
 
+# Rubaiya's note: A permit with a missing escort must say HOLD. No exceptions, not even for nice
+# people.
+
 from datetime import datetime
 
 from dcops import contractors
