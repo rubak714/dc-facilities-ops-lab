@@ -54,3 +54,11 @@ def test_drift_detection_needs_a_seed():
 def test_to_dict_rounds_the_noise_cut():
     data = benchmark.run_scenario("crah-trip", seeds=2).to_dict()
     assert data["noise_cut_pct"] == round(data["noise_cut_pct"], 1)
+
+
+def test_markdown_has_a_row_per_scenario():
+    results = benchmark.run_all(seeds=1)
+    md = benchmark.to_markdown(results, [110])
+    assert md.startswith("# Alarm engine benchmark")
+    assert md.count("\n| ") == len(results) + 1
+    assert "110 on average" in md
