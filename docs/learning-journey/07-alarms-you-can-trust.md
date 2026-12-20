@@ -20,3 +20,5 @@ alarm is how the second one never comes.
 
 `alarms.py`, and `test_without_hysteresis_the_alarm_would_flap`, which proves the point by
 turning hysteresis off.
+
+> 💬 **Rubaiya's note:** An alarm that cries wolf gets ignored. I want my alarms to be believed.
