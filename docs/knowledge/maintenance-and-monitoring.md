@@ -58,3 +58,5 @@ gets ignored.
 2. Why walk a round if the BMS already watches the plant?
 3. An alarm flaps on and off 40 times an hour. What two settings would you look at?
 4. How would you explain PM compliance of 81 % to a manager in one sentence?
+
+> 💬 **Rubaiya's note:** Maintenance is a promise you keep to the night shift.
