@@ -23,3 +23,8 @@ from dcops import alarms, simulate
 from dcops.alarms import Rule
 
 DEFAULT_SEEDS = 200
+
+
+def naive_rules() -> list[Rule]:
+    """The same thresholds with no persistence and no hysteresis."""
+    return [replace(rule, persist=1, clear=None) for rule in alarms.default_rules()]
