@@ -15,3 +15,5 @@ was written by `dcops` from a simulated day. Nothing is from a real site.
 > [!NOTE]
 > Incident 04 comes from a separate simulated day (`gen-fail`). I renumbered it so all four
 > examples sit together.
+
+> 💬 **Rubaiya's note:** These reports are written by the code. I read every one as if my manager wrote back.
