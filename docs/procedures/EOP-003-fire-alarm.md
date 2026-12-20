@@ -20,3 +20,5 @@
 
 - Report every alarm, real or false. A false alarm still has a root cause.
 - Check the FD-1 PM history and detector test dates.
+
+> 💬 **Rubaiya's note:** People first, always. The servers have backups, people do not.
