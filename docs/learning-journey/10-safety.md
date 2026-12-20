@@ -24,3 +24,5 @@ feels unsafe, stop.
 
 The real German training path for electrical work (for example *elektrotechnisch
 unterwiesene Person*), and how sites run lock-out and permit systems day to day.
+
+> 💬 **Rubaiya's note:** If I could keep only one chapter, it would be this one.
