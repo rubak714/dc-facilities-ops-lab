@@ -32,3 +32,5 @@ shift.
    the shift lead **now**, do not wait for the end of the round.
 4. Compare with the last rounds. A slow trend (a battery a little warmer every day)
    matters even inside the limits.
+
+> 💬 **Rubaiya's note:** Comfortable shoes, a log sheet and curiosity. That is my whole kit list.
