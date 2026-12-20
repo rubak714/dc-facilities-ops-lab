@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """The ``dcops`` command line.
 
 dcops brief                         # the shift briefing: what needs me today?
@@ -48,10 +49,12 @@ SIM_DAY = date(2026, 12, 1)  # the simulated day; PM and training are judged on 
 
 
 def _scenario(args: argparse.Namespace) -> simulate.Scenario:
+    """Build the simulated day the user asked for."""
     return simulate.build_scenario(args.scenario, seed=args.seed)
 
 
 def _banner(s: Style, scenario: simulate.Scenario | None = None) -> None:
+    """Print the one line header: version, site, scenario and date."""
     parts = [s(f"dcops {__version__}", "bold", "teal"), DEFAULT_SITE.name]
     if scenario is not None:
         parts.append(f"scenario {s(scenario.name, 'amber')} (seed {scenario.seed})")
@@ -61,10 +64,12 @@ def _banner(s: Style, scenario: simulate.Scenario | None = None) -> None:
 
 
 def _heading(s: Style, text: str) -> None:
+    """Print a section heading."""
     print(s(f"▌ {text}", "bold", "teal"))
 
 
 def _pm(args: argparse.Namespace) -> list[pm.PmStatus]:
+    """Load the maintenance register and work out what is late."""
     return pm.pm_status(pm.load_register(getattr(args, "register", None)), SIM_DAY)
 
 
@@ -72,18 +77,21 @@ def _pm(args: argparse.Namespace) -> list[pm.PmStatus]:
 
 
 def cmd_scenarios(args: argparse.Namespace, s: Style) -> int:
+    """dcops scenarios: list the simulated days you can pick."""
     for name, blurb in simulate.SCENARIOS.items():
         print(f"  {s(name.ljust(13), 'bold', 'amber')} {blurb}")
     return 0
 
 
 def cmd_faults(args: argparse.Namespace, s: Style) -> int:
+    """dcops faults: list every fault the lab knows about."""
     for code, fault in faults.CATALOG.items():
         print(f"  {s.severity(fault.severity, 8)} {s(code.ljust(18), 'bold')} {fault.title}")
     return 0
 
 
 def cmd_power(args: argparse.Namespace, s: Style) -> int:
+    """dcops power: can one UPS path carry the whole load on its own?"""
     kva = power.kva_from_kw(args.load, args.pf)
     amps = power.three_phase_current(kva, args.voltage)
     check = power.ups_path_check(args.load, args.pf, args.ups_kva, args.ups_kw)
@@ -107,6 +115,7 @@ def cmd_power(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_cooling(args: argparse.Namespace, s: Style) -> int:
+    """dcops cooling: heat load, airflow and whether cooling still has a spare unit."""
     heat = cooling.heat_load_kw(args.it, args.other)
     check = cooling.n_plus_1_check(heat, args.unit_kw, args.units)
     flow = cooling.required_airflow_m3s(heat, args.delta_t)
@@ -139,6 +148,7 @@ def cmd_cooling(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_capacity(args: argparse.Namespace, s: Style) -> int:
+    """dcops capacity: how many more racks fit, and what runs out first?"""
     site = DEFAULT_SITE
     plan = capacity.racks_that_fit(
         current_it_kw=args.current,
@@ -164,6 +174,7 @@ def cmd_capacity(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_simulate(args: argparse.Namespace, s: Style) -> int:
+    """dcops simulate: save one simulated day of readings to a CSV file."""
     scenario = _scenario(args)
     path = simulate.write_csv(scenario.rows, args.output)
     print(f"Wrote {len(scenario.rows)} readings to {path}")
@@ -173,6 +184,7 @@ def cmd_simulate(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_alarms(args: argparse.Namespace, s: Style) -> int:
+    """dcops alarms: run the alarm rules over a simulated day and print the log."""
     scenario = _scenario(args)
     events = alarms.evaluate(scenario.rows)
     result = alarms.score(events, scenario.truth)
@@ -204,6 +216,7 @@ def cmd_alarms(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_tickets(args: argparse.Namespace, s: Style) -> int:
+    """dcops tickets: the open tickets and their SLA clocks at a time of day."""
     scenario = _scenario(args)
     events = alarms.evaluate(scenario.rows)
     hh, mm = (int(x) for x in args.at.split(":"))
@@ -230,6 +243,7 @@ def cmd_tickets(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_pm(args: argparse.Namespace, s: Style) -> int:
+    """dcops pm: which maintenance is overdue or due soon."""
     statuses = _pm(args)
     if args.output:
         pm.write_schedule(statuses, args.output)
@@ -252,6 +266,7 @@ def cmd_pm(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_round(args: argparse.Namespace, s: Style) -> int:
+    """dcops round: check the walkthrough readings against their limits."""
     rows = rounds.load_round(args.file)
     findings = rounds.check_round(rows)
     if args.json:
@@ -267,6 +282,7 @@ def cmd_round(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_permits(args: argparse.Namespace, s: Style) -> int:
+    """dcops permits: check each contractor permit and say GO or HOLD."""
     permits = contractors.load_permits(args.file)
     issues = contractors.check_permits(permits)
     ready = contractors.ready_to_start(permits, issues)
@@ -282,6 +298,7 @@ def cmd_permits(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_training(args: argparse.Namespace, s: Style) -> int:
+    """dcops training: who is trained for what, and where a shift has a gap."""
     matrix = training.load_matrix(args.file)
     gaps = training.gaps(matrix, SIM_DAY)
     _heading(s, f"Training matrix on {SIM_DAY}")
@@ -298,6 +315,7 @@ def cmd_training(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_cabling(args: argparse.Namespace, s: Style) -> int:
+    """dcops cabling: check copper and fibre test results."""
     results = cabling.check_tests(cabling.load_tests(args.file))
     _heading(s, "Cable certification results")
     for r in results:
@@ -306,6 +324,7 @@ def cmd_cabling(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_safety(args: argparse.Namespace, s: Style) -> int:
+    """dcops safety: the checklist to finish before a task starts."""
     if args.task is None:
         for key, task in safety.TASKS.items():
             print(f"  {s(key.ljust(24), 'bold', 'amber')} {task.title}")
@@ -329,6 +348,7 @@ def cmd_safety(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_generator(args: argparse.Namespace, s: Style) -> int:
+    """dcops generator: fuel burn, hours left and when to call the tanker."""
     plan = generator.fuel_plan(
         args.load, args.kva, args.tank, args.fuel, args.lead_time, args.reserve
     )
@@ -355,6 +375,7 @@ def cmd_generator(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_benchmark(args: argparse.Namespace, s: Style) -> int:
+    """dcops benchmark: compare the alarm rules with plain threshold alarms."""
     results = benchmark.run_all(args.seeds)
     drift = benchmark.drift_detection_minutes(args.seeds)
     if args.json:
@@ -389,6 +410,7 @@ def cmd_benchmark(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_explain(args: argparse.Namespace, s: Style) -> int:
+    """dcops explain: the whole story of one fault, from cause to prevention."""
     f = faults.get(args.fault)
     print(s(f"{f.code}: {f.title}", "bold", "teal"), s(f"[{f.severity}, {f.asset}]", "dim"))
     print()
@@ -415,12 +437,14 @@ def cmd_explain(args: argparse.Namespace, s: Style) -> int:
 
 
 def _incidents(args: argparse.Namespace) -> tuple[simulate.Scenario, list[incidents.Incident]]:
+    """Build the incident reports for a simulated day."""
     scenario = _scenario(args)
     events = alarms.evaluate(scenario.rows)
     return scenario, incidents.build_incidents(scenario, events, _pm(args))
 
 
 def cmd_incident(args: argparse.Namespace, s: Style) -> int:
+    """dcops incident: write the incident reports as Markdown files."""
     scenario, incs = _incidents(args)
     for path in incidents.write_all(incs, scenario, args.output):
         print(f"Wrote {path}")
@@ -430,6 +454,7 @@ def cmd_incident(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_rca(args: argparse.Namespace, s: Style) -> int:
+    """dcops rca: write the RCA meeting packs as Markdown files."""
     _, incs = _incidents(args)
     for path in rca.write_all(incs, args.output):
         print(f"Wrote {path}")
@@ -437,6 +462,7 @@ def cmd_rca(args: argparse.Namespace, s: Style) -> int:
 
 
 def _summary_parts(args: argparse.Namespace):
+    """Collect everything the trend summary needs for one simulated day."""
     scenario = _scenario(args)
     events = alarms.evaluate(scenario.rows)
     statuses = _pm(args)
@@ -447,6 +473,7 @@ def _summary_parts(args: argparse.Namespace):
 
 
 def cmd_summary(args: argparse.Namespace, s: Style) -> int:
+    """dcops summary: the one page trend summary for a manager."""
     scenario, events, _, _, m, actions = _summary_parts(args)
     text = summary.to_markdown(scenario, m, actions, events)
     if args.output:
@@ -528,6 +555,7 @@ def cmd_brief(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_dashboard(args: argparse.Namespace, s: Style) -> int:
+    """dcops dashboard: write the offline control room page as one HTML file."""
     from dcops import dashboard
 
     scenario, events, statuses, findings, m, actions = _summary_parts(args)
@@ -543,6 +571,7 @@ def cmd_dashboard(args: argparse.Namespace, s: Style) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Describe every command and option the dcops tool understands."""
     p = argparse.ArgumentParser(
         prog="dcops",
         description="DC Facilities Ops Lab: practise DCEO work on a simulated data hall.",
@@ -552,6 +581,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub = p.add_subparsers(dest="command", required=True, metavar="COMMAND")
 
     def scen(sp: argparse.ArgumentParser) -> None:
+        """Add the --scenario and --seed options to a command."""
         sp.add_argument("--scenario", default=simulate.DEFAULT_SCENARIO, choices=simulate.SCENARIOS)
         sp.add_argument("--seed", type=int, default=simulate.DEFAULT_SEED)
 
@@ -683,6 +713,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Start here: read the command line and run the matching command."""
     args = build_parser().parse_args(argv)
     style = Style(enabled=False) if args.no_color else Style()
     try:
