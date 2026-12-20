@@ -11,6 +11,8 @@ hall. Two rules of thumb do most of the work:
   default per-item losses are the usual TIA-568 maximum values.
 """
 
+# Rubaiya's note: 90 + 10 m. I say it to myself like a phone number now.
+
 from __future__ import annotations
 
 import csv
