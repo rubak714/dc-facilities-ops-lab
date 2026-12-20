@@ -1,5 +1,7 @@
 """Tests for the trend summary."""
 
+# Rubaiya's note: The summary must not invent anything. These tests check that it does not.
+
 from datetime import date
 
 import pytest
