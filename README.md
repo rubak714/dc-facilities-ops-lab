@@ -48,7 +48,7 @@ path B. I built it on purpose, because that moment is exactly what this job exis
 > or hardware repair experience yet.** I have not worked on live M&E plant, and nothing in
 > this repo pretends I have. The plant, the faults and the readings come from code. The
 > maths, the alarm logic, the procedures and the safety rules are real. I plan to build the
-> hands-on side next, and it goes in a [separate log](docs/hands-on-lab/README.md), only
+> hands-on side next, and it goes in my [practice plan](docs/hands-on-lab/README.md), only
 > after it happened.
 >
 > **I have not done hardware troubleshooting recently, and I am looking for an opportunity
@@ -190,14 +190,14 @@ the short version. The [full role map](docs/role-map.md) goes line by line.
 | Brought the electrical engineering degree | | ✅ |
 | Asked "but why?" until it made sense | | ✅ |
 | Owns this repository and every claim in it | | ✅ |
-| Hands-on practice | | 🔧 in progress, [see proof](docs/hands-on-lab/proof.md) |
+| Hands-on practice | | 🔧 planned, status next, [see the plan](docs/hands-on-lab/proof.md) |
 | Held the coffee ☕ | ❌ *(no hands)* | ✅ |
 
 > [!NOTE]
 > **What is mine today is the hunger, and the degree.** The electrical theory is a refresh
 > of what I studied. The facilities side I am learning file by file, and I write it down in
-> my [learning journey](docs/learning-journey/README.md). My [proof page](docs/hands-on-lab/proof.md)
-> only shows dated photos from my own practice, and it stays empty until I earn each row.
+> my [learning journey](docs/learning-journey/README.md). My [practice plan](docs/hands-on-lab/proof.md)
+> marks every exercise as next, and a row gets a date only when I have really done it.
 
 > [!TIP]
 > **I have not run a generator test yet.** But I will read the MOP twice, wait for the hold
@@ -415,7 +415,7 @@ Each page ends with self-check questions. No peeking.
 
 ## 🎯 What I am doing next
 
-- [ ] Hands-on exercises with [dated proof](docs/hands-on-lab/proof.md)
+- [ ] Hands-on exercises from my [practice plan](docs/hands-on-lab/proof.md), each with a date
 - [ ] A certified first aid course
 - [ ] Explain every module and every number out loud without notes
 - [ ] One feature in this lab written and committed by me
