@@ -16,6 +16,7 @@ reports a manager actually reads.
 [![License: MIT](https://img.shields.io/badge/license-MIT-FFB000)](LICENSE)
 
 [Quick start](#-quick-start-60-seconds) ·
+[Results](#-results-in-numbers) ·
 [Role map](docs/role-map.md) ·
 [Control room](#%EF%B8%8F-the-control-room) ·
 [Pick your day](#-pick-your-day) ·
@@ -259,9 +260,10 @@ below 26 C). The simulator remembers what it really broke, so the engine can be 
 
 <p align="center"><img src="docs/assets/demo-alarms.png" alt="dcops alarms for the gen-fail scenario: utility lost, UPS on battery, generator fail to start, battery low, UPS output lost, with precision 100% and recall 100%" width="680"></p>
 
-Across all six scenarios and several seeds: **precision 100 %, recall 100 %**, and
-`calm-day` raises nothing at all. A [test](tests/test_alarms.py) keeps it that way, and
-another one switches hysteresis off just to prove the alarm would flap.
+`calm-day` raises nothing at all, and no scenario misses a fault. But the real question
+is whether persistence and hysteresis earn their place, so `dcops benchmark` runs 200 days
+per scenario against plain threshold alarms. On a full day the engine sends **41.5 %
+fewer alarms** and misses nothing. The [results page](docs/results.md) has every row.
 
 ---
 
@@ -335,7 +337,7 @@ The full tour, with diagrams, is in [docs/architecture.md](docs/architecture.md)
 
 ```bash
 pip install -e ".[dev]"
-pytest                          # 230+ tests, about 98 % coverage
+pytest                          # 270 tests, 99 % coverage
 ruff check src tests            # lint
 ruff format --check src tests   # formatting
 ```
