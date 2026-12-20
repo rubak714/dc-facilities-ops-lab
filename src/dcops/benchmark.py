@@ -15,6 +15,9 @@ written for this lab, so a perfect score on missed faults shows the rules match 
 simulator, not that they would work on a real site. The noise numbers are the useful part.
 """
 
+# Rubaiya's note: I wanted numbers I could defend in an interview, not numbers that only look
+# good.
+
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, replace
