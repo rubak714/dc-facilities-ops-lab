@@ -104,3 +104,28 @@ def drift_detection_minutes(seeds: int = DEFAULT_SEEDS) -> list[int]:
                 out.append(hh * 60 + mm - simulate.SENSOR_DRIFT_START)
                 break
     return out
+
+
+def to_markdown(results: list[ScenarioResult], drift: list[int]) -> str:
+    """The results page, written straight from the numbers."""
+    lines = [
+        "# Alarm engine benchmark",
+        "",
+        f"Seeds 1 to {results[0].days} for every scenario, one simulated day per seed.",
+        "Made with `dcops benchmark -o docs/results.md`.",
+        "",
+        "| Scenario | Faults to find | Engine alarms | Naive alarms | Noise cut | Missed |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for r in results:
+        lines.append(
+            f"| {r.scenario} | {r.expected} | {r.engine_raised} | {r.naive_raised} "
+            f"| {r.noise_cut_pct:.1f} % | {r.engine_missed} |"
+        )
+    if drift:
+        lines += [
+            "",
+            f"Sensor drift found after {min(drift)} to {max(drift)} minutes, "
+            f"{sum(drift) / len(drift):.0f} on average.",
+        ]
+    return "\n".join(lines) + "\n"
