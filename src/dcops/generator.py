@@ -12,6 +12,9 @@ For a 48 kW set that gives about 13 l/h at full load and 7.9 l/h at half load, w
 close to typical datasheets. A real site uses the curve from the manufacturer's datasheet.
 """
 
+# Rubaiya's note: First time I learned why a generator needs a tanker call. Cannot wait to hear
+# one start onsite.
+
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
