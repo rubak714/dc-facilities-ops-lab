@@ -17,3 +17,5 @@ the missing barrier, because a process can be fixed and blame fixes nothing.
 
 `rca.py` writes a meeting pack: who is in the room, a 45 minute agenda, the facts, five
 whys (marked as a working hypothesis), a fishbone, and mitigations with owners.
+
+> 💬 **Rubaiya's note:** Leading an RCA is mostly preparation. I like preparation.
