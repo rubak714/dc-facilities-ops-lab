@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """What each simulated fault means for the people on shift.
 
 The simulator uses the codes to break things. The incident writer and the
@@ -16,6 +17,8 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Fault:
+    """Everything the lab knows about one fault: causes, evidence, actions, prevention."""
+
     code: str
     title: str
     asset: str
@@ -201,6 +204,7 @@ CATALOG: dict[str, Fault] = {
 
 
 def get(code: str) -> Fault:
+    """Find a fault by its code, or say which codes exist."""
     try:
         return CATALOG[code.upper()]
     except KeyError:
