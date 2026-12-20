@@ -142,3 +142,15 @@ def test_benchmark_prints_the_noise_cut(capsys):
     assert code == 0
     assert "full-day" in out
     assert "44 % less fan power" in out
+
+
+def test_benchmark_json_and_markdown(capsys, tmp_path):
+    code, out = run(capsys, "benchmark", "--seeds", "1", "--json")
+    data = json.loads(out)
+    assert code == 0
+    assert len(data["results"]) == 6
+    assert len(data["drift_minutes"]) == 1
+    target = tmp_path / "results.md"
+    code, out = run(capsys, "benchmark", "--seeds", "1", "-o", str(target))
+    assert code == 0
+    assert target.read_text().startswith("# Alarm engine benchmark")
