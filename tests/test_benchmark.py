@@ -33,3 +33,8 @@ def test_calm_day_has_no_alarms_and_no_noise_cut():
 def test_run_scenario_needs_a_seed():
     with pytest.raises(ValueError):
         benchmark.run_scenario("full-day", seeds=0)
+
+
+def test_run_all_covers_every_scenario():
+    names = [r.scenario for r in benchmark.run_all(seeds=1)]
+    assert names == list(benchmark.simulate.SCENARIOS)
