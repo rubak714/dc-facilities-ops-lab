@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Daily walkthrough round checker.
 
 A technician walks the site with a clipboard (or a tablet) and writes down
@@ -69,6 +70,8 @@ LIMITS: dict[tuple[str, str], tuple[float, float, str]] = {
 
 @dataclass(frozen=True)
 class Finding:
+    """One reading on the round that is outside its limit."""
+
     asset_id: str
     reading: str
     value: str
@@ -76,6 +79,7 @@ class Finding:
     why: str
 
     def to_dict(self) -> dict:
+        """Turn this into a plain dictionary, ready for JSON."""
         return asdict(self)
 
 
@@ -85,6 +89,7 @@ def asset_class(asset_id: str) -> str:
 
 
 def load_round(path: str | Path | None = None) -> list[dict]:
+    """Read the walkthrough readings from a CSV file (or the bundled example)."""
     if path is None:
         return read_bundled("walkthrough_round.csv")
     with Path(path).open(newline="") as f:
