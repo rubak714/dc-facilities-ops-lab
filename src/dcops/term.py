@@ -4,6 +4,8 @@ The palette is the control room palette of this project: teal for healthy
 plant, amber for warnings, red for critical, blue for cooling.
 """
 
+# Rubaiya's note: Amber means look, red means act. The colours came first, then the maths.
+
 from __future__ import annotations
 
 import os
