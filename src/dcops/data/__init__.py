@@ -1,5 +1,7 @@
 """Example data shipped with the package: an asset register and a walkthrough round."""
 
+# Rubaiya's note: Small loader, big job: it keeps the example data inside the package.
+
 from __future__ import annotations
 
 import csv
