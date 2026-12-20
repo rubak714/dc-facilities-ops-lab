@@ -102,3 +102,5 @@ src/dcops/
    than any code.
 4. **Example values are marked as examples.** Real limits come from the manufacturer and
    the site. The lab teaches the thinking, not the numbers.
+
+> 💬 **Rubaiya's note:** My goal: explain every arrow on this page without notes. Getting there.
