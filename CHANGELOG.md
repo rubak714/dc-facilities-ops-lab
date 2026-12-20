@@ -29,3 +29,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Contractor permit checks, a training matrix and copper and fibre cabling checks.
 - A safety gate built on the five safety rules.
 - The `dcops` command line and an offline control room dashboard with a replay slider.
+
+> 💬 **Rubaiya's note:** I like a changelog. It is a diary that only talks about the work.
