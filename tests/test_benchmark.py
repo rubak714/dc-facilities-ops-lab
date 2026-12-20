@@ -49,3 +49,8 @@ def test_drift_is_found_within_about_two_hours():
 def test_drift_detection_needs_a_seed():
     with pytest.raises(ValueError):
         benchmark.drift_detection_minutes(seeds=0)
+
+
+def test_to_dict_rounds_the_noise_cut():
+    data = benchmark.run_scenario("crah-trip", seeds=2).to_dict()
+    assert data["noise_cut_pct"] == round(data["noise_cut_pct"], 1)
