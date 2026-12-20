@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Tiny terminal styling helpers. No dependencies, respects NO_COLOR.
 
 The palette is the control room palette of this project: teal for healthy
@@ -35,7 +36,10 @@ STATUS_STYLE = {
 
 
 class Style:
+    """Colours for the terminal, switched off when colour is not wanted."""
+
     def __init__(self, enabled: bool | None = None) -> None:
+        """Decide whether to use colour."""
         if enabled is None:
             if "NO_COLOR" in os.environ:
                 enabled = False
@@ -46,18 +50,22 @@ class Style:
         self.enabled = enabled
 
     def __call__(self, text: str, *styles: str) -> str:
+        """Colour a piece of text (or leave it plain)."""
         if not self.enabled or not styles:
             return text
         codes = ";".join(_CODES[s] for s in styles)
         return f"\033[{codes}m{text}\033[0m"
 
     def severity(self, sev: str, width: int = 0) -> str:
+        """Print an alarm severity in its colour."""
         return self(sev.ljust(width), "bold", SEVERITY_STYLE.get(sev, "grey"))
 
     def status(self, status: str, width: int = 0) -> str:
+        """Print a status such as OK or FAIL in its colour."""
         return self(status.ljust(width), "bold", STATUS_STYLE.get(status, "grey"))
 
     def yes_no(self, ok: bool, yes: str = "yes", no: str = "NO") -> str:
+        """Print a green yes or a red no."""
         return self(yes, "bold", "teal") if ok else self(no, "bold", "red")
 
 
