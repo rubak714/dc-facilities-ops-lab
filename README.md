@@ -4,7 +4,7 @@
 
 ### Keep the power on, the air cold and everyone safe.
 
-**A Data Center Engineering Operations lab I built to practise the real job:** run a
+**A Data Center Engineering Operations lab, built with Claude (AI) so I can practise the real job:** run a
 simulated data hall for a day, catch power and cooling faults from the BMS readings,
 respond inside the SLA, keep maintenance on time, supervise contractors, and write the
 reports a manager actually reads.
@@ -37,11 +37,11 @@ technician, because it would teach me a lot.
 I studied electrical engineering, and I want to work where electrical engineering keeps the
 cloud alive: the power and cooling plant of a data centre. So I took the responsibilities of a
 DCEO Technician, from the core work to the more senior duties, went through them line by
-line, and built a lab where every responsibility has something you can run, read or test.
+line, and had a lab built with Claude where every responsibility has something you can run, read or test.
 
 My favourite scenario is the scary one: the grid drops and the generator does not start.
 The UPS battery counts down on screen, and the only thing keeping the servers alive is
-path B. I built it on purpose, because that moment is exactly what this job exists for.
+path B. I asked for it on purpose, because that moment is exactly what this job exists for.
 
 > [!IMPORTANT]
 > **Plainly: this is a software simulation, and I have no hands-on facilities, electrical
@@ -344,7 +344,7 @@ src/dcops/
 └── data/                                    # example register, round, permits, matrix
 ```
 
-Three choices I made on purpose:
+Three choices made on purpose:
 
 1. **Zero runtime dependencies.** It runs on any laptop, even one on a plant room trolley.
 2. **The alarm engine cannot cheat.** It sees readings only, never the ground truth.
