@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """The simulated site: one data hall, fed by two power paths and cooled N+1.
 
 Every other module takes its numbers from here, so a change to the site is a
@@ -15,6 +16,8 @@ from dataclasses import dataclass, field
 
 @dataclass(frozen=True)
 class Site:
+    """The numbers of the simulated site: power, cooling and racks."""
+
     name: str = "LAB-HALL-1 (simulated)"
     # electrical: 2N, two complete paths A and B
     line_voltage_v: float = 400.0
@@ -43,10 +46,12 @@ class Site:
 
     @property
     def crah_installed(self) -> int:
+        """How many cooling units are installed."""
         return len(self.crah_units)
 
     @property
     def paths(self) -> tuple[str, str]:
+        """The two power paths, A and B."""
         return ("A", "B")
 
 
