@@ -38,3 +38,5 @@ empty on purpose. A row only gets filled in after I have really done the exercis
    `![energy meter on my kettle](photos/2026-12-20-energy-meter.jpg)` in the proof column.
 3. Link the full entry from `entries/`.
 4. Commit it myself: `git commit -m "Lab 01: energy meter on three devices"`.
+
+> 💬 **Rubaiya's note:** Empty for now, on purpose. Watch this space.
