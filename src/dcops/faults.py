@@ -6,6 +6,9 @@ what evidence is still missing, what to do now and how to stop it happening
 again. A guard-rail test makes sure no fault is missing a part.
 """
 
+# Rubaiya's note: Not just what a fault is, but what it means for the shift. That was the lesson
+# for me.
+
 from __future__ import annotations
 
 from dataclasses import dataclass
