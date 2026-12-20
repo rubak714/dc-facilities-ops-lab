@@ -23,3 +23,5 @@ kW is the real work. kVA is what the cables and the UPS must carry. At a power f
 
 `dcops power --load 34 --pf 0.8` fails, `--pf 0.9` passes. The test
 `test_low_power_factor_makes_kva_the_limit` keeps it that way.
+
+> 💬 **Rubaiya's note:** kW is the beer, kvar is the foam, kVA is the glass. I will never forget it now.
