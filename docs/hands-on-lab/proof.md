@@ -28,6 +28,8 @@ empty on purpose. A row only gets filled in after I have really done the exercis
 | 10 | Crimp and test an RJ45 cable | *not done yet* | | |
 | 11 | Certified first aid course | *not done yet* | | |
 | 12 | Five whys for something at home | *not done yet* | | |
+| 13 | Change one alarm rule myself, rerun `dcops benchmark`, explain the new numbers | *not done yet* | | |
+| 14 | Measure the fan power saving on my desk fan and compare with `spread_fan_power` | *not done yet* | | |
 
 ## How to add a screenshot
 
