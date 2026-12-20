@@ -28,3 +28,8 @@ def test_calm_day_has_no_alarms_and_no_noise_cut():
     r = benchmark.run_scenario("calm-day", seeds=2)
     assert r.naive_raised == 0
     assert r.noise_cut_pct == 0
+
+
+def test_run_scenario_needs_a_seed():
+    with pytest.raises(ValueError):
+        benchmark.run_scenario("full-day", seeds=0)
