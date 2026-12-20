@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Preventive maintenance (PM): fix things before they break.
 
 Reads an asset register (what we own, which PM task it needs, how often, when
@@ -23,6 +24,8 @@ CRITICALITY_ORDER = {"High": 0, "Medium": 1, "Low": 2}
 
 @dataclass(frozen=True)
 class PmTask:
+    """One maintenance task from the register: what, which asset, how often."""
+
     asset_id: str
     type: str
     location: str
@@ -32,11 +35,14 @@ class PmTask:
     criticality: str
 
     def due_date(self) -> date:
+        """The date the task is due next."""
         return self.last_done + timedelta(days=self.interval_days)
 
 
 @dataclass(frozen=True)
 class PmStatus:
+    """Where one task stands today: OK, due soon or overdue."""
+
     task: PmTask
     due_date: date
     days_left: int
@@ -44,9 +50,11 @@ class PmStatus:
 
     @property
     def days_overdue(self) -> int:
+        """How many days late the task is (0 when it is not late)."""
         return max(0, -self.days_left)
 
     def to_dict(self) -> dict:
+        """Turn this into a plain dictionary, ready for JSON."""
         d = asdict(self.task)
         d.update(
             last_done=self.task.last_done.isoformat(),
@@ -58,6 +66,7 @@ class PmStatus:
 
 
 def _task(row: dict) -> PmTask:
+    """Read one row of the register as a PmTask."""
     return PmTask(
         asset_id=row["asset_id"],
         type=row["type"],
@@ -118,6 +127,7 @@ def overdue_for(statuses: list[PmStatus], asset_id: str) -> list[PmStatus]:
 
 
 def write_schedule(statuses: list[PmStatus], path: str | Path) -> Path:
+    """Save the maintenance status as a CSV file."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fields = [
