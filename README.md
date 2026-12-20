@@ -17,6 +17,7 @@ reports a manager actually reads.
 
 [Quick start](#-quick-start-60-seconds) ·
 [Results](#-results-in-numbers) ·
+[My own runs](#%EF%B8%8F-my-own-runs) ·
 [Why I built this](#-why-i-built-this) ·
 [Role map](docs/role-map.md) ·
 [Control room](#%EF%B8%8F-the-control-room) ·
@@ -82,6 +83,34 @@ They are lab numbers on a simulated hall, not site results.
 > for the same lab, so that only shows they agree. The **noise cut** is the honest result:
 > the same faults, found with far fewer alarms for the night shift to chase. The full
 > table and what it does and does not show is in [results](docs/results.md).
+
+---
+
+## 🖥️ My own runs
+
+I installed the lab on my own Windows laptop and ran it myself on 20 December 2026. These
+are my screenshots, cropped only to keep my folder names private.
+
+<p align="center"><img src="screenshots/2026-12-20-dcops-help.png" alt="dcops --help listing the commands" width="620"></p>
+
+**`dcops --help`:** one tool, with a command for each part of a shift: briefing, power,
+cooling, generator, capacity, alarms and more.
+
+<p align="center"><img src="screenshots/2026-12-20-dcops-generator.png" alt="dcops generator output" width="620"></p>
+
+**`dcops generator`:** a 60 kVA set at half load (24 kW) burns 7.9 l/h, runs 17.7 h on
+140 l of usable fuel, and the tanker must be called within 13.7 h.
+
+<p align="center"><img src="screenshots/2026-12-20-dcops-power.png" alt="dcops power output" width="620"></p>
+
+**`dcops power`:** 24 kW at power factor 0.9 is 26.67 kVA and 38.5 A per phase. One UPS
+path carries it at 66.7 %, so the hall survives losing the other path.
+
+<p align="center"><img src="screenshots/2026-12-20-dcops-training.png" alt="dcops training output" width="620"></p>
+
+**`dcops training`:** expired, expiring and missing training at a glance, and the real
+catch: shift B has nobody valid for LV switching. The red mark is on purpose, because the
+command reports a gap as a failure.
 
 ---
 
