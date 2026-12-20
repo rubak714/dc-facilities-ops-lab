@@ -19,6 +19,7 @@ reports a manager actually reads.
 [Results](#-results-in-numbers) ·
 [My own runs](#%EF%B8%8F-my-own-runs) ·
 [Why I built this](#-why-i-built-this) ·
+[What would I do if...?](docs/what-would-i-do.md) ·
 [Role map](docs/role-map.md) ·
 [Control room](#%EF%B8%8F-the-control-room) ·
 [Pick your day](#-pick-your-day) ·
@@ -428,6 +429,7 @@ to hear from you.
 | [My learning journey](docs/learning-journey/README.md) | What I did not know, how I learned it, what I still need |
 | [Electrical basics](docs/knowledge/electrical-basics.md) | kW vs. kVA, power factor, three-phase, imbalance |
 | [The power chain](docs/knowledge/power-chain.md) | Grid to server, ATS, generator, UPS, N+1 vs. 2N |
+| [What would I do if...?](docs/what-would-i-do.md) | Ten interview scenarios, from a dead generator to a contractor in a hurry |
 | [Reading the code](docs/reading-the-code.md) | How to follow this repo without being a coder |
 | [Cooling and HVAC](docs/knowledge/cooling-and-hvac.md) | Heat load, CRAHs, chillers, VFDs, affinity laws |
 | [Maintenance and monitoring](docs/knowledge/maintenance-and-monitoring.md) | PM, rounds, BMS, EPMS, alarms people trust |
