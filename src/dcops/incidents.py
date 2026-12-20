@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Incident reports in plain Markdown, written straight from the data.
 
 Every report keeps three things apart, because mixing them up is how wrong
@@ -28,6 +29,8 @@ AFTERMATH_MINUTES = 90  # alarms up to 90 min after a fault ends still belong to
 
 @dataclass(frozen=True)
 class Incident:
+    """One incident: what broke, when, and the alarms that showed it."""
+
     incident_id: str
     fault: faults.Fault
     injected: InjectedFault
@@ -37,23 +40,28 @@ class Incident:
 
     @property
     def first_alarm(self) -> AlarmEvent | None:
+        """The first alarm that showed this incident."""
         return next((e for e in self.events if e.event == "RAISE"), None)
 
 
 def _minute(ts: str) -> int:
+    """Turn a timestamp into the minute of the day."""
     t = datetime.fromisoformat(ts)
     return t.hour * 60 + t.minute
 
 
 def _clock(minute: int) -> str:
+    """Turn a minute of the day into HH.MM."""
     return f"{minute // 60:02d}:{minute % 60:02d}"
 
 
 def _plural(n: int, word: str) -> str:
+    """Say "1 minute" but "2 minutes"."""
     return word if n == 1 else word + "s"
 
 
 def _facts(code: str, rows: list[dict], events: list[AlarmEvent], site) -> list[str]:
+    """Collect the facts for the report straight from the readings."""
     window = [r for r in rows if r["_in_window"]]
     facts: list[str] = []
     if code == "CRAH_TRIP":
@@ -141,6 +149,7 @@ def build_incidents(
 
 
 def to_markdown(incident: Incident, scenario: Scenario) -> str:
+    """Write one incident report as Markdown."""
     f = incident.fault
     lines = [
         f"# {incident.incident_id} {f.title} (simulated)",
@@ -203,6 +212,7 @@ def to_markdown(incident: Incident, scenario: Scenario) -> str:
 
 
 def write_all(incidents: list[Incident], scenario: Scenario, out_dir: str | Path) -> list[Path]:
+    """Write every incident report of the day into a folder."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     paths = []
