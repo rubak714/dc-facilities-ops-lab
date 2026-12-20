@@ -1,5 +1,7 @@
 """Tests for the offline dashboard."""
 
+# Rubaiya's note: Yes, there is a test for an asset called <script>. Data can be cheeky.
+
 from datetime import date
 
 from dcops import alarms, dashboard, pm, rounds, simulate, summary
