@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """The trend summary: one page for the facilities manager.
 
 It pulls everything together (telemetry, alarms, PM status and the walkthrough
@@ -21,6 +22,8 @@ from dcops.simulate import Scenario
 
 @dataclass(frozen=True)
 class Metrics:
+    """The numbers for the trend summary of one day."""
+
     minutes: int
     it_availability_pct: float
     avg_it_kw: float
@@ -38,6 +41,7 @@ class Metrics:
     round_findings: int
 
     def to_dict(self) -> dict:
+        """Turn this into a plain dictionary, ready for JSON."""
         return asdict(self)
 
 
@@ -48,6 +52,7 @@ def metrics(
     pm_compliance: float,
     findings: list[Finding],
 ) -> Metrics:
+    """Work out the summary numbers from the readings, alarms and maintenance."""
     rows = scenario.rows
     n = len(rows)
     site = scenario.site
@@ -125,6 +130,7 @@ def to_markdown(
     actions: list[str],
     events: list[AlarmEvent],
 ) -> str:
+    """Write the one page trend summary as Markdown."""
     sev = m.alarms_by_severity
     lines = [
         "# Facilities trend summary",
