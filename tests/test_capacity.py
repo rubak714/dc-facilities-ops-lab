@@ -1,5 +1,7 @@
 """Tests for build-out planning."""
 
+# Rubaiya's note: At PF 0.85 the kVA limit bites before kW. That one deserved its own test.
+
 import pytest
 
 from dcops import capacity
