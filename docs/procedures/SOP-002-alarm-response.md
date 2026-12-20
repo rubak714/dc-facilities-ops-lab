@@ -40,3 +40,5 @@ flowchart TD
     P1 --> V["Vendor or SME if not fixed fast"]
     P2 --> V
 ```
+
+> 💬 **Rubaiya's note:** Acknowledge, assess, act, record. In that order, even when the alarm is loud.
