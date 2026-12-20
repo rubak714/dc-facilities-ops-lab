@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Tests for contractor permit checks."""
 
 # Rubaiya's note: A permit with a missing escort must say HOLD. No exceptions, not even for nice
