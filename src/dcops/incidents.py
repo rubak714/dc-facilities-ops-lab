@@ -8,6 +8,9 @@ conclusions happen at 3am:
 * **Missing evidence**: what we still have to go and look at.
 """
 
+# Rubaiya's note: Facts, then causes, then what we still do not know. I like that order for life,
+# too.
+
 from __future__ import annotations
 
 from dataclasses import dataclass
