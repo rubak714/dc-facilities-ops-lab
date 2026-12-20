@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Low voltage cabling checks: copper and fibre.
 
 Facilities teams also look after the structured cabling that connects the
@@ -61,6 +62,8 @@ def fibre_loss_budget(
 
 @dataclass(frozen=True)
 class CableResult:
+    """The verdict for one tested cable: PASS or FAIL, and why."""
+
     cable_id: str
     media: str
     verdict: str  # PASS or FAIL
@@ -68,6 +71,7 @@ class CableResult:
 
 
 def load_tests(path: str | Path | None = None) -> list[dict]:
+    """Read the cable test results from a CSV file (or the bundled example)."""
     if path is None:
         return read_bundled("cable_tests.csv")
     with Path(path).open(newline="") as f:
