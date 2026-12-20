@@ -40,4 +40,4 @@ volunteer chances to practise these, so if you can offer one, please get in touc
 3. Link the full entry from `entries/`.
 4. Commit it myself: `git commit -m "Lab 01: energy meter on three devices"`.
 
-> 💬 **Rubaiya's note:** Empty for now, on purpose. Watch this space.
+> 💬 **Rubaiya's note:** Every row says next for now. Watch this space.

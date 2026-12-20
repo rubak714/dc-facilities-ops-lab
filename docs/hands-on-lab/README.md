@@ -23,7 +23,7 @@ the steps, photos and what I learned. Nothing goes in here that did not happen.
 2. Copy [`TEMPLATE.md`](TEMPLATE.md) to `entries/YYYY-MM-DD-short-name.md`.
 3. Do it, take photos as I go (into `photos/`).
 4. Write the entry honestly, including what went wrong.
-5. Add a dated screenshot or photo to the [proof page](proof.md).
+5. Add a dated screenshot or photo to the [progress page](proof.md).
 
 ## Practice exercises
 
