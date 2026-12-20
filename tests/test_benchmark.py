@@ -1,5 +1,7 @@
 """Tests for the benchmark. Small seed counts keep them fast."""
 
+# Rubaiya's note: If a number goes in the README, a test stands behind it.
+
 import pytest
 
 from dcops import alarms, benchmark
