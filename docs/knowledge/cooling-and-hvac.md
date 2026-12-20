@@ -71,3 +71,5 @@ as the number on the nameplate.
 2. A fan VFD goes from 50 Hz to 35 Hz. Roughly how much power does the fan use now?
 3. Why can a hall overheat even when the remaining CRAHs have enough kW on paper?
 4. Why is a low chilled water ΔT a problem?
+
+> 💬 **Rubaiya's note:** I want to stand in a cold aisle and feel what 22 C supply air actually feels like.
