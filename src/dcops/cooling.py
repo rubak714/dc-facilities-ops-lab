@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Cooling maths for a simplified data hall.
 
 The big idea: almost every watt the IT equipment uses turns into heat, and
@@ -29,10 +30,12 @@ def heat_load_kw(it_kw: float, other_losses_kw: float = 0.0) -> float:
 
 
 def kw_to_btu_h(kw: float) -> float:
+    """Convert kW of heat to BTU per hour (used on many datasheets)."""
     return kw * KW_TO_BTU_H
 
 
 def kw_to_tons(kw: float) -> float:
+    """Convert kW of heat to tons of refrigeration."""
     return kw / KW_PER_TON
 
 
@@ -50,6 +53,8 @@ def m3s_to_cfm(m3s: float) -> float:
 
 @dataclass(frozen=True)
 class CoolingCheck:
+    """The cooling answer: heat load, units needed and whether a spare is left."""
+
     heat_kw: float
     installed_kw: float
     capacity_after_one_failure_kw: float
@@ -57,6 +62,7 @@ class CoolingCheck:
     survives_one_unit_failure: bool
 
     def to_dict(self) -> dict:
+        """Turn this into a plain dictionary, ready for JSON."""
         return asdict(self)
 
 
