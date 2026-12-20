@@ -19,3 +19,5 @@ More responsibility for other people's work:
 
 `contractors.py`, `training.py`, `cabling.py`, and the "on hold" and "people" parts of
 `dcops brief`.
+
+> 💬 **Rubaiya's note:** Training others is the fastest way to find out what you do not know yet.
