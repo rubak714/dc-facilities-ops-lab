@@ -1,10 +1,16 @@
-# Hands-on lab log
+# Planned hands-on practice
 
 Code teaches the logic. Hands teach everything else: how a multimeter probe feels, how
 long a "quick" round really takes, how easy it is to read the wrong line on a nameplate.
 
-This folder is where I log **practice I really did**, with the date, the steps, photos and
-what I learned. Nothing goes in here that did not happen.
+This is my **plan** for hands-on practice. Every exercise below has the status **next**:
+I have not done them yet, and I say so openly. When I do one, I log it here with the date,
+the steps, photos and what I learned. Nothing goes in here that did not happen.
+
+> [!TIP]
+> **I am looking for volunteer chances to practise these:** a repair café, community IT
+> help, a site visit, or shadowing a facilities team for a day. If you can offer one, I
+> would love to hear from you.
 
 > [!CAUTION]
 > **Safety first, at home too.** Every exercise below is low voltage, or measures from the
