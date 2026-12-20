@@ -17,3 +17,5 @@ repository instead. I will reply as soon as I can.
 
 Nothing in this repository describes a real data centre. If you think something here
 reveals real site details, please report it the same way and I will remove it.
+
+> 💬 **Rubaiya's note:** This is a lab, but I still wanted to treat security like a grown up.
