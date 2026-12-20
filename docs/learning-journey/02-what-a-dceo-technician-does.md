@@ -25,3 +25,5 @@ round found, which contractor work is on hold, and who is missing from the shift
 
 How the work is shared between junior and senior technicians, and between DCEO and the server
 teams on a real site.
+
+> 💬 **Rubaiya's note:** The more I read about this job, the more I wanted it.
