@@ -85,3 +85,7 @@ def run_scenario(name: str, seeds: int = DEFAULT_SEEDS) -> ScenarioResult:
         naive_missed=totals["nm"],
         naive_false=totals["nf"],
     )
+
+
+def run_all(seeds: int = DEFAULT_SEEDS) -> list[ScenarioResult]:
+    return [run_scenario(name, seeds) for name in simulate.SCENARIOS]
