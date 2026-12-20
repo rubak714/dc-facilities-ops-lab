@@ -38,3 +38,9 @@ def test_run_scenario_needs_a_seed():
 def test_run_all_covers_every_scenario():
     names = [r.scenario for r in benchmark.run_all(seeds=1)]
     assert names == list(benchmark.simulate.SCENARIOS)
+
+
+def test_drift_is_found_within_about_two_hours():
+    minutes = benchmark.drift_detection_minutes(seeds=5)
+    assert len(minutes) == 5
+    assert all(60 < m < 150 for m in minutes)
