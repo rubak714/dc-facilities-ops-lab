@@ -124,6 +124,23 @@ def fan_affinity(speed_ratio: float) -> dict[str, float]:
     }
 
 
+def spread_fan_power(units_needed: int, units_running: int) -> dict[str, float]:
+    """Share the airflow over more fans at lower speed, and compare the fan power.
+
+    Three CRAHs at 100 % move the same air as four at 75 %. By the cube law each of the
+    four uses 0.75 cubed = 42 % power, so together 1.69 units instead of 3: about 44 %
+    less fan power, and the spare unit is already running if one trips. Real fans have a
+    minimum speed and some motor and drive losses, so the real saving is a bit smaller.
+    """
+    if units_needed < 1:
+        raise ValueError("need at least one unit")
+    if units_running < units_needed:
+        raise ValueError("cannot move the needed air with fewer units than needed")
+    speed = units_needed / units_running
+    power = units_running * fan_affinity(speed)["power"] / units_needed
+    return {"speed": speed, "power_ratio": power, "saving_pct": 100 * (1 - power)}
+
+
 def vfd_speed_ratio(frequency_hz: float, base_hz: float = 50.0) -> float:
     """Motor speed as a fraction of base speed, from the VFD output frequency."""
     if base_hz <= 0:
