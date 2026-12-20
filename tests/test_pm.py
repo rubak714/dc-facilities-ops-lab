@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Tests for the preventive maintenance tracker."""
 
 # Rubaiya's note: Overdue is a status, not a feeling. These tests keep it that way.
