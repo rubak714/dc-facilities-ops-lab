@@ -1,6 +1,6 @@
 # Knowledge pages
 
-The theory behind every module, written in plain words. I wrote these to refresh my own
+The theory behind every module, written in plain words. Claude wrote them with me, to refresh my
 electrical engineering degree and to learn the mechanical side, which is newer to me.
 Each page ends with self-check questions. No peeking.
 

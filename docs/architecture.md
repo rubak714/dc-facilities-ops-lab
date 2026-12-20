@@ -91,7 +91,7 @@ src/dcops/
 └── cli.py           # the dcops command
 ```
 
-## Choices I made on purpose
+## Choices made on purpose
 
 1. **Zero runtime dependencies.** It must run on any laptop, even one on a plant room
    trolley with no internet.

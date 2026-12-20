@@ -1,6 +1,6 @@
 # Role map: one lab, every responsibility
 
-I built this lab around the work of a Data Center Engineering Operations (DCEO)
+This lab is built around the work of a Data Center Engineering Operations (DCEO)
 Technician. The core of the role is the same everywhere: safety, uptime, monitoring and
 maintenance of the power and cooling plant. A more senior version of the role asks for
 more: daily log taking, SLA troubleshooting, leading RCAs, supervising contractors,
