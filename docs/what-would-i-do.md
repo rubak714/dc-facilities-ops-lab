@@ -41,3 +41,11 @@ the ATS, or the UPS itself? I check whether the generator started and took the l
 yes, I watch fuel, battery and alarms and call it in. If no, the clock is running: battery
 minutes, not hours. I follow the EOP, call the on-call engineer immediately, and make sure
 path B is healthy, because path B is now carrying the dream. Coffee comes after.
+
+## 5. A server team asks you to "just reset that breaker" for them
+
+I am not allowed to, unless I am authorised for that switching and it is on an approved
+procedure. A tripped breaker tripped for a reason, and resetting it can feed straight into
+the fault again. I would ask what happened, check the load and the alarms, and get the
+authorised person and the right procedure. Being helpful does not mean being fast. It
+means being right.
