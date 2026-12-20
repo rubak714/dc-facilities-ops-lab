@@ -373,21 +373,19 @@ ruff format --check src tests   # formatting
 
 ---
 
-## 🔧 Where the lab meets my hands
+## 🔧 Planned hands-on practice
 
-A simulator teaches the logic. It cannot teach how a plant room sounds. So I keep a
-[hands-on lab log](docs/hands-on-lab/README.md) with twelve safe exercises: an energy meter
+A simulator teaches the logic. It cannot teach how a plant room sounds. So I have a
+[practice plan](docs/hands-on-lab/README.md) with fourteen safe exercises: an energy meter
 on home devices (real power factor!), a desk fan against the affinity laws, a 24 hour
 temperature log, a one-week "round" at home, an RJ45 cable with a deliberate split pair,
 a certified first aid course...
 
-### 📸 Hands-on proof
-
-| Exercise | Date | Proof |
-|---|---|---|
-| *First entries coming soon* | | [proof page](docs/hands-on-lab/proof.md) |
-
-I add a row only after I have done the exercise myself, with a dated photo or screenshot.
+Every exercise has the status **next**. I have not done them yet, and I add a date and a
+photo to the [progress page](docs/hands-on-lab/proof.md) only after I really do one.
+**I am looking for volunteer chances to practise these:** a repair café, community IT
+help, a site visit or a day shadowing a facilities team. If you can offer one, I would love
+to hear from you.
 
 ## 📚 Learn with me
 
