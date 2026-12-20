@@ -22,3 +22,5 @@ Reading a finished file teaches less than breaking it. Changing `INLET_CLEAR_C` 
 ## Still learning
 
 To write the first version of something myself before I ask for help.
+
+> 💬 **Rubaiya's note:** I asked a lot of "but why" questions. Claude did not get tired. I did, sometimes.
