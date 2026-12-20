@@ -9,6 +9,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Generator fuel maths and `dcops generator`: burn rate, runtime above the reserve,
   when to call the tanker, and warnings for wet stacking and low headroom.
+- `dcops benchmark`: the alarm engine against plain threshold alarms over 200 days per
+  scenario, sensor drift detection time, and the fan power saving from running the spare
+  CRAH. Results in `docs/results.md`, checked by CI.
 
 ## [0.1.0] - 2026-12-17
 
