@@ -366,7 +366,7 @@ def cmd_benchmark(args: argparse.Namespace, s: Style) -> int:
         print(f"Wrote {path}")
         return 0
     _heading(s, f"Alarm engine vs. naive thresholds, {args.seeds} simulated days each")
-    print(s("  scenario        faults  engine   naive  noise cut  missed", "dim"))
+    print(s("  scenario        should  engine   naive  noise cut  missed", "dim"))
     for r in results:
         print(
             f"  {r.scenario.ljust(14)} {r.expected:7d} {r.engine_raised:7d} {r.naive_raised:7d}"

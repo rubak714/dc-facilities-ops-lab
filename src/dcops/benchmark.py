@@ -114,7 +114,7 @@ def to_markdown(results: list[ScenarioResult], drift: list[int]) -> str:
         f"Seeds 1 to {results[0].days} for every scenario, one simulated day per seed.",
         "Made with `dcops benchmark -o docs/results.md`.",
         "",
-        "| Scenario | Faults to find | Engine alarms | Naive alarms | Noise cut | Missed |",
+        "| Scenario | Should fire | Engine alarms | Naive alarms | Noise cut | Missed |",
         "|---|---:|---:|---:|---:|---:|",
     ]
     for r in results:
@@ -128,4 +128,15 @@ def to_markdown(results: list[ScenarioResult], drift: list[int]) -> str:
             f"Sensor drift found after {min(drift)} to {max(drift)} minutes, "
             f"{sum(drift) / len(drift):.0f} on average.",
         ]
+    lines += [
+        "",
+        "**Naive** means the same thresholds with no persistence and no hysteresis: raise on",
+        "the first bad minute, clear on the first good one. The extra naive alarms are the",
+        "same alarm flapping on and off around its threshold.",
+        "",
+        "**What this shows:** persistence and hysteresis cut repeat alarms without hiding a",
+        "single fault in these scenarios. **What it does not show:** the simulator and the",
+        "rules were written for the same lab, so zero missed faults is a check that they",
+        "agree, not proof that the rules would work on a real site.",
+    ]
     return "\n".join(lines) + "\n"
