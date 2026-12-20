@@ -25,3 +25,5 @@ The `gen-fail` scenario, five alarms in order, and the mimic panel on the dashbo
 ## Still learning
 
 What really makes generators fail to start, from people who have seen it.
+
+> 💬 **Rubaiya's note:** My favourite scary scenario. I would still like to never see it for real.
