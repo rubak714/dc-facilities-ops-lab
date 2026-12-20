@@ -25,3 +25,11 @@ or step in it. I check where it is and where the power is, report it straight aw
 shift lead and the BMS, and keep people out of the area. Then we find the source: a CRAH
 drain, a chilled water pipe, condensation. Once it is safe, I log it with photos. A small
 leak today is a big incident next week if nobody writes it down.
+
+## 3. A contractor wants to skip lockout/tagout because "it will only take five minutes"
+
+Then it will only take five minutes to do it safely too. I stop the work, politely and
+firmly. No valid isolation, no work, whoever is asking. I check the permit, call the shift
+lead or the authorised person, and wait. I would rather be the annoying person for five
+minutes than the one writing an incident report for five months. `dcops permits` says HOLD
+for a reason.
