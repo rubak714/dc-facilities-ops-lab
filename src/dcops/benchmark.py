@@ -89,3 +89,18 @@ def run_scenario(name: str, seeds: int = DEFAULT_SEEDS) -> ScenarioResult:
 
 def run_all(seeds: int = DEFAULT_SEEDS) -> list[ScenarioResult]:
     return [run_scenario(name, seeds) for name in simulate.SCENARIOS]
+
+
+def drift_detection_minutes(seeds: int = DEFAULT_SEEDS) -> list[int]:
+    """Minutes from the start of the sensor drift to the SENSOR_DISAGREEMENT alarm."""
+    if seeds < 1:
+        raise ValueError("need at least one seed")
+    out = []
+    for seed in range(1, seeds + 1):
+        scenario = simulate.build_scenario("sensor-drift", seed=seed)
+        for event in alarms.raised(alarms.evaluate(scenario.rows)):
+            if event.alarm == "SENSOR_DISAGREEMENT":
+                hh, mm = int(event.timestamp[11:13]), int(event.timestamp[14:16])
+                out.append(hh * 60 + mm - simulate.SENSOR_DRIFT_START)
+                break
+    return out
