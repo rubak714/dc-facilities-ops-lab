@@ -28,3 +28,28 @@ DEFAULT_SEEDS = 200
 def naive_rules() -> list[Rule]:
     """The same thresholds with no persistence and no hysteresis."""
     return [replace(rule, persist=1, clear=None) for rule in alarms.default_rules()]
+
+
+@dataclass(frozen=True)
+class ScenarioResult:
+    scenario: str
+    days: int
+    expected: int
+    engine_raised: int
+    engine_missed: int
+    engine_false: int
+    naive_raised: int
+    naive_missed: int
+    naive_false: int
+
+    @property
+    def noise_cut_pct(self) -> float:
+        """How many fewer alarm notifications the engine sends than the naive rules."""
+        if self.naive_raised == 0:
+            return 0.0
+        return 100 * (self.naive_raised - self.engine_raised) / self.naive_raised
+
+    def to_dict(self) -> dict:
+        data = asdict(self)
+        data["noise_cut_pct"] = round(self.noise_cut_pct, 1)
+        return data
