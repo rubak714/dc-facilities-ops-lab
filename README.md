@@ -40,11 +40,12 @@ The UPS battery counts down on screen, and the only thing keeping the servers al
 path B. I built it on purpose, because that moment is exactly what this job exists for.
 
 > [!IMPORTANT]
-> **Everything here runs on a simulated data hall.** The plant, the faults and the
-> readings come from code. The maths, the alarm logic, the procedures and the safety rules
-> are real. I have not worked on live M&E plant yet, and nothing in this repo pretends I
-> have. My real hands-on practice goes in a [separate log](docs/hands-on-lab/README.md),
-> only after it happened.
+> **Plainly: this is a software simulation, and I have no hands-on facilities, electrical
+> or hardware repair experience yet.** I have not worked on live M&E plant, and nothing in
+> this repo pretends I have. The plant, the faults and the readings come from code. The
+> maths, the alarm logic, the procedures and the safety rules are real. I plan to build the
+> hands-on side next, and it goes in a [separate log](docs/hands-on-lab/README.md), only
+> after it happened.
 
 ---
 
