@@ -5,6 +5,8 @@ round) into a few numbers and a numbered list of recommended actions. A
 manager should be able to read it in two minutes and know what to approve.
 """
 
+# Rubaiya's note: The page a manager reads. Short on purpose, because managers also have shifts.
+
 from __future__ import annotations
 
 from collections import Counter
