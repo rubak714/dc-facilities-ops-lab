@@ -1,5 +1,7 @@
 """Tests for the preventive maintenance tracker."""
 
+# Rubaiya's note: Overdue is a status, not a feeling. These tests keep it that way.
+
 from datetime import date
 
 import pytest
