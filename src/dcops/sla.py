@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Facility tickets and SLA clocks.
 
 When an alarm raises, a ticket opens and two clocks start: one to respond
@@ -20,6 +21,8 @@ AT_RISK_FRACTION = 0.25  # less than a quarter of the time left means "at risk"
 
 @dataclass(frozen=True)
 class Priority:
+    """One ticket priority and its respond and resolve times."""
+
     name: str
     meaning: str
     respond: timedelta
@@ -51,6 +54,8 @@ SEVERITY_TO_PRIORITY = {"CRITICAL": "P1", "MAJOR": "P2", "MINOR": "P3", "INFO": 
 
 @dataclass
 class Ticket:
+    """One ticket in the queue, with its SLA clocks."""
+
     ticket_id: str
     alarm: str
     priority: Priority
@@ -60,10 +65,12 @@ class Ticket:
 
     @property
     def respond_by(self) -> datetime:
+        """The latest time someone must respond."""
         return self.opened + self.priority.respond
 
     @property
     def resolve_by(self) -> datetime:
+        """The latest time the problem must be fixed."""
         return self.opened + self.priority.resolve
 
     def state(self, now: datetime) -> str:
@@ -76,11 +83,13 @@ class Ticket:
         return "at-risk" if left < AT_RISK_FRACTION else "on-track"
 
     def response_met(self) -> bool | None:
+        """True when the response came in time."""
         if self.responded is None:
             return None
         return self.responded <= self.respond_by
 
     def time_left(self, now: datetime) -> timedelta:
+        """How long is left until the resolve deadline."""
         return self.resolve_by - now
 
 
