@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Power maths for a simplified data centre electrical chain.
 
 All formulas assume balanced three-phase loads at 400 V line to line, the
@@ -70,6 +71,7 @@ class UpsCheck:
     survives_single_path_failure: bool
 
     def to_dict(self) -> dict:
+        """Turn this into a plain dictionary, ready for JSON."""
         return asdict(self)
 
 
@@ -101,6 +103,8 @@ def ups_path_check(load_kw: float, power_factor: float, ups_kva: float, ups_kw: 
 
 @dataclass(frozen=True)
 class Redundancy:
+    """The answer for N, N+1 or 2N: how many modules, and does it survive one failure?"""
+
     scheme: str
     modules_installed: int
     installed_kw: float
@@ -108,9 +112,11 @@ class Redundancy:
     after_one_failure_kw: float
 
     def survives_one_failure(self, load_kw: float) -> bool:
+        """True when the load is still carried after one module fails."""
         return self.after_one_failure_kw >= load_kw
 
     def to_dict(self) -> dict:
+        """Turn this into a plain dictionary, ready for JSON."""
         return asdict(self)
 
 
@@ -182,5 +188,6 @@ def current_imbalance_pct(currents: list[float]) -> float:
 
 
 def _check_pf(power_factor: float) -> None:
+    """Stop with a clear error if the power factor is not between 0 and 1."""
     if not 0 < power_factor <= 1:
         raise ValueError("power factor must be between 0 (exclusive) and 1")
