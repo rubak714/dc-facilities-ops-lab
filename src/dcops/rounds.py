@@ -9,6 +9,8 @@ The limits are example values for learning. A real site takes them from the
 manufacturer documentation and its own SOP.
 """
 
+# Rubaiya's note: A round is the boring walk that catches the exciting fault before it happens.
+
 from __future__ import annotations
 
 import csv
