@@ -7,6 +7,8 @@ dcops incident -o out/incidents     # incident reports, straight from the data
 dcops dashboard -o out/site.html    # the whole site on one screen
 """
 
+# Rubaiya's note: Every command here is a question I would want answered at the start of a shift.
+
 from __future__ import annotations
 
 import argparse
