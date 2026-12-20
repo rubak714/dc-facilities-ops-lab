@@ -4,6 +4,9 @@ The big idea: almost every watt the IT equipment uses turns into heat, and
 the cooling plant has to carry that heat away, all day, every day.
 """
 
+# Rubaiya's note: The cube law surprised me: 80 % speed for about half the power. Physics is
+# generous.
+
 from __future__ import annotations
 
 import math
