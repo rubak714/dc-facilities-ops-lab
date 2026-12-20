@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Synthetic building telemetry for one day in the simulated data hall.
 
 One reading per minute (1440 readings), the way a BMS (building management
@@ -100,15 +101,19 @@ class InjectedFault:
     end_minute: int
 
     def clock(self, minute: int) -> str:
+        """Turn a minute of the day into HH:MM."""
         return f"{minute // 60:02d}:{minute % 60:02d}"
 
     @property
     def window(self) -> str:
+        """The time window of the fault, like 14:00 to 14:20."""
         return f"{self.clock(self.start_minute)} to {self.clock(self.end_minute)}"
 
 
 @dataclass
 class Scenario:
+    """One simulated day: the readings, the seed, and what was really broken."""
+
     name: str
     seed: int
     rows: list[dict]
@@ -117,10 +122,12 @@ class Scenario:
 
     @property
     def start(self) -> datetime:
+        """The date and time of the first reading."""
         return datetime.fromisoformat(self.rows[0]["timestamp"])
 
 
 def _truth_for(codes: tuple[str, ...]) -> list[InjectedFault]:
+    """Write down what the simulator breaks, so the alarms can be scored later."""
     truth = []
     for code in codes:
         if code == "CRAH_TRIP":
@@ -228,6 +235,7 @@ def build_scenario(
 
 
 def write_csv(rows: list[dict], path: str | Path) -> Path:
+    """Save the readings to a CSV file."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="") as f:
