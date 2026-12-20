@@ -65,3 +65,10 @@ threshold, a loose sensor, or a fault that comes and goes. I would not just sile
 would look at the trend, check the sensor against a second reading, and raise a ticket for
 the BMS team to review the threshold or the sensor. This lab benchmark shows why: the same
 faults, 41.5 % fewer alarms once persistence and hysteresis are in.
+
+## 8. The interviewer asks something you do not know
+
+I say: "I do not know that yet. Here is how I would find out: the site procedure, the
+equipment manual, and the senior technician." Then I tell them what I do know that is
+close to it. Guessing about electrical plant is how people get hurt. Saying "I do not
+know" is free.
