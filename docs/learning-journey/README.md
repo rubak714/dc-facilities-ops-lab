@@ -35,3 +35,5 @@ My way of working:
 | 11 | [Leading an RCA](11-leading-an-rca.md) | How do you find the reason without blaming a person? | not yet |
 | 12 | [Contractors, training and cabling](12-the-senior-side.md) | What changes in the senior role? | not yet |
 | 13 | [What I still need to learn](13-what-i-still-need-to-learn.md) | What can a simulator not teach me? | not yet |
+
+> 💬 **Rubaiya's note:** The honest record of what I did not know, and how I found out.
