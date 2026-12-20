@@ -1,5 +1,7 @@
 """Tests for the power maths. Every expected number can be checked by hand."""
 
+# Rubaiya's note: The power triangle closes. My lecturer would be proud, or at least relieved.
+
 import math
 
 import pytest
