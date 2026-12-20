@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Build-out planning: how many new racks fit before a limit is reached?
 
 Three limits are checked, and the one that runs out first wins:
@@ -21,6 +22,8 @@ from dcops import power
 
 @dataclass(frozen=True)
 class BuildOut:
+    """The answer to: how many more racks fit, and which limit stops us?"""
+
     current_it_kw: float
     rack_kw: float
     limits_kw: dict[str, float]
@@ -31,6 +34,7 @@ class BuildOut:
     ups_check_after: power.UpsCheck
 
     def to_dict(self) -> dict:
+        """Turn this into a plain dictionary, ready for JSON."""
         d = asdict(self)
         d["ups_check_after"] = self.ups_check_after.to_dict()
         return d
@@ -47,6 +51,7 @@ def racks_that_fit(
     other_heat_kw: float = 0.0,
     margin: float = 0.10,
 ) -> BuildOut:
+    """Count how many extra racks fit before the first limit (UPS or cooling) is reached."""
     if rack_kw <= 0:
         raise ValueError("rack load must be positive")
     if not 0 <= margin < 1:
