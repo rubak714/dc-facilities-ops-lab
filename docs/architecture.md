@@ -75,6 +75,7 @@ src/dcops/
 ├── generator.py     # diesel burn, runtime, reserve, when to call the tanker
 ├── simulate.py      # one day of BMS telemetry, six scenarios, ground truth
 ├── alarms.py        # rules with persistence and hysteresis, plus honest scoring
+├── benchmark.py     # the alarm engine vs. naive thresholds over many simulated days
 ├── sla.py           # tickets, respond and resolve clocks
 ├── pm.py            # preventive maintenance and PM compliance
 ├── rounds.py        # walkthrough readings against limits
