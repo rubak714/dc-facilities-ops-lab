@@ -16,3 +16,9 @@ def test_engine_misses_nothing_on_the_full_day():
     assert r.engine_missed == 0
     assert r.engine_false == 0
     assert r.engine_raised == r.expected
+
+
+def test_engine_is_quieter_than_naive_on_the_full_day():
+    r = benchmark.run_scenario("full-day", seeds=5)
+    assert r.naive_raised > r.engine_raised
+    assert r.noise_cut_pct > 30
