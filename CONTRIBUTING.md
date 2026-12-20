@@ -45,3 +45,5 @@ This project never explains how to switch, isolate or open real electrical or me
 plant. That work is for authorised, qualified people with an approved method statement.
 Pull requests that add step by step switching instructions for real equipment will be
 closed, kindly but firmly.
+
+> 💬 **Rubaiya's note:** Questions are welcome, especially the ones that start with "why".
