@@ -44,3 +44,8 @@ def test_drift_is_found_within_about_two_hours():
     minutes = benchmark.drift_detection_minutes(seeds=5)
     assert len(minutes) == 5
     assert all(60 < m < 150 for m in minutes)
+
+
+def test_drift_detection_needs_a_seed():
+    with pytest.raises(ValueError):
+        benchmark.drift_detection_minutes(seeds=0)
