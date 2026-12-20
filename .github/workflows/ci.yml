@@ -58,6 +58,10 @@ jobs:
             grep -q "precision 100%, recall 100%" "alarms-$s.txt"
           done
       - run: dcops --no-color brief
+      - name: Check the published benchmark numbers are still true
+        run: |
+          dcops benchmark -o docs/results.md
+          git diff --exit-code docs/results.md
       - run: dcops --no-color tickets --scenario gen-fail --at 14:15
       - run: dcops --no-color simulate -o out/telemetry.csv
       - run: dcops --no-color incident -o out/incidents
