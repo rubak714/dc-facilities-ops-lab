@@ -76,3 +76,5 @@ bank tests. Try it: `dcops generator`, then `dcops generator --load 10 --fuel 20
 3. What three things would you check first if a generator failed to start?
 4. Why is a UPS on battery a CRITICAL alarm even if the IT load is fine?
 5. Why does a generator at half load burn more than half of its full load fuel?
+
+> 💬 **Rubaiya's note:** Grid, transformer, ATS, UPS, PDU, rack. I am learning to draw it from memory. On site I will draw it from the real thing.
