@@ -9,6 +9,9 @@ need refresher training. The matrix answers three questions every week:
 * Does every shift still have at least one person for each critical task?
 """
 
+# Rubaiya's note: A shift with nobody valid for LV switching is a gap, even if everybody is
+# brilliant.
+
 from __future__ import annotations
 
 import csv
