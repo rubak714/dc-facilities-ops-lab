@@ -48,3 +48,5 @@
 If any reading is abnormal or an alarm appears: stop the generator, return the controller
 to AUTO if it is safe, tell the shift lead, raise a ticket. No second start without
 approval.
+
+> 💬 **Rubaiya's note:** I have only read about this test so far. I would love to be the one ticking the boxes.
