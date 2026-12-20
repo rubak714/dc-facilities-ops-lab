@@ -53,3 +53,5 @@ can someone see that I understand this?** This page is the answer.
 | Knowledge of mechanical systems, HVAC, controls | Learning: [cooling and HVAC](knowledge/cooling-and-hvac.md), VFDs, chillers, alarm control logic |
 | Experience in data center engineering | Not yet. This lab is how I prepare, and I say so openly. |
 | Basic experience in relevant work | Not in a data center yet. I am honest about it in [How this was built](how-this-was-built.md). |
+
+> 💬 **Rubaiya's note:** Every line of the role, and where I practised it. The gaps are honest too.
