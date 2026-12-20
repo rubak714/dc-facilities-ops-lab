@@ -34,6 +34,11 @@ reports a manager actually reads.
 really into IT and cloud, and I would gladly start in a data center role such as DCEO
 technician, because it would teach me a lot.
 
+I know DCEO technicians are not hired to write code, and that is not why this repo exists.
+I finished my B.Sc. in 2019, and I worked with cables and hardware in the university labs
+back then. These labs are how I bring that knowledge back up to date, so I arrive on site
+with the theory fresh and ready to learn the real plant.
+
 I studied electrical engineering, and I want to work where electrical engineering keeps the
 cloud alive: the power and cooling plant of a data centre. So I took the responsibilities of a
 DCEO Technician, from the core work to the more senior duties, went through them line by
