@@ -21,3 +21,5 @@ walkthrough round flags a UPS above 50 %, even though nothing is "wrong" yet.
 
 Distributed redundancy designs (like "4 to make 3"), which large sites use instead of
 pure 2N.
+
+> 💬 **Rubaiya's note:** 2N means you plan for the bad day on a good day.
