@@ -5,6 +5,9 @@ When an alarm raises, a ticket opens and two clocks start: one to respond
 below are example values for the simulation, not any company's real SLAs.
 """
 
+# Rubaiya's note: I learned that the clock starts when the ticket opens, not when I find my
+# coffee.
+
 from __future__ import annotations
 
 from dataclasses import dataclass
