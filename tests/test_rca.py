@@ -1,5 +1,8 @@
 """Tests for the RCA meeting packs."""
 
+# Rubaiya's note: An RCA without an owner for each action is just a story. These tests check the
+# owners.
+
 import pytest
 
 from dcops import alarms, faults, incidents, rca, simulate
