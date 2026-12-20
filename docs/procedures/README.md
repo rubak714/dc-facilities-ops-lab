@@ -24,3 +24,5 @@ format, because the same layout every time is what makes a procedure easy to fol
 5. **Steps** with hold points where a second person checks before going on.
 6. **Back-out plan:** how to get back to a safe state if something is not right.
 7. **After:** records, tickets, PM register updates.
+
+> 💬 **Rubaiya's note:** Same format for every procedure, so nobody has to think about layout at 3 am.
