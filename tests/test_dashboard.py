@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """Tests for the offline dashboard."""
 
 # Rubaiya's note: Yes, there is a test for an asset called <script>. Data can be cheeky.
