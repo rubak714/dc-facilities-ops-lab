@@ -17,3 +17,5 @@ nose find the rest.
 ## Where it lives in the code
 
 `pm.py`, `rounds.py`, and the incident reports, which link the overdue PM automatically.
+
+> 💬 **Rubaiya's note:** I used to think rounds were routine. Now I think they are early warnings with shoes on.
