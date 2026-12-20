@@ -57,3 +57,11 @@ understand. Then I stopped, said so, and asked for every part to be explained in
 words. Lesson learned: "I do not follow" said early saves everyone time. On a real site,
 if I make a mistake, I say it straight away. A mistake told early is a fix. A mistake
 hidden is an incident.
+
+## 7. An alarm keeps flapping, raising and clearing every minute
+
+Annoying, but useful. A flapping alarm usually means a reading sitting right on its
+threshold, a loose sensor, or a fault that comes and goes. I would not just silence it. I
+would look at the trend, check the sensor against a second reading, and raise a ticket for
+the BMS team to review the threshold or the sensor. This lab benchmark shows why: the same
+faults, 41.5 % fewer alarms once persistence and hysteresis are in.
