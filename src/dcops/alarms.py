@@ -9,6 +9,9 @@ Two tricks keep alarms honest, and both come from real BMS practice:
   hovering around 27 C does not flap on and off all morning.
 """
 
+# Rubaiya's note: Before this file I thought an alarm was just an if statement. Then I met
+# flapping.
+
 from __future__ import annotations
 
 from collections.abc import Callable
