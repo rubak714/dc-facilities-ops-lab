@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea, direction and review: Rubaiya.
 """DC Facilities Ops Lab: keep the power on, the air cold and everyone safe.
 
 A small toolkit with zero runtime dependencies. It practises the daily work of a
