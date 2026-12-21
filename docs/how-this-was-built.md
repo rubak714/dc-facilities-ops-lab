@@ -22,6 +22,22 @@ diagrams and the first drafts of every page.
 - **Am learning every part of it.** I work through a private guide, from theory to code,
   so I can explain any file and any number without notes.
 
+## Who decided what
+
+So you can see which choices were mine.
+
+| Decision | Whose | The reason behind it |
+|---|---|---|
+| One lab for the whole role, with the senior duties too | **Me** | I wanted to prepare for the full job and not only the easy half |
+| Its own look, a control room | **Me** | It should not be a copy of my other project |
+| Say openly that Claude wrote the code | **Me** | You should not have to guess |
+| Never claim hands-on facilities experience I do not have | **Me** | In this job a wrong word can hurt somebody |
+| Show results as numbers that can be repeated | **Me** | A number without a command behind it is only a promise |
+| An alarm must be true for several readings in a row | Claude | One noisy reading is not an emergency |
+| Compare the alarm engine with plain limits on 200 simulated days | Claude | Fewer alarms only count if no fault is missed |
+| Enforce the five safety rules in order | Claude | The order is part of the safety |
+| Never explain how to switch real plant | Claude | That is work for authorised people |
+
 ## What I bring that the code does not show
 
 - A B.Sc. in Electrical, Electronic and Communication Engineering and an M.Sc. in
